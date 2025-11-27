@@ -20,5 +20,8 @@ Thumbs.db
 *.swp
 *.swo
 
+
+
+*.sqlite
 # Test coverage
 coverage/
