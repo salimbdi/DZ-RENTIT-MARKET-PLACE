@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: dzrentit-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dzrentit_user
+      POSTGRES_PASSWORD: your_secure_postgres_password_here
+      POSTGRES_DB: dzrentit_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dzrentit_user -d dzrentit_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+    driver: local
+
+
+
+
+    
