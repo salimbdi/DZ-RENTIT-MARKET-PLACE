@@ -1,8 +1,11 @@
+import LeftGallery from "../components/LeftGallery";
+
 "use client"
 
 import { useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import styles from "./Login.module.css"
+
 
 export default function Login() {
   const navigate = useNavigate()
@@ -53,17 +56,9 @@ export default function Login() {
       
       <div className={styles.container}>
         {/* Left Side - Quote */}
+
         <div className={styles.leftSide}>
-          <div className={styles.quoteCard}>
-            <p className={styles.quote}>"Unlock a world of possibilities — rent anything, anytime."</p>
-            <div className={styles.author}>
-              <div className={styles.avatar}>EM</div>
-              <div>
-                <p className={styles.authorName}>Elon Musk</p>
-                <p className={styles.authorRole}>Rent It - Communication Manager</p>
-              </div>
-            </div>
-          </div>
+           <LeftGallery />
         </div>
 
         {/* Right Side - Form */}
@@ -154,8 +149,9 @@ export default function Login() {
             </p>
 
             <div className={styles.footerLogo}>
-              <span className={styles.logoIcon}>⬆</span>
-              <span>Rentit</span>
+              <span className={styles.logoIcon}>
+              <img src="/logo_b.svg" alt="RentIt Logo" className={styles.footerLogoImg} />
+              </span>
             </div>
           </div>
         </div>

@@ -1,8 +1,9 @@
+import LeftGallery from "../components/LeftGallery";
 "use client"
-
 import { useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import styles from "./Signup.module.css"
+import { LeafyGreen } from "lucide-react"
 
 export default function Signup() {
   const navigate = useNavigate()
@@ -61,20 +62,7 @@ export default function Signup() {
       <div className={styles.container}>
         {/* Left Side - Image */}
         <div className={styles.leftSide}>
-          <div className={styles.carousel}>
-            <img
-              src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=500&h=500&fit=crop"
-              alt="Person with camera"
-              className={styles.carouselImage}
-            />
-            <div className={styles.carouselDots}>
-              <span className={styles.dot}></span>
-              <span className={styles.dot}></span>
-              <span className={`${styles.dot} ${styles.active}`}></span>
-              <span className={styles.dot}></span>
-              <span className={styles.dot}></span>
-            </div>
-          </div>
+          <LeftGallery />
         </div>
 
         {/* Right Side - Form */}
@@ -164,9 +152,10 @@ export default function Signup() {
               Have an account? <Link to="/login">Sign In</Link>
             </p>
 
-            <div className={styles.logo}>
-              <span className={styles.logoIcon}>⬆</span>
-              <span>Rentit</span>
+            <div className={styles.footerLogo}>
+              <span className={styles.logoIcon}>
+              <img src="/logo_b.svg" alt="RentIt Logo" className={styles.footerLogoImg} />
+              </span>
             </div>
           </div>
         </div>

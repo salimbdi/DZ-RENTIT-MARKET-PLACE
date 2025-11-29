@@ -7,7 +7,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 12px 30px;
-  background-color: #ffffff;
+  background-color: #1c232b; /* Updated background to dark navy */
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   z-index: 1000;
   transition: top 0.3s ease;
@@ -28,7 +28,7 @@
   text-decoration: none;
   font-size: 24px;
   font-weight: 600;
-  color: #1c232b;
+  color: white; /* Updated text color to white for dark background */
   font-family: "Poppins", sans-serif;
 }
 
@@ -41,24 +41,34 @@
 .nav {
   display: flex;
   align-items: center;
-  gap: 24px;
+  justify-content: space-between; 
+  width: 100%; 
+  padding-left: 140px; 
+  padding-right: 50px; 
 }
 
 .navLinks {
   display: flex;
+  gap: 120px; 
+  justify-content: flex-start; 
+}
+
+.navActions {
+  display: flex;
   gap: 16px;
 }
 
+
 .navLink {
   text-decoration: none;
-  color: #1c232b;
+  color: white; 
   font-weight: 500;
   font-family: "Poppins", sans-serif;
   transition: color 0.3s ease;
 }
 
 .navLink:hover {
-  color: #e0a27b;
+  color: #e8b7a0;
 }
 
 .navActions {
@@ -69,9 +79,9 @@
 .navBtn {
   padding: 8px 16px;
   background-color: transparent;
-  border: 2px solid #e0a27b;
+  border: 2px solid #e8b7a0; /* Updated button colors to match design */
   border-radius: 6px;
-  color: #1c232b;
+  color: white; /* Updated button colors to match design */
   text-decoration: none;
   font-weight: 500;
   cursor: pointer;
@@ -80,15 +90,16 @@
 }
 
 .navBtn:hover {
-  background-color: #f5f5f5;
+  background-color: #e8b7a0; /* Updated button colors to match design */
+  color: #2c3e50; /* Updated button colors to match design */
 }
 
 .navBtnPrimary {
   padding: 8px 16px;
-  background-color: #e0a27b;
-  border: 2px solid #e0a27b;
+  background-color: #e8b7a0; /* Updated button colors to match design */
+  border: 2px solid #e8b7a0; /* Updated button colors to match design */
   border-radius: 6px;
-  color: #ffffff;
+  color: white; /* Updated button colors to match design */
   text-decoration: none;
   font-weight: 500;
   cursor: pointer;
@@ -97,7 +108,8 @@
 }
 
 .navBtnPrimary:hover {
-  background-color: #d4956a;
+  background-color: #d49c85; /* Updated button colors to match design */
+  border-color: #d49c85; /* Updated button colors to match design */
 }
 
 .hamburger {
@@ -110,7 +122,7 @@
 .bar {
   width: 25px;
   height: 3px;
-  background-color: #1c232b;
+  background-color: white; /* Updated hamburger bar color to white */
   border-radius: 2px;
 }
 
