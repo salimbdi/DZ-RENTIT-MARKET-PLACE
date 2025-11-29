@@ -1,0 +1,88 @@
+.footer {
+  background-color: #1c232b;
+  color: #ffffff;
+  padding: 30px 25px;
+  margin-top: 40px;
+}
+
+.footerContent {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  margin-bottom: 20px;
+}
+
+.footerSection h4 {
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #e0a27b;
+}
+
+.footerLogo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 600;
+  color: #e0a27b;
+  margin-bottom: 12px;
+  font-family: "Poppins", sans-serif;
+}
+
+.logoImg {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.description {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #b0b8c0;
+}
+
+.links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.links li {
+  margin-bottom: 8px;
+}
+
+.links a {
+  color: #b0b8c0;
+  text-decoration: none;
+  font-size: 13px;
+  transition: color 0.3s ease;
+  font-family: "Poppins", sans-serif;
+}
+
+.links a:hover {
+  color: #e0a27b;
+}
+
+.footerBottom {
+  text-align: center;
+  border-top: 1px solid #4b5563;
+  padding-top: 15px;
+  font-size: 13px;
+  color: #b0b8c0;
+}
+
+@media (max-width: 768px) {
+  .footerContent {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .footer {
+    padding: 20px 15px;
+  }
+}
