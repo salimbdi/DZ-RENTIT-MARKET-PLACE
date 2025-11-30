@@ -20,11 +20,12 @@
   background: linear-gradient(135deg, #1c232b 0%, #2c3447 100%), url("/back2.png") center / cover;
   background-blend-mode: overlay;
   display: flex;
-  align-items: flex-end;
-  justify-content: flex-start;
+  align-items: center;
+  justify-content: center;
   padding: 2rem;
   position: relative;
   border-right: 4px solid #e8b7a0;
+  /* Fixed gallery positioning - centered on the left side */
 }
 
 .quoteCard {
@@ -94,10 +95,10 @@
 .logo {
   display: flex;
   align-items: center;
-  justify-content: center; 
-  gap: 0.3rem; 
-  margin: 0 auto; 
-  font-size: 1rem; 
+  justify-content: center;
+  gap: 0.3rem;
+  margin: 0 auto;
+  font-size: 1rem;
   font-weight: 700;
   color: #1c232b;
 }
@@ -105,7 +106,26 @@
 /* Updated logo icon color to peach */
 .logoIcon {
   color: #e8b7a0;
-  font-size: 0.8rem; 
+  font-size: 0.8rem;
+}
+
+.footerLogo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1c232b;
+  /* Fixed logo sizing and centering */
+}
+
+.footerLogoImg {
+  /* Added styles to fix logo size and centered positioning */
+  height: 40px;
+  width: auto;
+  display: block;
 }
 
 /* ====== Tabs ====== */
@@ -340,18 +360,6 @@
 
 .signupLink a:hover {
   text-decoration: underline;
-}
-
-/* ====== Footer Logo ====== */
-.footerLogo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-top: 2rem;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #1c232b;
 }
 
 /* ====== Responsive ====== */

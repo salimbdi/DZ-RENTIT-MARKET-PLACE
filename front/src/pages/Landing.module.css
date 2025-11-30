@@ -602,30 +602,50 @@
 
 .officeCard {
   background: white;
-  padding: 2rem;
-  border-radius: 8px;
+  padding: 2rem 1.5rem;
+  border-radius: 12px;
   border: 1px solid #e0e0e0;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.officeCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .officeIcon {
-  font-size: 2.5rem;
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Much smaller icon-sized images */
+.officeImage {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  transition: all 0.3s ease;
+}
+
+.officeCard:hover .officeImage {
+  transform: scale(1.1);
 }
 
 .officeCard h3 {
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   color: #1a1a1a;
   font-weight: 600;
-  margin-bottom: 0.5rem;
+  margin-bottom: 1rem;
 }
 
 .officeCard p {
   color: #666;
   font-size: 0.9rem;
-  line-height: 1.6;
+  line-height: 1.5;
+  margin: 0;
 }
-
 /* ============= RESPONSIVE ============= */
 @media (max-width: 768px) {
   .heroTitle {

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom"
 import styles from "./Landing.module.css"
+import RecentItemsCarousel from "../components/RecentItemsCarousel"
 
 export default function Landing() {
   return (
@@ -33,118 +34,85 @@ export default function Landing() {
         </p>
 
         <div className={styles.pillarsGrid}>
-  <div className={styles.pillar}>
-    <div className={styles.pillarIcon}>
-      <img src="p1.png" alt="Our Vision" className={styles.pillarImg} />
-    </div>
-    <h3 className={styles.pillarTitle}>Our Vision</h3>
-    <p className={styles.pillarText}>
-      Creating a community where personal items are used efficiently, accessible to everyone, and trusted by all.
-    </p>
-  </div>
-
-  <div className={styles.pillar}>
-    <div className={styles.pillarIcon}>
-      <img src="p2.png" alt="Our Value" className={styles.pillarImg} />
-    </div>
-    <h3 className={styles.pillarTitle}>Our Value</h3>
-    <p className={styles.pillarText}>
-      Helping people save money and make the most of their belongings by enabling secure, convenient, and flexible rentals.
-    </p>
-  </div>
-
-  <div className={styles.pillar}>
-    <div className={styles.pillarIcon}>
-      <img src="p3.png" alt="Our Partnership" className={styles.pillarImg} />
-    </div>
-    <h3 className={styles.pillarTitle}>Our Partnership</h3>
-    <p className={styles.pillarText}>
-      Building stronger connections between owners and renters, fostering trust, shared benefits, and long-term engagement.
-    </p>
-  </div>
-</div>
-      </section>
-
-{/* Why Rent It Section */}
-<section className={styles.whyRent}>
-  <div className={styles.whyHeader}>
-    <span className={styles.badge}>Let's take a look</span>
-    <h2>Why Rent It?</h2>
-    <p>Discover the smart way to rent what you need and earn from the items you own</p>
-  </div>
-
-  <div className={styles.featuresGrid}>
-    <div className={styles.featureCard}>
-      <div className={styles.featureIcon}>
-        <img src="p4.png" alt="Smart Sharing" />
-      </div>
-      <h3>Smart Sharing</h3>
-      <p>
-        Unlock the full potential of your belongings by renting them out to others, turning underused items into
-        new opportunities and income.
-      </p>
-    </div>
-    <div className={styles.featureCard}>
-      <div className={styles.featureIcon}>
-        <img src="p5.png" alt="Easy Access" />
-      </div>
-      <h3>Easy Access</h3>
-      <p>
-        Find the tools, equipment, and gear you need exactly when you need them, without the cost and commitment
-        of buying.
-      </p>
-    </div>
-    <div className={styles.featureCard}>
-      <div className={styles.featureIcon}>
-        <img src="p6.png" alt="Trusted Community" />
-      </div>
-      <h3>Trusted Community</h3>
-      <p>
-        Connect with reliable users in a secure platform where trust, transparency, and fair use are at the core
-        of every transaction.
-      </p>
-    </div>
-  </div>
-</section>
-
-      {/* Recently Active Items */}
-      <section className={styles.recentItems}>
-        <h2>Recently active items</h2>
-        <div className={styles.itemsCarousel}>
-          <div className={styles.itemCard}>
-            <div className={styles.itemImage} style={{ backgroundImage: 'url("/classic-bicycle.png")' }}>
-              <span className={styles.popularBadge}>POPULAR</span>
+          <div className={styles.pillar}>
+            <div className={styles.pillarIcon}>
+              <img src="p1.png" alt="Our Vision" className={styles.pillarImg} />
             </div>
-            <h4>Used Bicycle</h4>
-            <p className={styles.price}>D.a 500 - 700/day</p>
-            <p className={styles.owner}>by Karim B</p>
+            <h3 className={styles.pillarTitle}>Our Vision</h3>
+            <p className={styles.pillarText}>
+              Creating a community where personal items are used efficiently, accessible to everyone, and trusted by
+              all.
+            </p>
           </div>
-          <div className={styles.itemCard}>
-            <div className={styles.itemImage} style={{ backgroundImage: 'url("/wooden-dining-table.png")' }}>
-              <span className={styles.popularBadge}>POPULAR</span>
+
+          <div className={styles.pillar}>
+            <div className={styles.pillarIcon}>
+              <img src="p2.png" alt="Our Value" className={styles.pillarImg} />
             </div>
-            <h4>Table</h4>
-            <p className={styles.price}>D.a 300 - 500/day</p>
-            <p className={styles.owner}>by Mahrez.R</p>
+            <h3 className={styles.pillarTitle}>Our Value</h3>
+            <p className={styles.pillarText}>
+              Helping people save money and make the most of their belongings by enabling secure, convenient, and
+              flexible rentals.
+            </p>
           </div>
-          <div className={styles.itemCard}>
-            <div className={styles.itemImage} style={{ backgroundImage: 'url("/modern-laptop-workspace.png")' }}>
-              <span className={styles.popularBadge}>POPULAR</span>
+
+          <div className={styles.pillar}>
+            <div className={styles.pillarIcon}>
+              <img src="p3.png" alt="Our Partnership" className={styles.pillarImg} />
             </div>
-            <h4>Used HP Laptop</h4>
-            <p className={styles.price}>D.a 1000 - 1200/day</p>
-            <p className={styles.owner}>by Slimani.J</p>
-          </div>
-          <div className={styles.itemCard}>
-            <div className={styles.itemImage} style={{ backgroundImage: 'url("/studio-equipment.jpg")' }}>
-              <span className={styles.popularBadge}>POPULAR</span>
-            </div>
-            <h4>Studio Equipment</h4>
-            <p className={styles.price}>D.a 5000 - 7000/day</p>
-            <p className={styles.owner}>by DJ.SNAKE</p>
+            <h3 className={styles.pillarTitle}>Our Partnership</h3>
+            <p className={styles.pillarText}>
+              Building stronger connections between owners and renters, fostering trust, shared benefits, and long-term
+              engagement.
+            </p>
           </div>
         </div>
       </section>
+
+      {/* Why Rent It Section */}
+      <section className={styles.whyRent}>
+        <div className={styles.whyHeader}>
+          <span className={styles.badge}>Let's take a look</span>
+          <h2>Why Rent It?</h2>
+          <p>Discover the smart way to rent what you need and earn from the items you own</p>
+        </div>
+
+        <div className={styles.featuresGrid}>
+          <div className={styles.featureCard}>
+            <div className={styles.featureIcon}>
+              <img src="p4.png" alt="Smart Sharing" />
+            </div>
+            <h3>Smart Sharing</h3>
+            <p>
+              Unlock the full potential of your belongings by renting them out to others, turning underused items into
+              new opportunities and income.
+            </p>
+          </div>
+          <div className={styles.featureCard}>
+            <div className={styles.featureIcon}>
+              <img src="p5.png" alt="Easy Access" />
+            </div>
+            <h3>Easy Access</h3>
+            <p>
+              Find the tools, equipment, and gear you need exactly when you need them, without the cost and commitment
+              of buying.
+            </p>
+          </div>
+          <div className={styles.featureCard}>
+            <div className={styles.featureIcon}>
+              <img src="p6.png" alt="Trusted Community" />
+            </div>
+            <h3>Trusted Community</h3>
+            <p>
+              Connect with reliable users in a secure platform where trust, transparency, and fair use are at the core
+              of every transaction.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Recently Active Items */}
+      <RecentItemsCarousel />
 
       {/* Testimonials */}
       <section className={styles.testimonials}>
@@ -272,28 +240,34 @@ export default function Landing() {
       </section>
 
       {/* Offices Section */}
-      <section className={styles.offices}>
-        <h2>Our Global Offices</h2>
-        <p>Visit us at any of our locations</p>
+<section className={styles.offices}>
+  <h2>Our Global Offices</h2>
+  <p>Visit us at any of our locations</p>
 
-        <div className={styles.officesGrid}>
-          <div className={styles.officeCard}>
-            <div className={styles.officeIcon}>📍</div>
-            <h3>Constantine - Algeria</h3>
-            <p>Business Center, El Madania District, Constantine, Algeria</p>
-          </div>
-          <div className={styles.officeCard}>
-            <div className={styles.officeIcon}>📍</div>
-            <h3>Algiers, Algeria</h3>
-            <p>Bab Ezzouar Business District, Algiers, Algeria</p>
-          </div>
-          <div className={styles.officeCard}>
-            <div className={styles.officeIcon}>📍</div>
-            <h3>Oran, Algeria</h3>
-            <p>Cansatiel Business District, Oran, Algeria</p>
-          </div>
-        </div>
-      </section>
+  <div className={styles.officesGrid}>
+    <div className={styles.officeCard}>
+      <div className={styles.officeIcon}>
+        <img src="p7.png" alt="Constantine Office" className={styles.officeImage} />
+      </div>
+      <h3>Constantine - Algeria</h3>
+      <p>Business Center, El Madania District, Constantine, Algeria</p>
+    </div>
+    <div className={styles.officeCard}>
+      <div className={styles.officeIcon}>
+        <img src="p7.png" alt="Algiers Office" className={styles.officeImage} />
+      </div>
+      <h3>Algiers, Algeria</h3>
+      <p>Bab Ezzouar Business District, Algiers, Algeria</p>
+    </div>
+    <div className={styles.officeCard}>
+      <div className={styles.officeIcon}>
+        <img src="p7.png" alt="Oran Office" className={styles.officeImage} />
+      </div>
+      <h3>Oran, Algeria</h3>
+      <p>Cansatiel Business District, Oran, Algeria</p>
+    </div>
+  </div>
+</section>
     </div>
   )
 }
