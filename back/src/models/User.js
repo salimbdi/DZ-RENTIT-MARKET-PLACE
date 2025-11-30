@@ -14,6 +14,11 @@ class User extends Model {
         defaultValue: DataTypes.UUIDV4,
         primaryKey: true
       },
+      googleId: {
+        type: DataTypes.STRING,
+        allowNull: true,
+        unique: true
+      },
       email: {
         type: DataTypes.STRING,
         allowNull: false,
@@ -60,13 +65,20 @@ class User extends Model {
       timestamps: true,
       hooks: {
         beforeCreate: async (user) => {
-          if (user.password) {
+          // Only hash password if it exists and user is not using Google OAuth
+          if (user.password && !user.googleId) {
             const salt = await bcrypt.genSalt(10);
             user.password = await bcrypt.hash(user.password, salt);
+          } else if (user.googleId && !user.password) {
+            // For Google users, generate a random password
+            const randomPassword = require('crypto').randomBytes(32).toString('hex');
+            const salt = await bcrypt.genSalt(10);
+            user.password = await bcrypt.hash(randomPassword, salt);
           }
         },
         beforeUpdate: async (user) => {
-          if (user.changed('password')) {
+          // Only hash password if it's being changed and user is not using Google OAuth
+          if (user.changed('password') && user.password && !user.googleId) {
             const salt = await bcrypt.genSalt(10);
             user.password = await bcrypt.hash(user.password, salt);
           }

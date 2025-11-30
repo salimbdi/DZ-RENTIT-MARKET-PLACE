@@ -9,6 +9,7 @@ const { syncDatabase } = require('./models');
 
 // Import routes
 const authRoutes = require('./routes/authRoutes');
+const chatRoutes = require('./routes/chatRoutes');
 
 // Import middlewares
 const { errorHandler } = require('./middlewares/errorHandler');
@@ -36,6 +37,7 @@ app.get('/health', (req, res) => {
 
 // Routes
 app.use('/api/auth', authRoutes);
+app.use('/api/chat', chatRoutes);
 
 // 404 handler
 app.use((req, res) => {

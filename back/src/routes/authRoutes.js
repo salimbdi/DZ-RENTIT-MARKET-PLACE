@@ -7,7 +7,7 @@ const {
   getProfile
 } = require('../controllers/authController');
 const { authenticateToken } = require('../middlewares/authMiddleware');
-
+const { googleAuth } = require('../controllers/googleAuthController');
 const router = express.Router();
 
 /**
@@ -16,6 +16,12 @@ const router = express.Router();
  * @access  Public
  */
 router.post('/signup', signup);
+/**
+ * @route   POST /api/auth/google
+ * @desc    Authenticate with Google
+ * @access  Public
+ */
+router.post('/google', googleAuth);
 
 /**
  * @route   POST /api/auth/verify-email

@@ -72,6 +72,7 @@ exports.getUserConversations = async (req, res) => {
   try {
     const userId = req.userId;
 
+    // Get all conversations for the user
     const conversations = await Conversation.findAll({
       where: {
         [Op.or]: [
@@ -83,31 +84,48 @@ exports.getUserConversations = async (req, res) => {
         {
           model: User,
           as: 'participant1',
-          attributes: ['id', 'firstName', 'lastName', 'email', 'profilePicture']
+          attributes: ['id', 'firstName', 'lastName', 'email', 'profilePicture'],
+          required: false
         },
         {
           model: User,
           as: 'participant2',
-          attributes: ['id', 'firstName', 'lastName', 'email', 'profilePicture']
-        },
-        {
-          model: Message,
-          as: 'messages',
-          limit: 1,
-          order: [['createdAt', 'DESC']],
+          attributes: ['id', 'firstName', 'lastName', 'email', 'profilePicture'],
+          required: false
+        }
+      ],
+      order: [
+        ['lastMessageAt', 'DESC'],
+        ['createdAt', 'DESC']
+      ]
+    });
+
+    // Get the last message for each conversation separately
+    // This avoids complex ordering issues with SQLite
+    const conversationsWithMessages = await Promise.all(
+      conversations.map(async (conversation) => {
+        const lastMessage = await Message.findOne({
+          where: { conversationId: conversation.id },
           include: [{
             model: User,
             as: 'sender',
-            attributes: ['id', 'firstName', 'lastName']
-          }]
-        }
-      ],
-      order: [['lastMessageAt', 'DESC']]
-    });
+            attributes: ['id', 'firstName', 'lastName'],
+            required: false
+          }],
+          order: [['createdAt', 'DESC']]
+        });
+
+        // Convert to plain object and add messages array
+        const conversationData = conversation.toJSON();
+        conversationData.messages = lastMessage ? [lastMessage.toJSON()] : [];
+
+        return conversationData;
+      })
+    );
 
     res.status(200).json({
       success: true,
-      data: { conversations }
+      data: { conversations: conversationsWithMessages }
     });
 
   } catch (error) {

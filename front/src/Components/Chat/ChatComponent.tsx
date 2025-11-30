@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import io, { Socket } from 'socket.io-client';
+import styles from './ChatComponent.module.css';
 
 interface Message {
   id: string;
@@ -126,24 +127,11 @@ const ChatComponent: React.FC<ChatComponentProps> = ({
   };
 
   return (
-    <div className="chat-container" style={{ 
-      display: 'flex', 
-      flexDirection: 'column', 
-      height: '600px',
-      border: '1px solid #ddd',
-      borderRadius: '8px',
-      overflow: 'hidden',
-      backgroundColor: '#fff'
-    }}>
-      <div className="messages" style={{
-        flex: 1,
-        overflowY: 'auto',
-        padding: '20px',
-        backgroundColor: '#f5f5f5'
-      }}>
+    <div className={styles.chatContainer}>
+      <div className={styles.messagesContainer}>
         {messages.length === 0 ? (
-          <div style={{ textAlign: 'center', color: '#999', marginTop: '50%' }}>
-            لا توجد رسائل بعد. ابدأ المحادثة!
+          <div className={styles.emptyState}>
+            No messages yet. Start the conversation!
           </div>
         ) : (
           messages.map((msg) => {
@@ -151,38 +139,21 @@ const ChatComponent: React.FC<ChatComponentProps> = ({
             return (
               <div
                 key={msg.id}
-                style={{
-                  display: 'flex',
-                  justifyContent: isOwnMessage ? 'flex-end' : 'flex-start',
-                  marginBottom: '10px'
-                }}
+                className={`${styles.messageWrapper} ${isOwnMessage ? styles.own : ''}`}
               >
-                <div style={{
-                  maxWidth: '70%',
-                  padding: '10px 15px',
-                  borderRadius: '18px',
-                  backgroundColor: isOwnMessage ? '#007bff' : '#fff',
-                  color: isOwnMessage ? '#fff' : '#000',
-                  boxShadow: '0 1px 2px rgba(0,0,0,0.1)'
-                }}>
+                <div className={`${styles.messageBubble} ${isOwnMessage ? styles.own : styles.other}`}>
                   {!isOwnMessage && msg.sender && (
-                    <div style={{ 
-                      fontSize: '12px', 
-                      fontWeight: 'bold',
-                      marginBottom: '5px',
-                      opacity: 0.8
-                    }}>
+                    <div className={styles.senderName}>
                       {msg.sender.firstName} {msg.sender.lastName}
                     </div>
                   )}
-                  <div>{msg.content}</div>
-                  <div style={{ 
-                    fontSize: '10px', 
-                    marginTop: '5px',
-                    opacity: 0.7
-                  }}>
-                    {new Date(msg.createdAt).toLocaleTimeString()}
-                  </div>
+                  <div className={styles.messageContent}>{msg.content}</div>
+                  <span className={styles.messageTime}>
+                    {new Date(msg.createdAt).toLocaleTimeString([], { 
+                      hour: '2-digit', 
+                      minute: '2-digit' 
+                    })}
+                  </span>
                 </div>
               </div>
             );
@@ -191,43 +162,24 @@ const ChatComponent: React.FC<ChatComponentProps> = ({
         <div ref={messagesEndRef} />
       </div>
 
-      <div className="message-input" style={{
-        display: 'flex',
-        padding: '15px',
-        backgroundColor: '#fff',
-        borderTop: '1px solid #ddd'
-      }}>
+      <div className={styles.inputContainer}>
         <input
           type="text"
           value={newMessage}
           onChange={(e) => setNewMessage(e.target.value)}
           onKeyPress={handleKeyPress}
-          placeholder="اكتب رسالتك..."
-          style={{
-            flex: 1,
-            padding: '10px 15px',
-            border: '1px solid #ddd',
-            borderRadius: '20px',
-            outline: 'none',
-            fontSize: '14px'
-          }}
+          placeholder="Type your message..."
+          className={styles.messageInput}
         />
         <button
           onClick={sendMessage}
           disabled={!newMessage.trim()}
-          style={{
-            marginLeft: '10px',
-            padding: '10px 20px',
-            backgroundColor: newMessage.trim() ? '#007bff' : '#ccc',
-            color: '#fff',
-            border: 'none',
-            borderRadius: '20px',
-            cursor: newMessage.trim() ? 'pointer' : 'not-allowed',
-            fontSize: '14px',
-            fontWeight: 'bold'
-          }}
+          className={styles.sendButton}
         >
-          إرسال
+          <svg className={styles.sendIcon} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+          </svg>
+          Send
         </button>
       </div>
     </div>
