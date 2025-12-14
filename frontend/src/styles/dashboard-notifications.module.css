@@ -1,0 +1,150 @@
+/* Notifications Page */
+.notifications {
+  max-width: 900px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 32px;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: #6b7280;
+}
+
+.markAllButton {
+  background: transparent;
+  border: 1px solid #e5e7eb;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1a1a1a;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.markAllButton:hover {
+  background: #f9fafb;
+}
+
+/* Notifications List */
+.notificationsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.notificationCard {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.notificationCard:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.unread {
+  background: #faf5ff;
+  border-color: #e9d5ff;
+}
+
+.iconWrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icon-rental {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.icon-message {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.icon-review {
+  background: #fef3c7;
+  color: #f59e0b;
+}
+
+.icon-system {
+  background: #d1fae5;
+  color: #059669;
+}
+
+/* Content */
+.content {
+  flex: 1;
+}
+
+.notificationTitle {
+  font-size: 14px;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.notificationDate {
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+/* Unread Indicator */
+.unreadDot {
+  position: absolute;
+  top: 24px;
+  right: 20px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #a303a0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .markAllButton {
+    width: 100%;
+  }
+
+  .notificationCard {
+    padding: 16px;
+  }
+
+  .iconWrapper {
+    width: 40px;
+    height: 40px;
+  }
+}

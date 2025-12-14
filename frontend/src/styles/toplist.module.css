@@ -1,0 +1,51 @@
+/* New CSS module for TopList section */
+.section {
+  padding: 80px 20px;
+  background: white;
+  text-align: center;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.trophyWrapper {
+  width: 140px;
+  height: 140px;
+  background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 32px;
+  box-shadow: 0 10px 30px rgba(124, 58, 237, 0.3);
+}
+
+.trophy {
+  font-size: 64px;
+}
+
+.logo {
+  margin-bottom: 24px;
+}
+
+.logoImg {
+  width: 48px;
+  height: 48px;
+  margin-right: 8px;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: bold;
+  color: #1a1a1a;
+  margin-bottom: 24px;
+}
+
+.text {
+  font-size: 16px;
+  color: #666;
+  line-height: 1.7;
+  margin-bottom: 8px;
+}

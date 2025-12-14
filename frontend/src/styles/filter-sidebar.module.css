@@ -1,0 +1,216 @@
+/* Filter Sidebar - Matching landing page design */
+.sidebar {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 24px;
+  height: fit-content;
+  position: sticky;
+  top: 120px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.header {
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.section {
+  margin-bottom: 24px;
+}
+
+.section:last-child {
+  margin-bottom: 0;
+}
+
+.sectionTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 12px;
+}
+
+/* Radio Buttons */
+.radioGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.radioLabel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  color: #4b5563;
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+
+.radioLabel:hover {
+  color: #1a1a1a;
+}
+
+.radioInput {
+  display: none;
+}
+
+.radioCustom {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #d1d5db;
+  border-radius: 50%;
+  position: relative;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  background: #ffffff;
+}
+
+/* Changed teal #00bfa6 to magenta #A303A0 for selected state */
+.radioInput:checked + .radioCustom {
+  border-color: #a303a0;
+}
+
+.radioInput:checked + .radioCustom::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  background: #a303a0;
+  border-radius: 50%;
+}
+
+.radioText {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.starIcon {
+  width: 14px;
+  height: 14px;
+  color: #fbbf24;
+  fill: #fbbf24;
+}
+
+/* Date Inputs */
+.dateGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dateLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dateLabelText {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.dateInput {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #1a1a1a;
+  font-size: 14px;
+  transition: border-color 0.2s ease;
+}
+
+/* Changed focus color from teal to magenta */
+.dateInput:focus {
+  outline: none;
+  border-color: #a303a0;
+  background: #ffffff;
+}
+
+/* Price Inputs */
+.priceGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.priceLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.priceLabelText {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.priceInput {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #1a1a1a;
+  font-size: 14px;
+  transition: border-color 0.2s ease;
+}
+
+.priceInput:focus {
+  outline: none;
+  border-color: #a303a0;
+  background: #ffffff;
+}
+
+.priceInput::placeholder {
+  color: #9ca3af;
+}
+
+.priceHint {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+/* Location Input */
+.locationInput {
+  width: 100%;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #1a1a1a;
+  font-size: 14px;
+  transition: border-color 0.2s ease;
+}
+
+.locationInput:focus {
+  outline: none;
+  border-color: #a303a0;
+  background: #ffffff;
+}
+
+.locationInput::placeholder {
+  color: #9ca3af;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    position: static;
+  }
+}
