@@ -1,29 +1,73 @@
-version: '3.8'
-
 services:
-  postgres:
+  # PostgreSQL Database for the application (optional - can use Supabase instead)
+  db:
     image: postgres:15-alpine
-    container_name: dzrentit-postgres
+    container_name: dzrentit-db
     restart: unless-stopped
+    profiles:
+      - local-db
     environment:
       POSTGRES_USER: dzrentit_user
-      POSTGRES_PASSWORD: your_secure_postgres_password_here
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-your_secure_postgres_password_here}
       POSTGRES_DB: dzrentit_db
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U dzrentit_user -d dzrentit_db"]
       interval: 10s
       timeout: 5s
       retries: 5
+    networks:
+      - app-network
+
+  # Backend API server
+  backend:
+    build:
+      context: ./back
+      dockerfile: Dockerfile
+    container_name: dzrentit-backend
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    env_file:
+      - ./back/.env
+    environment:
+      - NODE_ENV=production
+      - DOCKER_ENV=true
+      - PORT=5000
+      - FRONTEND_URL=${FRONTEND_URL:-http://localhost:5173}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    networks:
+      - app-network
+
+  # (Optional) Frontend service placeholder - to be implemented when frontend is available
+  # frontend:
+  #   build:
+  #     context: ./front
+  #     dockerfile: Dockerfile
+  #   container_name: dzrentit-frontend
+  #   restart: unless-stopped
+  #   ports:
+  #     - "5173:5173"
+  #   depends_on:
+  #     - backend
+  #   environment:
+  #     - VITE_API_URL=http://localhost:5000
+  #   networks:
+  #     - app-network
+
+networks:
+  app-network:
+    driver: bridge
 
 volumes:
   postgres_data:
     driver: local
-
-
-
-
-    

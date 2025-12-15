@@ -9,6 +9,8 @@ const { syncDatabase } = require('./models');
 
 // Import routes
 const authRoutes = require('./routes/authRoutes');
+const itemRoutes = require('./routes/itemRoutes');
+const categoryRoutes = require('./routes/categoryRoutes');
 
 // Import middlewares
 const { errorHandler } = require('./middlewares/errorHandler');
@@ -25,6 +27,36 @@ app.use(cors({
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// Root endpoint - API documentation
+app.get('/', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'Welcome to DZ-RentIt API',
+    version: '1.0.0',
+    endpoints: {
+      health: 'GET /health',
+      auth: {
+        signup: 'POST /api/auth/signup',
+        login: 'POST /api/auth/login',
+        verifyEmail: 'POST /api/auth/verify-email',
+        resendCode: 'POST /api/auth/resend-code',
+        profile: 'GET /api/auth/profile'
+      },
+      items: {
+        list: 'GET /api/items',
+        get: 'GET /api/items/:id',
+        create: 'POST /api/items',
+        update: 'PUT /api/items/:id',
+        delete: 'DELETE /api/items/:id'
+      },
+      categories: {
+        list: 'GET /api/categories',
+        flat: 'GET /api/categories/flat'
+      }
+    }
+  });
+});
+
 // Health check endpoint
 app.get('/health', (req, res) => {
   res.status(200).json({
@@ -36,6 +68,8 @@ app.get('/health', (req, res) => {
 
 // Routes
 app.use('/api/auth', authRoutes);
+app.use('/api/items', itemRoutes);
+app.use('/api/categories', categoryRoutes);
 
 // 404 handler
 app.use((req, res) => {

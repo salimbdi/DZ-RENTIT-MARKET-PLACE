@@ -1,11 +1,12 @@
 const jwt = require('jsonwebtoken');
 const { User, VerificationCode } = require('../models');
+const { SUPABASE_CLIENT } = require('../config/database');
 const { generateVerificationCode } = require('../utils/generateCode');
 const { sendVerificationEmail, sendWelcomeEmail } = require('../utils/emailService');
 require('dotenv/config');
 
 /**
- * Sign Up - Register new user
+ * Sign Up - Register new user using Supabase Auth
  */
 exports.signup = async (req, res) => {
   try {
@@ -19,7 +20,7 @@ exports.signup = async (req, res) => {
       });
     }
 
-    // Check if user already exists
+    // Check if user already exists in our users table
     const existingUser = await User.findOne({ where: { email } });
     if (existingUser) {
       return res.status(400).json({
@@ -28,10 +29,31 @@ exports.signup = async (req, res) => {
       });
     }
 
-    // Create user
-    const user = await User.create({
+    // Create user in Supabase Auth first
+    const { data: authData, error: authError } = await SUPABASE_CLIENT.auth.admin.createUser({
       email,
       password,
+      email_confirm: false, // We'll handle verification ourselves
+      user_metadata: {
+        firstName,
+        lastName,
+        phoneNumber
+      }
+    });
+
+    if (authError) {
+      console.error('Supabase auth error:', authError);
+      return res.status(400).json({
+        success: false,
+        message: authError.message || 'Failed to create user account'
+      });
+    }
+
+    // Create user in our public users table with the Supabase auth user ID
+    const user = await User.create({
+      id: authData.user.id, // Use the same ID from Supabase Auth
+      email,
+      password, // This will be hashed by the model hook
       firstName,
       lastName,
       phoneNumber
