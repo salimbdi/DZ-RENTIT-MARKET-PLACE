@@ -22,7 +22,7 @@ export default function Landing() {
             whenever you need it.
           </p>
           <div className={styles.heroButtons}>
-            <Link to="/signup" className={styles.btnPrimary}>
+            <Link to="./SignupPage.tsx" className={styles.btnPrimary}>
               Get Started
             </Link>
             <Link to="/login" className={styles.btnSecondary}>
