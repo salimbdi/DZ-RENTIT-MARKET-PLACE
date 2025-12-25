@@ -1,37 +1,43 @@
-"use client"
+"use client";
 
-import ProductCard from "./ui/ProductCard"
-import { allItems } from "../data/items"
-import type { Item } from "../types"
-import styles from "../styles/recent-items.module.css"
+import  ProductCard  from "./ui/ProductCard";
+
+import { allItems } from "../data/items";
+import type { Item } from "../types";
 
 interface RecentItemsProps {
-  onItemSelect?: (item: Item) => void
+  onItemSelect?: (item: Item) => void;
 }
 
 export default function RecentItems({ onItemSelect }: RecentItemsProps) {
-  // Get first 3 items as "recent" items
-  const recentItems = allItems.slice(0, 3)
+  const recentItems = allItems.slice(0, 3);
 
   const handleItemClick = (item: Item) => {
-    onItemSelect?.(item)
-  }
+    onItemSelect?.(item);
+  };
 
   const handleFavorite = (item: Item) => {
-    console.log("Favorited:", item.title)
-  }
+    console.log("Favorited:", item.title);
+  };
 
   return (
-    <section className={styles.section}>
-      <div className={styles.container}>
-        <h2 className={styles.title}>Recently active items</h2>
+    <section className="py-16 px-5 bg-white">
+      <div className="max-w-[1200px] mx-auto">
+        <h2 className="text-2xl font-bold text-gray-900 mb-10">
+          Recently active items
+        </h2>
 
-        <div className={styles.grid}>
+        <div className="grid gap-8 grid-cols-[repeat(auto-fit,minmax(300px,1fr))]">
           {recentItems.map((item) => (
-            <ProductCard key={item.id} item={item} onSelect={handleItemClick} onFavorite={handleFavorite} />
+            <ProductCard
+              key={item.id}
+              item={item}
+              onSelect={handleItemClick}
+              onFavorite={handleFavorite}
+            />
           ))}
         </div>
       </div>
     </section>
-  )
+  );
 }

@@ -1,15 +1,14 @@
 "use client"
 
-import { useState, useEffect } from "react"
-import { useNavigate, useLocation } from "react-router-dom"
-import { useAuth } from "../contexts/AuthContext"
-import styles from "./VerifyEmail.module.css"
+import React, { useState, useEffect, type FormEvent } from "react"; 
+import { useNavigate, useLocation } from "react-router-dom";
+import { useAuth } from "../contexts/AuthContext";
 
 export default function VerifyEmail() {
   const navigate = useNavigate()
   const location = useLocation()
   const { verifyEmail, resendCode } = useAuth()
-  
+
   const [code, setCode] = useState("")
   const [email, setEmail] = useState(location.state?.email || "")
   const [loading, setLoading] = useState(false)
@@ -31,7 +30,8 @@ export default function VerifyEmail() {
     }
   }, [countdown])
 
-  const handleSubmit = async (e) => {
+   
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
     setError("")
     setSuccess("")
@@ -70,20 +70,26 @@ export default function VerifyEmail() {
   }
 
   return (
-    <div className={styles.wrapper}>
-      <div className={styles.container}>
-        <div className={styles.card}>
-          <h1 className={styles.title}>Verify Your Email</h1>
-          <p className={styles.subtitle}>
+    <div className="min-h-screen flex items-center justify-center p-5 bg-gradient-to-br from-indigo-500 to-purple-700">
+      <div className="w-full max-w-md">
+        <div className="bg-white p-10 rounded-xl shadow-lg">
+          <h1 className="text-2xl font-bold mb-3 text-center">Verify Your Email</h1>
+          <p className="text-gray-600 text-center mb-8">
             We've sent a 6-digit verification code to <strong>{email}</strong>
           </p>
 
-          {error && <div className={styles.error}>{error}</div>}
-          {success && <div className={styles.success}>{success}</div>}
+          {error && (
+            <div className="bg-red-100 text-red-700 px-4 py-3 rounded-md mb-6 text-center">{error}</div>
+          )}
+          {success && (
+            <div className="bg-green-100 text-green-700 px-4 py-3 rounded-md mb-6 text-center">{success}</div>
+          )}
 
-          <form onSubmit={handleSubmit} className={styles.form}>
-            <div className={styles.formGroup}>
-              <label htmlFor="code">Verification Code</label>
+          <form onSubmit={handleSubmit} className="mb-6">
+            <div className="mb-5">
+              <label htmlFor="code" className="block mb-2 font-medium text-gray-700">
+                Verification Code
+              </label>
               <input
                 type="text"
                 id="code"
@@ -92,26 +98,34 @@ export default function VerifyEmail() {
                 value={code}
                 onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
                 maxLength={6}
-                className={error ? styles.inputError : ""}
                 disabled={loading}
+                className={`w-full text-center text-xl tracking-widest px-4 py-3 rounded-lg border-2
+                  transition-colors
+                  ${
+                    error
+                      ? "border-red-600 focus:border-red-600"
+                      : "border-gray-300 focus:border-indigo-500"
+                  }
+                  outline-none disabled:bg-gray-100 disabled:cursor-not-allowed
+                `}
               />
             </div>
 
             <button
               type="submit"
-              className={styles.submitBtn}
               disabled={loading || code.length !== 6}
+              className="w-full bg-indigo-600 text-white font-semibold py-4 rounded-lg text-base hover:bg-indigo-700 disabled:opacity-60 disabled:cursor-not-allowed transition"
             >
               {loading ? "Verifying..." : "Verify Email"}
             </button>
           </form>
 
-          <div className={styles.resendSection}>
-            <p>Didn't receive the code?</p>
+          <div className="text-center pt-5 border-t border-gray-200">
+            <p className="text-gray-600 mb-2">Didn't receive the code?</p>
             <button
               onClick={handleResend}
               disabled={resendLoading || countdown > 0}
-              className={styles.resendBtn}
+              className="text-indigo-600 font-semibold underline disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {resendLoading
                 ? "Sending..."

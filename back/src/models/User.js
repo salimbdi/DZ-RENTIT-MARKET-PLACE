@@ -1,7 +1,7 @@
 const { DataTypes, Model } = require('sequelize');
 const bcrypt = require('bcrypt');
 
-class User extends Model {
+class User extends Model { 
   // Method to compare password
   async comparePassword(candidatePassword) {
     return await bcrypt.compare(candidatePassword, this.password);
@@ -38,6 +38,10 @@ class User extends Model {
       lastName: {
         type: DataTypes.STRING,
         allowNull: false
+      },
+      role: {
+        type: DataTypes.STRING,
+        allowNull: false,
       },
       phoneNumber: {
         type: DataTypes.STRING,

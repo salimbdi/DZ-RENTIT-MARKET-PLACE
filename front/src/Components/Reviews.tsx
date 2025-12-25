@@ -1,13 +1,11 @@
-"use client"
-
-import styles from "../styles/reviews.module.css"
+"use client";
 
 interface Review {
-  id: number
-  text: string
-  rating: number
-  item: string
-  time: string
+  id: number;
+  text: string;
+  rating: number;
+  item: string;
+  time: string;
 }
 
 export default function Reviews() {
@@ -40,32 +38,37 @@ export default function Reviews() {
       item: "Sarah L rented",
       time: "2 hours ago",
     },
-  ]
+  ];
 
   return (
-    <section className={styles.section}>
-      <div className={styles.container}>
-        <h2 className={styles.title}>Some love from our users</h2>
+    <section className="py-16 px-5 bg-gray-100">
+      <div className="max-w-[1200px] mx-auto">
+        <h2 className="text-2xl font-bold text-gray-900 text-center mb-10">
+          Some love from our users
+        </h2>
 
-        <div className={styles.grid}>
+        <div className="grid gap-5 grid-cols-[repeat(auto-fit,minmax(250px,1fr))]">
           {reviews.map((review) => (
-            <div key={review.id} className={styles.card}>
-              <div className={styles.timeRating}>
-                <span className={styles.time}>{review.time}</span>
-                <div className={styles.rating}>
+            <div
+              key={review.id}
+              className="bg-white p-6 rounded-xl shadow-sm transition-shadow transition-transform hover:shadow-lg hover:-translate-y-1"
+            >
+              <div className="flex justify-between items-center mb-4">
+                <span className="text-xs text-gray-500">{review.time}</span>
+                <div className="flex gap-1">
                   {[...Array(review.rating)].map((_, i) => (
-                    <span key={i} className={styles.heart}>
+                    <span key={i} className="text-red-600 text-sm">
                       ❤
                     </span>
                   ))}
                 </div>
               </div>
-              <p className={styles.text}>{review.text}</p>
-              <p className={styles.itemName}>{review.item}</p>
+              <p className="text-sm text-gray-800 leading-relaxed mb-4">{review.text}</p>
+              <p className="text-xs text-gray-600">{review.item}</p>
             </div>
           ))}
         </div>
       </div>
     </section>
-  )
+  );
 }

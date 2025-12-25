@@ -1,14 +1,27 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import api from '../services/api';
 
-const AuthContext = createContext(null);
+// 1. Define the Shape of the Context
+interface AuthContextType {
+  user: any;
+  loading: boolean;
+  login: (email: string, password: string) => Promise<{ success: boolean; message?: string }>;
+  signup: (userData: any) => Promise<any>;
+  verifyEmail: (email: string, code: string) => Promise<{ success: boolean; message?: string }>;
+  resendCode: (email: string) => Promise<any>;
+  logout: () => void;
+  googleLogin: (token: string) => Promise<{ success: boolean; message?: string }>;
+  isAuthenticated: boolean;
+}
 
-export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
+// 2. Initialize with the type
+const AuthContext = createContext<AuthContextType | null>(null);
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
-
-  const googleLogin = async (token) => {
+  const googleLogin = async (token: string) => {
     try {
       const response = await api.googleAuth(token);
       if (response.success) {
@@ -16,12 +29,11 @@ export function AuthProvider({ children }) {
         return { success: true };
       }
       return { success: false, message: response.message };
-    } catch (error) {
+    } catch (error: any) {
       return { success: false, message: error.message };
     }
   };
   
-  // Check if user is logged in on mount
   useEffect(() => {
     const checkAuth = async () => {
       const token = api.getToken();
@@ -40,7 +52,7 @@ export function AuthProvider({ children }) {
     checkAuth();
   }, []);
 
-  const login = async (email, password) => {
+  const login = async (email: string, password: string) => {
     try {
       const response = await api.login(email, password);
       if (response.success) {
@@ -48,21 +60,21 @@ export function AuthProvider({ children }) {
         return { success: true };
       }
       return { success: false, message: response.message };
-    } catch (error) {
+    } catch (error: any) {
       return { success: false, message: error.message };
     }
   };
 
-  const signup = async (userData) => {
+  const signup = async (userData: any) => {
     try {
       const response = await api.signup(userData);
       return response;
-    } catch (error) {
+    } catch (error: any) {
       return { success: false, message: error.message };
     }
   };
 
-  const verifyEmail = async (email, code) => {
+  const verifyEmail = async (email: string, code: string) => {
     try {
       const response = await api.verifyEmail(email, code);
       if (response.success) {
@@ -70,16 +82,16 @@ export function AuthProvider({ children }) {
         return { success: true };
       }
       return { success: false, message: response.message };
-    } catch (error) {
+    } catch (error: any) {
       return { success: false, message: error.message };
     }
   };
 
-  const resendCode = async (email) => {
+  const resendCode = async (email: string) => {
     try {
       const response = await api.resendVerificationCode(email);
       return response;
-    } catch (error) {
+    } catch (error: any) {
       return { success: false, message: error.message };
     }
   };
@@ -87,7 +99,6 @@ export function AuthProvider({ children }) {
   const logout = () => {
     api.logout();
     setUser(null);
-    // Navigation will be handled by the component calling logout
     window.location.href = '/login';
   };
 

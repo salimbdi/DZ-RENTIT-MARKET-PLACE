@@ -4,7 +4,6 @@ import { useState, useEffect } from "react"
 import { useNavigate } from "react-router-dom"
 import { useAuth } from "../contexts/AuthContext"
 import api from "../services/api"
-import styles from "./ConversationsList.module.css"
 
 export default function ConversationsList() {
   const navigate = useNavigate()
@@ -68,17 +67,20 @@ export default function ConversationsList() {
 
   if (authLoading || loading) {
     return (
-      <div className={styles.wrapper}>
-        <div className={styles.loading}>Loading conversations...</div>
+      <div className="min-h-[calc(100vh-80px)] max-w-[1200px] mx-auto p-8 bg-gray-100 flex items-center justify-center">
+        <div className="text-center text-gray-600 text-lg">Loading conversations...</div>
       </div>
     )
   }
 
   if (error) {
     return (
-      <div className={styles.wrapper}>
-        <div className={styles.error}>{error}</div>
-        <button onClick={loadConversations} className={styles.retryBtn}>
+      <div className="min-h-[calc(100vh-80px)] max-w-[1200px] mx-auto p-8 bg-gray-100 text-center">
+        <div className="text-red-600 text-lg mb-4">{error}</div>
+        <button
+          onClick={loadConversations}
+          className="mx-auto px-6 py-3 bg-[#e0a27b] text-white rounded-lg font-semibold hover:bg-[#d4915c] transition"
+        >
           Retry
         </button>
       </div>
@@ -86,21 +88,24 @@ export default function ConversationsList() {
   }
 
   return (
-    <div className={styles.wrapper}>
-      <div className={styles.header}>
-        <h1 className={styles.title}>My Conversations</h1>
-        <button onClick={loadConversations} className={styles.refreshBtn}>
+    <div className="min-h-[calc(100vh-80px)] max-w-[1200px] mx-auto p-8 bg-gray-100">
+      <div className="flex flex-col md:flex-row md:justify-between md:items-center mb-8 gap-4">
+        <h1 className="text-2xl md:text-3xl font-bold text-[#1c232b]">My Conversations</h1>
+        <button
+          onClick={loadConversations}
+          className="px-6 py-3 bg-[#e0a27b] text-white rounded-lg font-semibold transition hover:bg-[#d4915c] hover:-translate-y-0.5 hover:shadow-md"
+        >
           Refresh
         </button>
       </div>
 
       {conversations.length === 0 ? (
-        <div className={styles.empty}>
-          <p>No conversations yet</p>
-          <p className={styles.emptySubtext}>Start a conversation from a rental listing</p>
+        <div className="bg-white rounded-xl shadow-md p-16 text-center">
+          <p className="text-xl text-[#1c232b] mb-2">No conversations yet</p>
+          <p className="text-gray-500 text-base">Start a conversation from a rental listing</p>
         </div>
       ) : (
-        <div className={styles.conversationsList}>
+        <div className="flex flex-col gap-4">
           {conversations.map((conversation) => {
             const otherParticipant = getOtherParticipant(conversation)
             const lastMessage = conversation.messages?.[0]
@@ -111,14 +116,19 @@ export default function ConversationsList() {
             return (
               <div
                 key={conversation.id}
-                className={styles.conversationItem}
                 onClick={() => navigate(`/chat/${conversation.id}`)}
+                className="flex items-center gap-4 p-5 bg-white rounded-xl shadow-md cursor-pointer transition
+                  hover:-translate-y-0.5 hover:shadow-lg hover:bg-gray-50"
               >
-                <div className={styles.avatar}>
+                <div
+                  className="w-14 h-14 rounded-full bg-gradient-to-br from-[#e0a27b] to-[#d4915c] flex items-center justify-center
+                    text-white font-bold text-lg flex-shrink-0 overflow-hidden"
+                >
                   {otherParticipant?.profilePicture ? (
                     <img
                       src={otherParticipant.profilePicture}
                       alt={displayName}
+                      className="w-full h-full object-cover"
                     />
                   ) : (
                     <span>
@@ -131,17 +141,23 @@ export default function ConversationsList() {
                     </span>
                   )}
                 </div>
-                <div className={styles.conversationInfo}>
-                  <div className={styles.conversationHeader}>
-                    <h3 className={styles.conversationName}>{displayName}</h3>
+
+                <div className="flex-1 min-w-0">
+                  <div className="flex justify-between items-center mb-1">
+                    <h3
+                      className="text-lg font-semibold text-[#1c232b] truncate"
+                      title={displayName}
+                    >
+                      {displayName}
+                    </h3>
                     {conversation.lastMessageAt && (
-                      <span className={styles.timestamp}>
+                      <span className="text-gray-500 text-sm ml-4 flex-shrink-0">
                         {formatDate(conversation.lastMessageAt)}
                       </span>
                     )}
                   </div>
                   {lastMessage && (
-                    <p className={styles.lastMessage}>
+                    <p className="text-gray-500 text-sm truncate">
                       {lastMessage.sender?.id === user.id ? "You: " : ""}
                       {lastMessage.content}
                     </p>
@@ -155,4 +171,3 @@ export default function ConversationsList() {
     </div>
   )
 }
-

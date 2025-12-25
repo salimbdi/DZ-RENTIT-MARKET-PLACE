@@ -1,10 +1,7 @@
 "use client"
 
-import type React from "react"
-
-import { useState } from "react"
+import React, { useState } from "react"
 import { Upload, X } from "lucide-react"
-import styles from "../../styles/dashboard-add-item.module.css"
 
 interface DashboardAddItemProps {
   onSuccess: () => void
@@ -70,17 +67,23 @@ export default function DashboardAddItem({ onSuccess }: DashboardAddItemProps) {
   }
 
   return (
-    <div className={styles.addItem}>
-      <div className={styles.header}>
-        <h1 className={styles.title}>Add New Item</h1>
-        <p className={styles.subtitle}>Fill in the details to list your item for rent</p>
+    <div className="max-w-[900px] mx-auto px-4">
+      {/* Header */}
+      <div className="mb-8 md:mb-10">
+        <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">Add New Item</h1>
+        <p className="text-base text-gray-500">Fill in the details to list your item for rent</p>
       </div>
 
-      <form onSubmit={handleSubmit} className={styles.form}>
-        <div className={styles.formGrid}>
+      {/* Form */}
+      <form
+        onSubmit={handleSubmit}
+        className="bg-white rounded-xl p-8 border border-gray-300"
+      >
+        {/* Grid for inputs */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-6 mb-6">
           {/* Item Name */}
-          <div className={styles.formGroup}>
-            <label htmlFor="name" className={styles.label}>
+          <div className="flex flex-col gap-2">
+            <label htmlFor="name" className="text-sm font-semibold text-gray-900">
               Item Name *
             </label>
             <input
@@ -90,14 +93,14 @@ export default function DashboardAddItem({ onSuccess }: DashboardAddItemProps) {
               value={formData.name}
               onChange={handleChange}
               placeholder="e.g., Canon EOS R5 Camera"
-              className={styles.input}
+              className="w-full px-4 py-3 border border-gray-300 rounded-md text-sm text-gray-900 bg-white transition focus:outline-none focus:ring-2 focus:ring-purple-700 focus:border-purple-700"
               required
             />
           </div>
 
           {/* Category */}
-          <div className={styles.formGroup}>
-            <label htmlFor="category" className={styles.label}>
+          <div className="flex flex-col gap-2">
+            <label htmlFor="category" className="text-sm font-semibold text-gray-900">
               Category *
             </label>
             <select
@@ -105,7 +108,7 @@ export default function DashboardAddItem({ onSuccess }: DashboardAddItemProps) {
               name="category"
               value={formData.category}
               onChange={handleChange}
-              className={styles.select}
+              className="w-full px-4 py-3 border border-gray-300 rounded-md text-sm text-gray-900 bg-white transition focus:outline-none focus:ring-2 focus:ring-purple-700 focus:border-purple-700"
               required
             >
               <option value="">Select a category</option>
@@ -118,8 +121,8 @@ export default function DashboardAddItem({ onSuccess }: DashboardAddItemProps) {
           </div>
 
           {/* Price */}
-          <div className={styles.formGroup}>
-            <label htmlFor="price" className={styles.label}>
+          <div className="flex flex-col gap-2">
+            <label htmlFor="price" className="text-sm font-semibold text-gray-900">
               Daily Price (DZ) *
             </label>
             <input
@@ -129,16 +132,16 @@ export default function DashboardAddItem({ onSuccess }: DashboardAddItemProps) {
               value={formData.price}
               onChange={handleChange}
               placeholder="0.00"
-              className={styles.input}
               min="0"
               step="0.01"
+              className="w-full px-4 py-3 border border-gray-300 rounded-md text-sm text-gray-900 bg-white transition focus:outline-none focus:ring-2 focus:ring-purple-700 focus:border-purple-700"
               required
             />
           </div>
 
           {/* Availability */}
-          <div className={styles.formGroup}>
-            <label htmlFor="availability" className={styles.label}>
+          <div className="flex flex-col gap-2">
+            <label htmlFor="availability" className="text-sm font-semibold text-gray-900">
               Availability *
             </label>
             <select
@@ -146,7 +149,7 @@ export default function DashboardAddItem({ onSuccess }: DashboardAddItemProps) {
               name="availability"
               value={formData.availability}
               onChange={handleChange}
-              className={styles.select}
+              className="w-full px-4 py-3 border border-gray-300 rounded-md text-sm text-gray-900 bg-white transition focus:outline-none focus:ring-2 focus:ring-purple-700 focus:border-purple-700"
               required
             >
               <option value="available">Available</option>
@@ -156,8 +159,8 @@ export default function DashboardAddItem({ onSuccess }: DashboardAddItemProps) {
         </div>
 
         {/* Description */}
-        <div className={styles.formGroup}>
-          <label htmlFor="description" className={styles.label}>
+        <div className="flex flex-col gap-2 mb-6">
+          <label htmlFor="description" className="text-sm font-semibold text-gray-900">
             Description *
           </label>
           <textarea
@@ -166,37 +169,50 @@ export default function DashboardAddItem({ onSuccess }: DashboardAddItemProps) {
             value={formData.description}
             onChange={handleChange}
             placeholder="Provide a detailed description of your item..."
-            className={styles.textarea}
             rows={5}
+            className="w-full px-4 py-3 border border-gray-300 rounded-md text-sm text-gray-900 bg-white transition resize-y focus:outline-none focus:ring-2 focus:ring-purple-700 focus:border-purple-700 font-sans"
             required
           />
         </div>
 
         {/* Image Upload */}
-        <div className={styles.formGroup}>
-          <label className={styles.label}>Images *</label>
-          <div className={styles.uploadArea}>
+        <div className="flex flex-col gap-3 mb-6">
+          <label className="text-sm font-semibold text-gray-900">Images *</label>
+
+          <div className="relative">
             <input
               type="file"
               id="images"
               accept="image/*"
               multiple
               onChange={handleImageUpload}
-              className={styles.fileInput}
+              className="hidden"
             />
-            <label htmlFor="images" className={styles.uploadLabel}>
+            <label
+              htmlFor="images"
+              className="flex flex-col items-center justify-center gap-3 p-12 border-2 border-dashed border-gray-300 rounded-lg bg-gray-50 text-gray-500 cursor-pointer transition hover:border-purple-700 hover:bg-purple-50"
+            >
               <Upload size={32} />
               <span>Click to upload images</span>
-              <span className={styles.uploadHint}>PNG, JPG up to 10MB</span>
+              <span className="text-xs text-gray-400">PNG, JPG up to 10MB</span>
             </label>
           </div>
 
           {images.length > 0 && (
-            <div className={styles.imagePreview}>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
               {images.map((image, index) => (
-                <div key={index} className={styles.previewItem}>
-                  <img src={image || "/placeholder.svg"} alt={`Preview ${index + 1}`} className={styles.previewImage} />
-                  <button type="button" onClick={() => removeImage(index)} className={styles.removeButton}>
+                <div key={index} className="relative aspect-square rounded-md overflow-hidden border border-gray-300">
+                  <img
+                    src={image || "/placeholder.svg"}
+                    alt={`Preview ${index + 1}`}
+                    className="w-full h-full object-cover"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => removeImage(index)}
+                    className="absolute top-2 right-2 bg-black bg-opacity-60 text-white rounded-full w-6 h-6 flex items-center justify-center hover:bg-red-700 transition"
+                    aria-label={`Remove image ${index + 1}`}
+                  >
                     <X size={16} />
                   </button>
                 </div>
@@ -205,12 +221,18 @@ export default function DashboardAddItem({ onSuccess }: DashboardAddItemProps) {
           )}
         </div>
 
-        {/* Submit Buttons */}
-        <div className={styles.formActions}>
-          <button type="button" className={styles.cancelButton}>
+        {/* Form Actions */}
+        <div className="flex flex-col sm:flex-row gap-3 justify-end border-t border-gray-300 pt-6">
+          <button
+            type="button"
+            className="px-6 py-3 border border-gray-300 rounded-md text-sm font-semibold text-gray-500 hover:bg-gray-100 transition"
+          >
             Cancel
           </button>
-          <button type="submit" className={styles.submitButton}>
+          <button
+            type="submit"
+            className="px-8 py-3 bg-gradient-to-tr from-yellow-400 to-yellow-600 text-white rounded-md text-sm font-semibold shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-transform"
+          >
             Publish Item
           </button>
         </div>

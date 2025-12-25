@@ -112,21 +112,17 @@ Message.belongsTo(User, {
 });
 
 // Sync database (create tables if they don't exist)
+// Replace the sync block with:
 const syncDatabase = async () => {
   try {
-    // For SQLite, use force: false and alter: false to avoid foreign key issues
-    const dialect = sequelize.getDialect();
-    if (dialect === 'sqlite') {
-      await sequelize.sync({ force: false });
-    } else {
-      await sequelize.sync({ alter: true });
-    }
+    await sequelize.sync({ force: false, alter: false });
     console.log('✅ Database synced successfully.');
   } catch (error) {
     console.error('❌ Error syncing database:', error);
     throw error;
   }
 };
+
 
 module.exports = {
   sequelize,

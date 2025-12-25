@@ -1,10 +1,8 @@
 "use client"
 
 import type React from "react"
-
 import { useState } from "react"
 import { User, MapPin, Mail, Phone, Lock, Camera } from "lucide-react"
-import styles from "../../styles/dashboard-settings.module.css"
 
 export default function DashboardSettings() {
   const [formData, setFormData] = useState({
@@ -22,7 +20,9 @@ export default function DashboardSettings() {
     confirmPassword: "",
   })
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
@@ -47,126 +47,144 @@ export default function DashboardSettings() {
   }
 
   return (
-    <div className={styles.settings}>
-      <div className={styles.header}>
-        <h1 className={styles.title}>Settings</h1>
-        <p className={styles.subtitle}>Manage your account settings and preferences</p>
+    <div className="max-w-[900px] w-full">
+      {/* Header */}
+      <div className="mb-8">
+        <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-2">
+          Settings
+        </h1>
+        <p className="text-gray-500">
+          Manage your account settings and preferences
+        </p>
       </div>
 
-      <div className={styles.content}>
+      <div className="flex flex-col gap-6">
         {/* Profile Section */}
-        <div className={styles.section}>
-          <div className={styles.sectionHeader}>
-            <h2 className={styles.sectionTitle}>Profile Information</h2>
+        <div className="bg-white border border-gray-200 rounded-xl p-6 md:p-8">
+          <div className="mb-6 pb-4 border-b border-gray-200">
+            <h2 className="text-lg font-semibold text-gray-900">
+              Profile Information
+            </h2>
           </div>
 
-          <div className={styles.avatarSection}>
-            <div className={styles.avatarPreview}>
-              <span className={styles.avatarInitials}>JD</span>
+          {/* Avatar */}
+          <div className="flex flex-col md:flex-row gap-6 items-start md:items-center mb-8 pb-6 border-b border-gray-200">
+            <div className="w-24 h-24 rounded-full bg-gradient-to-br from-orange-400 to-orange-500 flex items-center justify-center shrink-0">
+              <span className="text-3xl font-bold text-white">JD</span>
             </div>
-            <div className={styles.avatarActions}>
-              <button className={styles.changeAvatarButton}>
+
+            <div className="flex flex-col gap-2">
+              <button
+                type="button"
+                className="flex items-center gap-2 px-5 py-2 rounded-md border border-gray-200 bg-gray-50 text-sm font-medium text-gray-900 hover:bg-gray-100 transition"
+              >
                 <Camera size={16} />
                 Change Photo
               </button>
-              <p className={styles.avatarHint}>JPG, PNG or GIF. Max size 2MB</p>
+              <p className="text-xs text-gray-400">
+                JPG, PNG or GIF. Max size 2MB
+              </p>
             </div>
           </div>
 
-          <form onSubmit={handleSubmit} className={styles.form}>
-            <div className={styles.formGrid}>
-              <div className={styles.formGroup}>
-                <label htmlFor="firstName" className={styles.label}>
+          {/* Profile Form */}
+          <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {/* First Name */}
+              <div className="flex flex-col gap-2">
+                <label className="flex items-center gap-2 text-sm font-semibold text-gray-900">
                   <User size={16} />
                   First Name
                 </label>
                 <input
                   type="text"
-                  id="firstName"
                   name="firstName"
                   value={formData.firstName}
                   onChange={handleChange}
-                  className={styles.input}
+                  className="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-[#a303a0] focus:ring-2 focus:ring-[#a303a0]/10"
                 />
               </div>
 
-              <div className={styles.formGroup}>
-                <label htmlFor="lastName" className={styles.label}>
+              {/* Last Name */}
+              <div className="flex flex-col gap-2">
+                <label className="flex items-center gap-2 text-sm font-semibold text-gray-900">
                   <User size={16} />
                   Last Name
                 </label>
                 <input
                   type="text"
-                  id="lastName"
                   name="lastName"
                   value={formData.lastName}
                   onChange={handleChange}
-                  className={styles.input}
+                  className="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-[#a303a0] focus:ring-2 focus:ring-[#a303a0]/10"
                 />
               </div>
 
-              <div className={styles.formGroup}>
-                <label htmlFor="email" className={styles.label}>
+              {/* Email */}
+              <div className="flex flex-col gap-2">
+                <label className="flex items-center gap-2 text-sm font-semibold text-gray-900">
                   <Mail size={16} />
                   Email
                 </label>
                 <input
                   type="email"
-                  id="email"
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  className={styles.input}
+                  className="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-[#a303a0] focus:ring-2 focus:ring-[#a303a0]/10"
                 />
               </div>
 
-              <div className={styles.formGroup}>
-                <label htmlFor="phone" className={styles.label}>
+              {/* Phone */}
+              <div className="flex flex-col gap-2">
+                <label className="flex items-center gap-2 text-sm font-semibold text-gray-900">
                   <Phone size={16} />
                   Phone
                 </label>
                 <input
                   type="tel"
-                  id="phone"
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
-                  className={styles.input}
+                  className="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-[#a303a0] focus:ring-2 focus:ring-[#a303a0]/10"
                 />
               </div>
             </div>
 
-            <div className={styles.formGroup}>
-              <label htmlFor="location" className={styles.label}>
+            {/* Location */}
+            <div className="flex flex-col gap-2">
+              <label className="flex items-center gap-2 text-sm font-semibold text-gray-900">
                 <MapPin size={16} />
                 Location
               </label>
               <input
                 type="text"
-                id="location"
                 name="location"
                 value={formData.location}
                 onChange={handleChange}
-                className={styles.input}
+                className="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-[#a303a0] focus:ring-2 focus:ring-[#a303a0]/10"
               />
             </div>
 
-            <div className={styles.formGroup}>
-              <label htmlFor="bio" className={styles.label}>
+            {/* Bio */}
+            <div className="flex flex-col gap-2">
+              <label className="text-sm font-semibold text-gray-900">
                 Bio
               </label>
               <textarea
-                id="bio"
                 name="bio"
+                rows={4}
                 value={formData.bio}
                 onChange={handleChange}
-                className={styles.textarea}
-                rows={4}
+                className="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm resize-y focus:outline-none focus:border-[#a303a0] focus:ring-2 focus:ring-[#a303a0]/10"
               />
             </div>
 
-            <div className={styles.formActions}>
-              <button type="submit" className={styles.submitButton}>
+            <div className="flex justify-end pt-4 border-t border-gray-200">
+              <button
+                type="submit"
+                className="w-full md:w-auto px-8 py-3 rounded-lg bg-gradient-to-br from-orange-400 to-orange-500 text-white text-sm font-semibold shadow-md hover:shadow-lg hover:-translate-y-0.5 transition"
+              >
                 Save Changes
               </button>
             </div>
@@ -174,59 +192,41 @@ export default function DashboardSettings() {
         </div>
 
         {/* Password Section */}
-        <div className={styles.section}>
-          <div className={styles.sectionHeader}>
-            <h2 className={styles.sectionTitle}>Change Password</h2>
+        <div className="bg-white border border-gray-200 rounded-xl p-6 md:p-8">
+          <div className="mb-6 pb-4 border-b border-gray-200">
+            <h2 className="text-lg font-semibold text-gray-900">
+              Change Password
+            </h2>
           </div>
 
-          <form onSubmit={handlePasswordSubmit} className={styles.form}>
-            <div className={styles.formGroup}>
-              <label htmlFor="currentPassword" className={styles.label}>
-                <Lock size={16} />
-                Current Password
-              </label>
-              <input
-                type="password"
-                id="currentPassword"
-                name="currentPassword"
-                value={passwordData.currentPassword}
-                onChange={handlePasswordChange}
-                className={styles.input}
-              />
-            </div>
+          <form onSubmit={handlePasswordSubmit} className="flex flex-col gap-6">
+            {(["currentPassword", "newPassword", "confirmPassword"] as const).map(
+              (field, index) => (
+                <div key={index} className="flex flex-col gap-2">
+                  <label className="flex items-center gap-2 text-sm font-semibold text-gray-900">
+                    <Lock size={16} />
+                    {field === "currentPassword"
+                      ? "Current Password"
+                      : field === "newPassword"
+                      ? "New Password"
+                      : "Confirm New Password"}
+                  </label>
+                  <input
+                    type="password"
+                    name={field}
+                    value={passwordData[field]}
+                    onChange={handlePasswordChange}
+                    className="w-full px-4 py-3 rounded-lg border border-gray-200 text-sm focus:outline-none focus:border-[#a303a0] focus:ring-2 focus:ring-[#a303a0]/10"
+                  />
+                </div>
+              )
+            )}
 
-            <div className={styles.formGroup}>
-              <label htmlFor="newPassword" className={styles.label}>
-                <Lock size={16} />
-                New Password
-              </label>
-              <input
-                type="password"
-                id="newPassword"
-                name="newPassword"
-                value={passwordData.newPassword}
-                onChange={handlePasswordChange}
-                className={styles.input}
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label htmlFor="confirmPassword" className={styles.label}>
-                <Lock size={16} />
-                Confirm New Password
-              </label>
-              <input
-                type="password"
-                id="confirmPassword"
-                name="confirmPassword"
-                value={passwordData.confirmPassword}
-                onChange={handlePasswordChange}
-                className={styles.input}
-              />
-            </div>
-
-            <div className={styles.formActions}>
-              <button type="submit" className={styles.submitButton}>
+            <div className="flex justify-end pt-4 border-t border-gray-200">
+              <button
+                type="submit"
+                className="w-full md:w-auto px-8 py-3 rounded-lg bg-gradient-to-br from-orange-400 to-orange-500 text-white text-sm font-semibold shadow-md hover:shadow-lg hover:-translate-y-0.5 transition"
+              >
                 Update Password
               </button>
             </div>

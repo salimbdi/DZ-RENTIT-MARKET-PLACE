@@ -1,9 +1,19 @@
 "use client"
 
 import type { ReactNode } from "react"
-import { LayoutDashboard, Package, PlusCircle, ShoppingBag, Bell, Settings, LogOut, Menu, X, User } from "lucide-react"
+import {
+  LayoutDashboard,
+  Package,
+  PlusCircle,
+  ShoppingBag,
+  Bell,
+  Settings,
+  LogOut,
+  Menu,
+  X,
+  User,
+} from "lucide-react"
 import { useState, useRef, useEffect } from "react"
-import styles from "../../styles/dashboard-layout.module.css"
 
 interface DashboardLayoutProps {
   children: ReactNode
@@ -58,34 +68,52 @@ export default function DashboardLayout({
   }
 
   return (
-    <div className={styles.dashboardContainer}>
+    <div className="min-h-screen flex flex-col bg-gray-50">
       {/* Top Navigation Bar */}
-      <header className={styles.topNav}>
-        <div className={styles.topNavContent}>
-          <div className={styles.logoSection} onClick={onNavigateHome}>
-            <img src="/logo o.svg" alt="Dz-RentIT" className={styles.logo} />
+      <header className="bg-white shadow-sm sticky top-0 z-50">
+        <div className="flex items-center justify-between px-6 py-2 max-w-full">
+          <div
+            className="flex items-center gap-3 cursor-pointer"
+            onClick={onNavigateHome}
+          >
+            <img
+              src="/logo o.svg"
+              alt="Dz-RentIT"
+              className="w-15 h-15 object-contain"
+            />
           </div>
 
-          <div className={styles.topNavRight}>
-            <div className={styles.profileDropdown} ref={dropdownRef}>
-              <button className={styles.profileButton} onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}>
-                <div className={styles.userInfo}>
-                  <span className={styles.userName}>Charles Deo</span>
-                  <span className={styles.logoutHint}>Log out</span>
+          <div className="flex items-center gap-5 ml-auto">
+            {/* Profile Dropdown */}
+            <div className="relative" ref={dropdownRef}>
+              <button
+                className="flex items-center gap-3 p-1 bg-transparent border-none cursor-pointer hover:opacity-90"
+                onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
+              >
+                <div className="flex flex-col items-end">
+                  <span className="text-gray-800 font-semibold text-sm select-none">Charles Deo</span>
+                  <span className="text-gray-500 text-xs select-none">Log out</span>
                 </div>
-                <div className={styles.avatar}>
-                  <img src="/placeholder-user.jpg" alt="Profile" className={styles.avatarImg} />
+                <div className="w-10 h-10 rounded-full border-2 border-yellow-400 overflow-hidden">
+                  <img
+                    src="/placeholder-user.jpg"
+                    alt="Profile"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
               </button>
 
               {profileDropdownOpen && (
-                <div className={styles.dropdownMenu}>
-                  <button className={styles.dropdownItem} onClick={handleProfileClick}>
+                <div className="absolute top-full right-0 mt-2 w-44 bg-white rounded-lg shadow-lg z-50 py-1">
+                  <button
+                    className="flex items-center gap-2 w-full px-4 py-3 text-gray-800 text-sm hover:bg-gray-100"
+                    onClick={handleProfileClick}
+                  >
                     <User size={18} />
                     <span>Profile</span>
                   </button>
                   <button
-                    className={styles.dropdownItem}
+                    className="flex items-center gap-2 w-full px-4 py-3 text-gray-800 text-sm hover:bg-gray-100"
                     onClick={() => {
                       setProfileDropdownOpen(false)
                       onSectionChange("settings")
@@ -94,9 +122,9 @@ export default function DashboardLayout({
                     <Settings size={18} />
                     <span>Settings</span>
                   </button>
-                  <div className={styles.dropdownDivider} />
+                  <div className="border-t border-gray-200 my-1" />
                   <button
-                    className={styles.dropdownItem}
+                    className="flex items-center gap-2 w-full px-4 py-3 text-gray-800 text-sm hover:bg-gray-100"
                     onClick={() => {
                       setProfileDropdownOpen(false)
                       onLogout()
@@ -110,42 +138,74 @@ export default function DashboardLayout({
             </div>
           </div>
 
-          <button className={styles.mobileMenuButton} onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+          {/* Mobile menu button */}
+          <button
+            className="hidden md:block bg-transparent border-none text-gray-800 cursor-pointer p-2 ml-4"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle menu"
+          >
             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </header>
 
-      <div className={styles.mainContainer}>
+      {/* Main Container */}
+      <div className="flex flex-1 max-w-full mx-auto w-full">
         {/* Sidebar */}
-        <aside className={`${styles.sidebar} ${mobileMenuOpen ? styles.sidebarOpen : ""}`}>
-          <nav className={styles.sidebarNav}>
+        <aside
+          className={`bg-white border-r border-gray-300 pt-6 pb-6 sticky top-[82px] h-[calc(100vh-82px)] overflow-y-auto transition-transform transform md:translate-x-0 fixed md:static z-40 md:z-auto w-64 ${
+            mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
+          } md:translate-x-0`}
+        >
+          <nav className="flex flex-col gap-1 px-4">
             {sidebarItems.map((item) => {
               const Icon = item.icon
+              const active = activeSection === item.id
               return (
                 <button
                   key={item.id}
-                  className={`${styles.sidebarItem} ${activeSection === item.id ? styles.sidebarItemActive : ""}`}
+                  className={`flex items-center gap-3 px-4 py-3 rounded-lg w-full text-sm font-medium cursor-pointer text-left transition-all
+                  ${
+                    active
+                      ? "bg-purple-800 text-white hover:bg-purple-900"
+                      : "text-gray-500 hover:bg-gray-100 hover:text-gray-900"
+                  }`}
                   onClick={() => handleSectionClick(item.id)}
+                  type="button"
                 >
-                  <Icon className={styles.sidebarIcon} size={20} />
+                  <Icon size={20} />
                   <span>{item.label}</span>
                 </button>
               )
             })}
 
-            <div className={styles.sidebarDivider} />
+            <div className="border-t border-gray-300 my-4" />
 
-            <button className={styles.sidebarItem} onClick={onLogout}>
-              <LogOut className={styles.sidebarIcon} size={20} />
+            <button
+              className="flex items-center gap-3 px-4 py-3 rounded-lg w-full text-sm font-medium cursor-pointer text-left text-gray-500 hover:bg-gray-100 hover:text-gray-900"
+              onClick={onLogout}
+              type="button"
+            >
+              <LogOut size={20} />
               <span>Logout</span>
             </button>
           </nav>
         </aside>
 
         {/* Main Content */}
-        <main className={styles.mainContent}>{children}</main>
+        <main className="flex-1 p-8 overflow-y-auto md:p-8">
+          {children}
+        </main>
       </div>
+
+      {/* Mobile menu button for small screens */}
+      <button
+        className="md:hidden fixed bottom-6 right-6 bg-purple-700 text-white rounded-full p-3 shadow-lg"
+        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+        aria-label="Toggle menu"
+      >
+        {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+      </button>
     </div>
   )
 }

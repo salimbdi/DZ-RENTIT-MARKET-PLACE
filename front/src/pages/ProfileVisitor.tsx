@@ -1,12 +1,12 @@
 import React from 'react';
 
-import ProfileHeader from "../Components/ProfileHeader";
-import ProfileCard from "../Components/ProfileCard";
-import ProfileAboutV from "../Components/ProfileAboutV";
-import BioV from "../Components/BioV"; 
-import ProfileContactsCard from "../Components/ProfileContactsCard";
-import ProfileItems from '../Components/ProfileItems';
-import ProfileFooter from '../Components/ProfileFooter';
+import ProfileHeader from "../components/ProfileHeader";
+import ProfileCard from "../components/ProfileCard";
+import ProfileAboutV from "../components/ProfileAboutV";
+import BioV from "../components/BioV"; 
+import ProfileContactsCard from "../components/ProfileContactsCard";
+import ProfileItems from '../components/ProfileItems';
+import ProfileFooter from '../components/ProfileFooter';
 
 
 function ProfileVisitor() {
