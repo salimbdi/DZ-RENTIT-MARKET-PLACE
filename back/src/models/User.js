@@ -42,6 +42,7 @@ class User extends Model {
       role: {
         type: DataTypes.STRING,
         allowNull: false,
+          defaultValue: "user"
       },
       phoneNumber: {
         type: DataTypes.STRING,

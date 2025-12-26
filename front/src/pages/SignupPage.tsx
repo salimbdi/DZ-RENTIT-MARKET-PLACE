@@ -68,25 +68,37 @@ export default function SignupPage() {
   const handleGoogleSuccess = () => navigate("/dashboard")
   const handleGoogleError = (error: string) => setErrors({ general: error })
 
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault()
-    setErrors({})
-    setLoading(true)
-    try {
-      const response = await signup({
-        email: formData.email,
-        password: formData.password,
-        firstName: formData.firstName,
-        lastName: formData.lastName,
-      })
-      if (response.success) setShowVerification(true)
-      else setErrors({ general: response.message })
-    } catch (err: any) {
-      setErrors({ general: err.message || "Signup failed" })
-    } finally {
-      setLoading(false)
-    }
+ const handleSubmit = async (e: FormEvent) => {
+  e.preventDefault();
+  setErrors({});
+  setLoading(true);
+
+  if (formData.password !== formData.confirmPassword) {
+    setErrors({ confirmPassword: "Passwords do not match" });
+    setLoading(false);
+    return;
   }
+
+  try {
+    const response = await signup({
+      email: formData.email,
+      password: formData.password,
+      firstName: formData.firstName,
+      lastName: formData.lastName,
+    });
+
+    if (response.success) {
+      // Navigate to the route path, NOT the file
+      navigate("/verify-email", { state: { email: formData.email } });
+    } else {
+      setErrors({ general: response.message });
+    }
+  } catch (err: any) {
+    setErrors({ general: err.message || "Signup failed" });
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <div 

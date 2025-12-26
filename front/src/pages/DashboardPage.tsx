@@ -1,16 +1,16 @@
 "use client"
 
 import { useState } from "react"
-import DashboardLayout from "../components/dashboard/DashboardLayout"
-import DashboardOverview from "../components/dashboard/DashboardOverview"
-import DashboardMyItems from "../components/dashboard/DashboardMyItems"
-import DashboardAddItem from "../components/dashboard/DashboardAddItem"
-import DashboardMyRentals from "../components/dashboard/DashboardMyRentals"
-import DashboardNotifications from "../components/dashboard/DashboardNotifications"
-import DashboardSettings from "../components/dashboard/DashboardSettings"
+import DashboardLayout from "../Components/dashboard/DashboardLayout"
+import DashboardOverview from "../Components/dashboard/DashboardOverview"
+import DashboardMyItems from "../Components/dashboard/DashboardMyItems"
+import DashboardAddItem from "../Components/dashboard/DashboardAddItem"
+import DashboardMyRentals from "../Components/dashboard/DashboardMyRentals"
+import DashboardNotifications from "../Components/dashboard/DashboardNotifications"
+import DashboardSettings from "../Components/dashboard/DashboardSettings"
 import type { PageName } from "../types"
 import { useAuth } from "../contexts/AuthContext"
-import { Navigate } from "react-router-dom"
+import { Navigate , useNavigate  } from "react-router-dom"
 
 interface DashboardPageProps {
   onNavigate: (page: PageName) => void
@@ -37,9 +37,12 @@ export default function DashboardPage({ onNavigate, initialSection = "overview" 
     setActiveSection("add-item")
   }
 
-  const handleNavigateProfile = () => {
-    onNavigate("profile")
-  }
+  const navigate = useNavigate();
+
+const handleNavigateProfile = () => {
+  navigate("/profileowner"); // <-- navigate to ProfileOwner route
+};
+
 
   const renderContent = () => {
     switch (activeSection) {

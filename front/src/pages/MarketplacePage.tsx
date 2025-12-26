@@ -3,16 +3,18 @@
 import { useState, useMemo } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-import ProductCard from "../components/ui/ProductCard";
-import FilterSidebar from "../components/ui/FilterSidebar";
+import ProductCard from "../Components/ui/ProductCard";
+import FilterSidebar from "../Components/ui/FilterSidebar";
 import { allItems, categories } from "../data/items";
 import type { Item, SortOption, MarketplaceFilters } from "../types";
 import { Search, ChevronDown } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 interface MarketplacePageProps {
   onNavigate: (page: string) => void;
   onItemSelect: (item: Item) => void;
 }
+
 
 const defaultFilters: MarketplaceFilters = {
   category: "all",
@@ -28,7 +30,7 @@ export default function MarketplacePage({ onNavigate, onItemSelect }: Marketplac
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [sortBy, setSortBy] = useState<SortOption>("relevant");
   const [filters, setFilters] = useState<MarketplaceFilters>(defaultFilters);
-
+const navigate = useNavigate();
   const handleFilterChange = (newFilters: Partial<MarketplaceFilters>) => {
     setFilters((prev) => ({ ...prev, ...newFilters }));
   };
@@ -89,9 +91,11 @@ export default function MarketplacePage({ onNavigate, onItemSelect }: Marketplac
     return items;
   }, [searchQuery, filters, sortBy]);
 
-  const handleItemClick = (item: Item) => {
-    onItemSelect(item);
-  };
+const handleItemClick = (item: Item) => {
+  navigate(`/item/${item.id}`); // Navigate to item details page
+};
+
+
 
   const handleFavorite = (item: Item) => {
     console.log("Favorited:", item.title);

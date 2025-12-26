@@ -16,6 +16,7 @@ import FaqPage from "./pages/FaqPage";
 import ContactPage from "./pages/ContactPage";
 import ProfileOwner from './pages/ProfileOwner';
 import ProfileVisitor from './pages/ProfileVisitor';
+import VerifyEmailPage from './pages/VerifyEmail';
 
 // --- Protected Route Helper ---
 // This replaces your "protect" function logic
@@ -35,42 +36,34 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Public Routes */}
-        <Route path="/" element={
-          <HomePage 
-            onNavigate={(path) => {}} // Temporary until you update HomePage to use Link
-            onItemSelect={(item) => {}} 
-            onProfileClick={() => {}} 
-          />
-        } />
-        <Route path="/profileowner" element={<ProfileOwner  />} />
-        <Route path="/profilevisitor" element={<ProfileVisitor />} />
-        <Route path="/login" element={<LoginPage />}/>
-        <Route path="/signup" element={<SignupPage  />} />
-        <Route path="/how-it-works" element={<HowItWorksPage onNavigate={() => {}} />} />
-        <Route path="/guarantee" element={<GuaranteePage onNavigate={() => {}} />} />
-        <Route path="/faq" element={<FaqPage onNavigate={() => {}} />} />
-        <Route path="/contact" element={<ContactPage onNavigate={() => {}} />} />
-        <Route path="/marketplace" element={<MarketplacePage onNavigate={() => {}} onItemSelect={() => {}}/>} />
-        <Route path="/item/:id" element={<ItemDetailsPage 
-                                        
-                                        onNavigate={() => {}} 
-                                        onBack={() => {}} 
-                                        onSelectItem={() => {}}  />} 
-/>
-        {/* Protected Dashboard Route */}
-        <Route 
-          path="/dashboard/*" 
-          element={
-            <ProtectedRoute>
-              <DashboardPage onNavigate={() => {}}/>
-            </ProtectedRoute>
-          } 
-        />
+  {/* Public Routes */}
+  <Route path="/" element={<HomePage onNavigate={() => {}} onItemSelect={() => {}} onProfileClick={() => {}} />} />
+  <Route path="/profileowner" element={<ProfileOwner />} />
+  <Route path="/profilevisitor" element={<ProfileVisitor />} />
+  <Route path="/login" element={<LoginPage />} />
+  <Route path="/signup" element={<SignupPage />} />
+  <Route path="/verify-email" element={<VerifyEmailPage />} />
+  <Route path="/how-it-works" element={<HowItWorksPage onNavigate={() => {}} />} />
+  <Route path="/guarantee" element={<GuaranteePage onNavigate={() => {}} />} />
+  <Route path="/faq" element={<FaqPage onNavigate={() => {}} />} />
+  <Route path="/contact" element={<ContactPage onNavigate={() => {}} />} />
+  <Route path="/marketplace" element={<MarketplacePage onNavigate={() => {}} onItemSelect={() => {}} />} />
+  <Route path="/item/:id" element={<ItemDetailsPage onNavigate={() => {}} onBack={() => {}} onSelectItem={() => {}} />} />
 
-        {/* Fallback - redirect unknown paths to home */}
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+  {/* Protected Dashboard Route */}
+  <Route 
+    path="/dashboard/*" 
+    element={
+      <ProtectedRoute>
+        <DashboardPage onNavigate={() => {}} />
+      </ProtectedRoute>
+    } 
+  />
+
+  {/* Fallback */}
+  <Route path="*" element={<Navigate to="/" replace />} />
+</Routes>
+
     </BrowserRouter>
   );
 }

@@ -1,73 +1,88 @@
-"use client"
+"use client";
 
-import React, { useState, useEffect, type FormEvent } from "react"; 
+import React, { useState, useEffect, type FormEvent } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 
 export default function VerifyEmail() {
-  const navigate = useNavigate()
-  const location = useLocation()
-  const { verifyEmail, resendCode } = useAuth()
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { verifyEmail, resendCode } = useAuth();
 
-  const [code, setCode] = useState("")
-  const [email, setEmail] = useState(location.state?.email || "")
-  const [loading, setLoading] = useState(false)
-  const [resendLoading, setResendLoading] = useState(false)
-  const [error, setError] = useState("")
-  const [success, setSuccess] = useState("")
-  const [countdown, setCountdown] = useState(0)
+  const [code, setCode] = useState("");
+  const [email, setEmail] = useState(location.state?.email || "");
+  const [loading, setLoading] = useState(false);
+  const [resendLoading, setResendLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+  const [countdown, setCountdown] = useState(0);
 
+  // Redirect if no email is passed
   useEffect(() => {
     if (!email) {
-      navigate("/signup")
+      navigate("/signup");
     }
-  }, [email, navigate])
+  }, [email, navigate]);
 
+  // Countdown timer for resend button
   useEffect(() => {
     if (countdown > 0) {
-      const timer = setTimeout(() => setCountdown(countdown - 1), 1000)
-      return () => clearTimeout(timer)
+      const timer = setTimeout(() => setCountdown(countdown - 1), 1000);
+      return () => clearTimeout(timer); // cleanup on unmount
     }
-  }, [countdown])
+  }, [countdown]);
 
-   
   const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault()
-    setError("")
-    setSuccess("")
+    e.preventDefault();
+    setError("");
+    setSuccess("");
 
     if (!code || code.length !== 6) {
-      setError("Please enter a valid 6-digit code")
-      return
+      setError("Please enter a valid 6-digit code");
+      return;
     }
 
-    setLoading(true)
-    const result = await verifyEmail(email, code)
-    setLoading(false)
+    setLoading(true);
+    try {
+      const result = await verifyEmail(email, code);
 
-    if (result.success) {
-      setSuccess("Email verified successfully! Redirecting...")
-      setTimeout(() => navigate("/"), 2000)
-    } else {
-      setError(result.message || "Invalid verification code")
+      if (result && result.success) {
+        setSuccess("Email verified successfully! Redirecting...");
+        setTimeout(() => navigate("/"), 2000);
+      } else if (result && result.message) {
+        setError(result.message);
+      } else {
+        setError("Invalid verification code. Please try again.");
+      }
+    } catch (err) {
+      setError("Something went wrong. Please try again later.");
+    } finally {
+      setLoading(false);
     }
-  }
+  };
 
   const handleResend = async () => {
-    setError("")
-    setSuccess("")
-    setResendLoading(true)
+    setError("");
+    setSuccess("");
+    setResendLoading(true);
 
-    const result = await resendCode(email)
-    setResendLoading(false)
+    try {
+      const result = await resendCode(email);
 
-    if (result.success) {
-      setSuccess("Verification code sent! Check your email.")
-      setCountdown(60) // 60 seconds cooldown
-    } else {
-      setError(result.message || "Failed to resend code")
+      if (result && result.success) {
+        setSuccess("Verification code sent! Check your email.");
+        setCountdown(60); // 60 seconds cooldown
+      } else if (result && result.message) {
+        setError(result.message);
+      } else {
+        setError("Failed to resend code. Try again later.");
+      }
+    } catch (err) {
+      setError("Something went wrong. Please try again later.");
+    } finally {
+      setResendLoading(false);
     }
-  }
+  };
 
   return (
     <div className="min-h-screen flex items-center justify-center p-5 bg-gradient-to-br from-indigo-500 to-purple-700">
@@ -79,10 +94,14 @@ export default function VerifyEmail() {
           </p>
 
           {error && (
-            <div className="bg-red-100 text-red-700 px-4 py-3 rounded-md mb-6 text-center">{error}</div>
+            <div className="bg-red-100 text-red-700 px-4 py-3 rounded-md mb-6 text-center">
+              {error}
+            </div>
           )}
           {success && (
-            <div className="bg-green-100 text-green-700 px-4 py-3 rounded-md mb-6 text-center">{success}</div>
+            <div className="bg-green-100 text-green-700 px-4 py-3 rounded-md mb-6 text-center">
+              {success}
+            </div>
           )}
 
           <form onSubmit={handleSubmit} className="mb-6">
@@ -96,16 +115,13 @@ export default function VerifyEmail() {
                 name="code"
                 placeholder="Enter 6-digit code"
                 value={code}
+                autoComplete="one-time-code"
                 onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
                 maxLength={6}
                 disabled={loading}
                 className={`w-full text-center text-xl tracking-widest px-4 py-3 rounded-lg border-2
                   transition-colors
-                  ${
-                    error
-                      ? "border-red-600 focus:border-red-600"
-                      : "border-gray-300 focus:border-indigo-500"
-                  }
+                  ${error ? "border-red-600 focus:border-red-600" : "border-gray-300 focus:border-indigo-500"}
                   outline-none disabled:bg-gray-100 disabled:cursor-not-allowed
                 `}
               />
@@ -127,15 +143,11 @@ export default function VerifyEmail() {
               disabled={resendLoading || countdown > 0}
               className="text-indigo-600 font-semibold underline disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {resendLoading
-                ? "Sending..."
-                : countdown > 0
-                ? `Resend in ${countdown}s`
-                : "Resend Code"}
+              {resendLoading ? "Sending..." : countdown > 0 ? `Resend in ${countdown}s` : "Resend Code"}
             </button>
           </div>
         </div>
       </div>
     </div>
-  )
+  );
 }

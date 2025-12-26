@@ -1,11 +1,11 @@
 import React from 'react';
 
-import ProfileHeader from "../components/ProfileHeader";
-import ProfileCard from "../components/ProfileCard";
-import ProfileAbout from "../components/ProfileAbout";
-import Bio from "../components/Bio";
-import ProfileContactsCard from "../components/ProfileContactsCard";
-import ProfileItems from '../components/ProfileItems';
+import ProfileHeader from "../Components/ProfileHeader";
+import ProfileCard from "../Components/ProfileCard";
+import ProfileAbout from "../Components/ProfileAbout";
+import Bio from "../Components/Bio";
+import ProfileContactsCard from "../Components/ProfileContactsCard";
+import ProfileItems from '../Components/ProfileItems';
 import ProfileFooter from '../components/ProfileFooter';
 
 
