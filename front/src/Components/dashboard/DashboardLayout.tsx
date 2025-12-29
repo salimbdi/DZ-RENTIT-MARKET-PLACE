@@ -4,7 +4,6 @@ import type { ReactNode } from "react"
 import {
   LayoutDashboard,
   Package,
-  PlusCircle,
   ShoppingBag,
   Bell,
   Settings,
@@ -12,6 +11,8 @@ import {
   Menu,
   X,
   User,
+  PanelLeftClose,
+  PanelLeft,
 } from "lucide-react"
 import { useState, useRef, useEffect } from "react"
 
@@ -21,13 +22,11 @@ interface DashboardLayoutProps {
   onSectionChange: (section: string) => void
   onLogout: () => void
   onNavigateHome: () => void
-  onNavigateProfile?: () => void
 }
 
 const sidebarItems = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
   { id: "my-items", label: "My Items", icon: Package },
-  { id: "add-item", label: "Add Item", icon: PlusCircle },
   { id: "my-rentals", label: "My Rentals", icon: ShoppingBag },
   { id: "notifications", label: "Notifications", icon: Bell },
   { id: "settings", label: "Settings", icon: Settings },
@@ -39,10 +38,10 @@ export default function DashboardLayout({
   onSectionChange,
   onLogout,
   onNavigateHome,
-  onNavigateProfile,
 }: DashboardLayoutProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false)
+  const [sidebarOpen, setSidebarOpen] = useState(true)
   const dropdownRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -62,9 +61,7 @@ export default function DashboardLayout({
 
   const handleProfileClick = () => {
     setProfileDropdownOpen(false)
-    if (onNavigateProfile) {
-      onNavigateProfile()
-    }
+    onSectionChange("profile")
   }
 
   return (
@@ -72,15 +69,18 @@ export default function DashboardLayout({
       {/* Top Navigation Bar */}
       <header className="bg-white shadow-sm sticky top-0 z-50">
         <div className="flex items-center justify-between px-6 py-2 max-w-full">
-          <div
-            className="flex items-center gap-3 cursor-pointer"
-            onClick={onNavigateHome}
-          >
-            <img
-              src="/logo o.svg"
-              alt="Dz-RentIT"
-              className="w-15 h-15 object-contain"
-            />
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => setSidebarOpen(!sidebarOpen)}
+              className="p-2 hover:bg-gray-100 rounded-lg transition-colors md:block hidden"
+              aria-label="Toggle sidebar"
+            >
+              {sidebarOpen ? <PanelLeftClose size={20} /> : <PanelLeft size={20} />}
+            </button>
+
+            <div className="flex items-center gap-3 cursor-pointer" onClick={onNavigateHome}>
+              <img src="/logo o.svg" alt="Dz-RentIT" className="w-15 h-15 object-contain" />
+            </div>
           </div>
 
           <div className="flex items-center gap-5 ml-auto">
@@ -95,11 +95,7 @@ export default function DashboardLayout({
                   <span className="text-gray-500 text-xs select-none">Log out</span>
                 </div>
                 <div className="w-10 h-10 rounded-full border-2 border-yellow-400 overflow-hidden">
-                  <img
-                    src="/placeholder-user.jpg"
-                    alt="Profile"
-                    className="w-full h-full object-cover"
-                  />
+                  <img src="/placeholder-user.jpg" alt="Profile" className="w-full h-full object-cover" />
                 </div>
               </button>
 
@@ -136,76 +132,66 @@ export default function DashboardLayout({
                 </div>
               )}
             </div>
-          </div>
 
-          {/* Mobile menu button */}
-          <button
-            className="hidden md:block bg-transparent border-none text-gray-800 cursor-pointer p-2 ml-4"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle menu"
-          >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+            <button
+              className="md:hidden bg-transparent border-none text-gray-800 cursor-pointer p-2"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="Toggle menu"
+            >
+              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
       </header>
 
       {/* Main Container */}
       <div className="flex flex-1 max-w-full mx-auto w-full">
-        {/* Sidebar */}
-        <aside
-          className={`bg-white border-r border-gray-300 pt-6 pb-6 sticky top-[82px] h-[calc(100vh-82px)] overflow-y-auto transition-transform transform md:translate-x-0 fixed md:static z-40 md:z-auto w-64 ${
-            mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
-          } md:translate-x-0`}
-        >
-          <nav className="flex flex-col gap-1 px-4">
-            {sidebarItems.map((item) => {
-              const Icon = item.icon
-              const active = activeSection === item.id
-              return (
-                <button
-                  key={item.id}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-lg w-full text-sm font-medium cursor-pointer text-left transition-all
-                  ${
-                    active
-                      ? "bg-purple-800 text-white hover:bg-purple-900"
-                      : "text-gray-500 hover:bg-gray-100 hover:text-gray-900"
-                  }`}
-                  onClick={() => handleSectionClick(item.id)}
-                  type="button"
-                >
-                  <Icon size={20} />
-                  <span>{item.label}</span>
-                </button>
-              )
-            })}
+        {/* Sidebar with toggle */}
+        {sidebarOpen && (
+          <aside
+            className={`bg-white border-r border-gray-300 pt-6 pb-6 sticky top-[82px] h-[calc(100vh-82px)] overflow-y-auto transition-transform transform md:translate-x-0 fixed md:static z-40 md:z-auto w-64 ${
+              mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
+            } md:translate-x-0`}
+          >
+            <nav className="flex flex-col gap-1 px-4">
+              {sidebarItems.map((item) => {
+                const Icon = item.icon
+                const active = activeSection === item.id
+                return (
+                  <button
+                    key={item.id}
+                    className={`flex items-center gap-3 px-4 py-3 rounded-lg w-full text-sm font-medium cursor-pointer text-left transition-all
+                    ${
+                      active
+                        ? "bg-purple-800 text-white hover:bg-purple-900"
+                        : "text-gray-500 hover:bg-gray-100 hover:text-gray-900"
+                    }`}
+                    onClick={() => handleSectionClick(item.id)}
+                    type="button"
+                  >
+                    <Icon size={20} />
+                    <span>{item.label}</span>
+                  </button>
+                )
+              })}
 
-            <div className="border-t border-gray-300 my-4" />
+              <div className="border-t border-gray-300 my-4" />
 
-            <button
-              className="flex items-center gap-3 px-4 py-3 rounded-lg w-full text-sm font-medium cursor-pointer text-left text-gray-500 hover:bg-gray-100 hover:text-gray-900"
-              onClick={onLogout}
-              type="button"
-            >
-              <LogOut size={20} />
-              <span>Logout</span>
-            </button>
-          </nav>
-        </aside>
+              <button
+                className="flex items-center gap-3 px-4 py-3 rounded-lg w-full text-sm font-medium cursor-pointer text-left text-gray-500 hover:bg-gray-100 hover:text-gray-900"
+                onClick={onLogout}
+                type="button"
+              >
+                <LogOut size={20} />
+                <span>Logout</span>
+              </button>
+            </nav>
+          </aside>
+        )}
 
         {/* Main Content */}
-        <main className="flex-1 p-8 overflow-y-auto md:p-8">
-          {children}
-        </main>
+        <main className="flex-1 p-8 overflow-y-auto md:p-8">{children}</main>
       </div>
-
-      {/* Mobile menu button for small screens */}
-      <button
-        className="md:hidden fixed bottom-6 right-6 bg-purple-700 text-white rounded-full p-3 shadow-lg"
-        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-        aria-label="Toggle menu"
-      >
-        {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-      </button>
     </div>
   )
 }

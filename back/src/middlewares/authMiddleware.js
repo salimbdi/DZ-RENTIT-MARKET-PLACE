@@ -1,44 +1,47 @@
-const jwt = require('jsonwebtoken');
+const jwt = require("jsonwebtoken")
 
 /**
+ * Refactored to async/await pattern for better error handling
  * Middleware to verify JWT token
  * Protects routes that require authentication
  */
-exports.authenticateToken = (req, res, next) => {
+exports.authenticateToken = async (req, res, next) => {
   try {
     // Get token from header
-    const authHeader = req.headers['authorization'];
-    const token = authHeader && authHeader.split(' ')[1]; // Bearer TOKEN
+    const authHeader = req.headers["authorization"]
+    const token = authHeader && authHeader.split(" ")[1] // Bearer TOKEN
 
     if (!token) {
       return res.status(401).json({
         success: false,
-        message: 'Access denied. No token provided.'
-      });
+        message: "Access denied. No token provided.",
+      })
     }
 
     // Verify token
-    jwt.verify(token, process.env.JWT_SECRET, (err, decoded) => {
-      if (err) {
-        res.status(403).json({
-          success: false,
-          message: 'Invalid or expired token'
-        });
-        return;
-      }
-
+    try {
+      const decoded = jwt.verify(token, process.env.JWT_SECRET)
       // Add user info to request
-      req.userId = decoded.userId;
-      req.userEmail = decoded.email;
-      next();
-    });
-
+      req.userId = decoded.userId
+      req.userEmail = decoded.email
+      next()
+    } catch (error) {
+      if (error.name === "TokenExpiredError") {
+        return res.status(401).json({
+          success: false,
+          message: "Token has expired",
+        })
+      }
+      return res.status(403).json({
+        success: false,
+        message: "Invalid token",
+      })
+    }
   } catch (error) {
-    console.error('Auth middleware error:', error);
-    res.status(500).json({
+    console.error("Auth middleware error:", error)
+    return res.status(500).json({
       success: false,
-      message: 'Authentication error',
-      error: error.message
-    });
+      message: "Authentication error",
+    })
   }
-};
+}

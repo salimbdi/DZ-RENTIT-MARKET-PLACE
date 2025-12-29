@@ -15,8 +15,8 @@ import {
   Plus,
   X,
 } from "lucide-react"
-import styles from "../styles/profile.module.css"
 import type { PageName } from "../types"
+import { useAuth } from "../contexts/AuthContext"
 
 interface ProfilePageProps {
   onNavigate: (page: PageName) => void
@@ -103,14 +103,14 @@ export default function ProfilePage({ onNavigate, isOwner = true }: ProfilePageP
   const [userRating, setUserRating] = useState(0)
   const [userProfile, setUserProfile] = useState<UserProfile>(initialUserProfile)
   const [userItems, setUserItems] = useState<UserItem[]>(initialUserItems)
-
   const [showEditProfileModal, setShowEditProfileModal] = useState(false)
   const [showEditBioModal, setShowEditBioModal] = useState(false)
   const [editProfileData, setEditProfileData] = useState({ ...userProfile })
   const [editBioText, setEditBioText] = useState(userProfile.bio)
+  const { logout } = useAuth()
 
   const handleLogout = () => {
-    onNavigate("home")
+    logout()
   }
 
   const handleSaveProfile = () => {
@@ -149,142 +149,166 @@ export default function ProfilePage({ onNavigate, isOwner = true }: ProfilePageP
   }
 
   return (
-    <div className={styles.page}>
-      {/* Header */}
-      <header className={styles.header}>
-        <div className={styles.headerContent}>
-          <div className={styles.logoSection} onClick={() => onNavigate("home")}>
-            <img src="/logo o.svg" alt="Dz-RentIT" className={styles.logo} />
+    <div className="min-h-screen bg-gray-100">
+      <header className="sticky top-0 z-50 bg-white shadow-sm">
+        <div className="mx-auto flex max-w-[1400px] items-center gap-5 px-5 py-2.5">
+          <div className="flex shrink-0 cursor-pointer items-center" onClick={() => onNavigate("home")}>
+            <img src="/logo o.svg" alt="Dz-RentIT" className="h-[60px] w-[60px] object-contain" />
           </div>
 
-          <div className={styles.searchContainer}>
-            <Search className={styles.searchIcon} size={16} />
+          <div className="relative hidden flex-1 max-w-[600px] md:block">
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#803182]" size={16} />
             <input
               type="text"
               placeholder="Search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className={styles.searchInput}
+              className="w-full rounded-md border border-[#e0e0e0] bg-[#f9f9f9] py-2.5 pl-10 pr-3.5 text-sm outline-none focus:border-[#803182] focus:bg-white"
             />
           </div>
 
-          <div className={styles.userSection}>
-            <div className={styles.userInfo}>
-              <span className={styles.userName}>{userProfile.name}</span>
-              <span className={styles.logoutText} onClick={handleLogout}>
+          <div className="ml-auto flex items-center gap-3">
+            <div className="flex flex-col items-end">
+              <span className="text-sm font-semibold text-gray-800">{userProfile.name}</span>
+              <span className="cursor-pointer text-[12px] text-gray-500 hover:text-[#803182]" onClick={handleLogout}>
                 Log out
               </span>
             </div>
-            <div className={styles.headerAvatar}>
-              <img src={userProfile.avatar || "/placeholder.svg"} alt={userProfile.name} />
+            <div className="h-[42px] w-[42px] overflow-hidden rounded-full border-2 border-[#f5a623]">
+              <img
+                src={userProfile.avatar || "/placeholder.svg"}
+                alt={userProfile.name}
+                className="h-full w-full object-cover"
+              />
             </div>
           </div>
         </div>
       </header>
 
-      {/* Main Content */}
-      <div className={styles.mainContent}>
+      <div className="mx-auto max-w-[1400px] grid grid-cols-[200px_1fr_260px] gap-5 px-5 py-5 md:grid-cols-1">
         {/* Left Sidebar - About */}
-        <aside className={styles.leftSidebar}>
-          <div className={styles.aboutCard}>
-            <div className={styles.aboutHeader}>
-              <h3 className={styles.aboutTitle}>About</h3>
+        <aside className="flex flex-col gap-4">
+          <div className="rounded-lg bg-white p-4 shadow-sm">
+            <div className="mb-4 flex items-center justify-between">
+              <h3 className="text-base font-semibold text-gray-800">About</h3>
               {isOwner && (
-                <button className={styles.editProfileBtn} onClick={() => setShowEditProfileModal(true)}>
+                <button
+                  onClick={() => setShowEditProfileModal(true)}
+                  className="rounded border border-gray-200 bg-gray-50 px-2 py-1 text-xs font-medium text-gray-700 hover:border-[#803182] hover:text-[#803182]"
+                >
                   Edit Profile
                 </button>
               )}
             </div>
 
-            <div className={styles.aboutInfo}>
-              <div className={styles.infoItem}>
-                <User size={16} className={styles.infoIcon} />
-                <span>{userProfile.gender}</span>
+            <div className="flex flex-col gap-3 mb-4">
+              <div className="flex items-center gap-2 text-sm">
+                <User size={16} className="text-gray-500" />
+                <span className="text-gray-700">{userProfile.gender}</span>
               </div>
-              <div className={styles.infoItem}>
-                <Calendar size={16} className={styles.infoIcon} />
-                <span>Born {userProfile.birthDate}</span>
+              <div className="flex items-center gap-2 text-sm">
+                <Calendar size={16} className="text-gray-500" />
+                <span className="text-gray-700">Born {userProfile.birthDate}</span>
               </div>
-              <div className={styles.infoItem}>
-                <MapPin size={16} className={styles.infoIcon} />
-                <span>{userProfile.address}</span>
+              <div className="flex items-center gap-2 text-sm">
+                <MapPin size={16} className="text-gray-500" />
+                <span className="text-gray-700">{userProfile.address}</span>
               </div>
-              <div className={styles.infoItem}>
-                <Mail size={16} className={styles.infoIcon} />
-                <span>{userProfile.email}</span>
+              <div className="flex items-center gap-2 text-sm">
+                <Mail size={16} className="text-gray-500" />
+                <span className="text-gray-700">{userProfile.email}</span>
               </div>
-              <div className={styles.infoItem}>
-                <Phone size={16} className={styles.infoIcon} />
-                <span>{userProfile.phone}</span>
+              <div className="flex items-center gap-2 text-sm">
+                <Phone size={16} className="text-gray-500" />
+                <span className="text-gray-700">{userProfile.phone}</span>
               </div>
             </div>
 
             {isOwner ? (
-              <div className={styles.actionButtons}>
-                <button className={styles.actionBtn}>
+              <div className="flex gap-2">
+                <button className="flex flex-1 items-center justify-center gap-1 rounded border border-gray-200 bg-gray-50 py-2 text-xs font-medium text-gray-700 hover:bg-gray-100">
                   <ShoppingBag size={14} />
                   Basket
                 </button>
-                <button className={styles.actionBtn}>
+                <button className="flex flex-1 items-center justify-center gap-1 rounded border border-gray-200 bg-gray-50 py-2 text-xs font-medium text-gray-700 hover:bg-gray-100">
                   <MessageCircle size={14} />
                   Messages
                 </button>
               </div>
             ) : (
-              <button className={styles.sendMessageBtn}>Send message</button>
+              <button className="w-full rounded border border-gray-200 bg-gray-50 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100">
+                Send message
+              </button>
             )}
           </div>
         </aside>
 
         {/* Center Content */}
-        <div className={styles.centerContent}>
-          {/* Cover Photo */}
-          <div className={styles.coverPhotoSection}>
-            <img src={userProfile.coverPhoto || "/placeholder.svg"} alt="Cover" className={styles.coverPhoto} />
-            {isOwner && (
-              <button className={styles.editCoverBtn} onClick={handleEditCoverPhoto}>
-                Edit Cover Photo
-              </button>
-            )}
-            <div className={styles.profileInfo}>
-              <div className={styles.profileAvatar}>
-                <img src={userProfile.avatar || "/placeholder.svg"} alt={userProfile.name} />
-              </div>
-              <div className={styles.profileDetails}>
-                <h1 className={styles.profileName}>{userProfile.name}</h1>
-                <div className={styles.ratingStars}>
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <Heart
-                      key={star}
-                      size={16}
-                      fill={star <= userProfile.rating ? "#e74c3c" : "none"}
-                      stroke={star <= userProfile.rating ? "#e74c3c" : "#ccc"}
-                    />
-                  ))}
+        <div className="flex flex-col gap-4">
+          {/* Cover Photo Section */}
+          <div className="relative rounded-lg bg-white shadow-sm overflow-hidden">
+            <div className="relative h-48">
+              <img
+                src={userProfile.coverPhoto || "/placeholder.svg"}
+                alt="Cover"
+                className="h-full w-full object-cover"
+              />
+              {isOwner && (
+                <button
+                  onClick={handleEditCoverPhoto}
+                  className="absolute right-4 top-4 rounded bg-black/50 px-3 py-2 text-xs font-medium text-white hover:bg-black/70"
+                >
+                  Edit Cover Photo
+                </button>
+              )}
+            </div>
+
+            <div className="relative -mt-12 px-6 pb-6">
+              <div className="flex items-end gap-4">
+                <img
+                  src={userProfile.avatar || "/placeholder.svg"}
+                  alt={userProfile.name}
+                  className="h-24 w-24 rounded-full border-4 border-white shadow-md object-cover"
+                />
+                <div className="pb-2">
+                  <h1 className="text-2xl font-bold text-gray-900">{userProfile.name}</h1>
+                  <div className="flex gap-1">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <Heart
+                        key={star}
+                        size={16}
+                        fill={star <= userProfile.rating ? "#e74c3c" : "none"}
+                        stroke={star <= userProfile.rating ? "#e74c3c" : "#ccc"}
+                      />
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Bio Section */}
-          <div className={styles.bioCard}>
-            <div className={styles.bioHeader}>
-              <h3 className={styles.bioTitle}>Bio</h3>
+          <div className="rounded-lg bg-white p-4 shadow-sm">
+            <div className="mb-3 flex items-center justify-between border-b border-gray-100 pb-3">
+              <h3 className="text-base font-semibold text-gray-800">Bio</h3>
               {isOwner && (
-                <button className={styles.editBioBtn} onClick={() => setShowEditBioModal(true)}>
+                <button
+                  onClick={() => setShowEditBioModal(true)}
+                  className="flex items-center gap-1 rounded border border-gray-200 bg-gray-50 px-2 py-1 text-xs font-medium text-gray-700 hover:border-[#803182] hover:text-[#803182]"
+                >
                   <Edit2 size={12} />
                   Edit
                 </button>
               )}
             </div>
-            <p className={styles.bioText}>{userProfile.bio}</p>
+            <p className="whitespace-pre-line text-sm leading-relaxed text-gray-600">{userProfile.bio}</p>
           </div>
 
           {/* Rate section for visitors */}
           {!isOwner && (
-            <div className={styles.rateSection}>
-              <h3 className={styles.rateTitle}>Rate</h3>
-              <div className={styles.rateStars}>
+            <div className="rounded-lg bg-white p-4 shadow-sm">
+              <h3 className="mb-4 text-lg font-bold text-gray-800">Rate</h3>
+              <div className="flex gap-1">
                 {[1, 2, 3, 4, 5].map((star) => (
                   <Heart
                     key={star}
@@ -292,7 +316,7 @@ export default function ProfilePage({ onNavigate, isOwner = true }: ProfilePageP
                     fill={star <= userRating ? "#e74c3c" : "none"}
                     stroke={star <= userRating ? "#e74c3c" : "#e74c3c"}
                     onClick={() => setUserRating(star)}
-                    style={{ cursor: "pointer" }}
+                    className="cursor-pointer"
                   />
                 ))}
               </div>
@@ -301,17 +325,21 @@ export default function ProfilePage({ onNavigate, isOwner = true }: ProfilePageP
         </div>
 
         {/* Right Sidebar */}
-        <aside className={styles.rightSidebar}>
+        <aside className="flex flex-col gap-4">
           {/* You might know */}
-          <div className={styles.suggestCard}>
-            <h3 className={styles.suggestTitle}>You might know</h3>
-            <div className={styles.suggestList}>
+          <div className="rounded-lg bg-white p-4 shadow-sm">
+            <h3 className="mb-3 text-base font-semibold text-gray-800">You might know</h3>
+            <div className="flex flex-col gap-3">
               {suggestedUsers.map((user) => (
-                <div key={user.id} className={styles.suggestItem}>
-                  <img src={user.avatar || "/placeholder.svg"} alt={user.name} className={styles.suggestAvatar} />
-                  <div className={styles.suggestInfo}>
-                    <span className={styles.suggestName}>{user.name}</span>
-                    <span className={styles.suggestEmail}>{user.email}</span>
+                <div key={user.id} className="flex items-center gap-2">
+                  <img
+                    src={user.avatar || "/placeholder.svg"}
+                    alt={user.name}
+                    className="h-9 w-9 rounded-full object-cover"
+                  />
+                  <div className="flex-1">
+                    <p className="text-xs font-semibold text-gray-800">{user.name}</p>
+                    <p className="text-[11px] text-gray-500">{user.email}</p>
                   </div>
                 </div>
               ))}
@@ -319,20 +347,28 @@ export default function ProfilePage({ onNavigate, isOwner = true }: ProfilePageP
           </div>
 
           {/* Active Users */}
-          <div className={styles.activeCard}>
-            <h3 className={styles.activeTitle}>Active</h3>
-            <div className={styles.activeList}>
+          <div className="rounded-lg bg-white p-4 shadow-sm">
+            <h3 className="mb-3 text-base font-semibold text-gray-800">Active</h3>
+            <div className="flex flex-col gap-2">
               {activeUsers.map((user) => (
-                <div key={user.id} className={styles.activeItem}>
-                  <div className={styles.activeAvatarWrapper}>
-                    <img src={user.avatar || "/placeholder.svg"} alt={user.name} className={styles.activeAvatar} />
-                    <span className={`${styles.statusDot} ${user.status === "Online" ? styles.online : styles.busy}`} />
+                <div key={user.id} className="flex items-center gap-2">
+                  <div className="relative shrink-0">
+                    <img
+                      src={user.avatar || "/placeholder.svg"}
+                      alt={user.name}
+                      className="h-8 w-8 rounded-full object-cover"
+                    />
+                    <span
+                      className={`absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border border-white ${
+                        user.status === "Online" ? "bg-green-500" : "bg-yellow-500"
+                      }`}
+                    />
                   </div>
-                  <div className={styles.activeInfo}>
-                    <span className={styles.activeName}>{user.name}</span>
-                    <span className={styles.activeStatus}>{user.status}</span>
+                  <div className="flex-1">
+                    <p className="text-xs font-semibold text-gray-800">{user.name}</p>
+                    <p className="text-[11px] text-gray-500">{user.status}</p>
                   </div>
-                  <span className={styles.activeTime}>{user.time}</span>
+                  <span className="text-[10px] text-gray-400">{user.time}</span>
                 </div>
               ))}
             </div>
@@ -342,14 +378,14 @@ export default function ProfilePage({ onNavigate, isOwner = true }: ProfilePageP
 
       {/* Browse my Rentals - Only for owner */}
       {isOwner && (
-        <section className={styles.rentalsSection}>
-          <h2 className={styles.rentalsTitle}>Browse my Rentals</h2>
-          <div className={styles.rentalsGrid}>
+        <section className="mx-auto max-w-[1400px] px-5 py-8">
+          <h2 className="mb-6 text-2xl font-bold text-gray-900">Browse my Rentals</h2>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 mb-6">
             {userItems.map((item) => (
-              <div key={item.id} className={styles.itemCard}>
-                <div className={styles.itemImageContainer}>
-                  <img src={item.image || "/placeholder.svg"} alt={item.title} className={styles.itemImage} />
-                  <div className={styles.itemRating}>
+              <div key={item.id} className="rounded-lg bg-white shadow-sm overflow-hidden">
+                <div className="relative h-48 overflow-hidden bg-gray-200">
+                  <img src={item.image || "/placeholder.svg"} alt={item.title} className="h-full w-full object-cover" />
+                  <div className="absolute bottom-2 left-2 flex gap-0.5">
                     {[1, 2, 3, 4, 5].map((star) => (
                       <Heart
                         key={star}
@@ -359,14 +395,17 @@ export default function ProfilePage({ onNavigate, isOwner = true }: ProfilePageP
                       />
                     ))}
                   </div>
-                  <div className={styles.itemOwnerAvatar}>
-                    <img src={userProfile.avatar || "/placeholder.svg"} alt="" />
+                  <div className="absolute bottom-2 right-2 h-6 w-6 overflow-hidden rounded-full border border-white">
+                    <img src={userProfile.avatar || "/placeholder.svg"} alt="" className="h-full w-full object-cover" />
                   </div>
                 </div>
-                <div className={styles.itemInfo}>
-                  <h4 className={styles.itemTitle}>{item.title}</h4>
-                  <p className={styles.itemPrice}>{item.priceRange}</p>
-                  <button className={styles.removeBtn} onClick={() => handleRemoveItem(item.id)}>
+                <div className="p-4">
+                  <h4 className="mb-1 text-sm font-semibold text-gray-900">{item.title}</h4>
+                  <p className="mb-4 text-xs text-gray-600">{item.priceRange}</p>
+                  <button
+                    onClick={() => handleRemoveItem(item.id)}
+                    className="w-full rounded border border-red-300 bg-red-50 py-2 text-xs font-medium text-red-600 hover:bg-red-100"
+                  >
                     Remove
                   </button>
                 </div>
@@ -374,145 +413,132 @@ export default function ProfilePage({ onNavigate, isOwner = true }: ProfilePageP
             ))}
           </div>
 
-          <button className={styles.addNewBtn} onClick={handleAddNewItem}>
+          <button
+            onClick={handleAddNewItem}
+            className="flex items-center justify-center gap-2 rounded-lg bg-gradient-to-br from-[#f5a623] to-[#ee8c1d] px-6 py-3 text-sm font-semibold text-white shadow-md hover:shadow-lg hover:-translate-y-0.5 transition"
+          >
             Add new Item
             <Plus size={16} />
           </button>
         </section>
       )}
 
-      {/* Footer */}
-      <footer className={styles.footer}>
-        <div className={styles.footerContent}>
-          <div className={styles.footerBrand}>
-            <div className={styles.footerLogo} onClick={() => onNavigate("home")}>
-              <img src="/logo o.svg" alt="Dz-RentIT" className={styles.footerLogoSvg} />
+      <footer className="border-t border-gray-200 bg-gradient-to-br from-[#920492] to-[#4d104d] text-white py-12 px-5 mt-12">
+        <div className="mx-auto max-w-[1400px]">
+          <div className="mb-8 grid grid-cols-1 gap-8 md:grid-cols-4">
+            <div>
+              <div className="mb-4 cursor-pointer" onClick={() => onNavigate("home")}>
+                <img src="/logo o.svg" alt="Dz-RentIT" className="h-20 w-auto" />
+              </div>
+              <p className="mb-3 text-sm leading-relaxed text-white/90">
+                Smart peer-to-peer item sharing and renting for owners and renters accross Algeria
+              </p>
+              <div className="flex flex-col gap-2 text-sm text-white/90">
+                <p className="flex items-center gap-2">
+                  <MapPin size={14} /> Algiers, Algeria
+                </p>
+                <p className="flex items-center gap-2">
+                  <Mail size={14} /> contact@rent-it.dz
+                </p>
+                <p className="flex items-center gap-2">
+                  <Phone size={14} /> +213 (0) 21 xx xx xx
+                </p>
+              </div>
             </div>
-            <p className={styles.footerTagline}>
-              Smart peer-to-peer item
-              <br />
-              sharing and renting for
-              <br />
-              owners
-              <br />
-              and renters accross Algeria
-            </p>
-            <div className={styles.footerContact}>
-              <p>
-                <MapPin size={14} /> Algiers, Algeria
-              </p>
-              <p>
-                <Mail size={14} /> contact@rent-it.dz
-              </p>
-              <p>
-                <Phone size={14} /> +213 (0) 21 xx xx xx
-              </p>
+
+            <div>
+              <h4 className="mb-4 text-lg font-semibold text-[#f5a623]">Solutions</h4>
+              <ul className="flex flex-col gap-2 text-sm text-white/90">
+                <li className="hover:text-white">Rent Items</li>
+                <li className="hover:text-white">Share Belongings</li>
+                <li className="hover:text-white">Flexible Booking</li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="mb-4 text-lg font-semibold text-[#f5a623]">Platform</h4>
+              <ul className="flex flex-col gap-2 text-sm text-white/90">
+                <li className="hover:text-white">Dashboard</li>
+                <li className="hover:text-white">Availability</li>
+                <li className="hover:text-white">Item Management</li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="mb-4 text-lg font-semibold text-[#f5a623]">Company</h4>
+              <ul className="flex flex-col gap-2 text-sm text-white/90">
+                <li className="hover:text-white">About Us</li>
+                <li className="hover:text-white">Our Vision</li>
+                <li className="hover:text-white">Contact</li>
+              </ul>
             </div>
           </div>
 
-          <div className={styles.footerLinks}>
-            <div className={styles.footerColumn}>
-              <h4>Solutions</h4>
-              <ul>
-                <li>Rent Items</li>
-                <li>Share Belongings</li>
-                <li>Flexible Booking</li>
-              </ul>
+          <div className="border-t border-white/20 pt-6 flex items-center justify-between text-sm text-white/90 md:flex-col md:gap-4 md:text-center">
+            <p>@2025 Dz-RentIT All rights reserved</p>
+            <div className="flex gap-6">
+              <span className="cursor-pointer hover:text-white">Privacy</span>
+              <span className="cursor-pointer hover:text-white">Terms</span>
+              <span className="cursor-pointer hover:text-white">Security</span>
             </div>
-            <div className={styles.footerColumn}>
-              <h4>Platform</h4>
-              <ul>
-                <li>Dashboard</li>
-                <li>Availability</li>
-                <li>Item Management</li>
-              </ul>
-            </div>
-            <div className={styles.footerColumn}>
-              <h4>Company</h4>
-              <ul>
-                <li>About Us</li>
-                <li>Our Vision</li>
-                <li>Contact</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div className={styles.footerBottom}>
-          <p>@2025 Dz-RentIT All rights reserved</p>
-          <div className={styles.footerBottomLinks}>
-            <span>Privacy</span>
-            <span>Terms</span>
-            <span>Security</span>
           </div>
         </div>
       </footer>
 
       {/* Edit Profile Modal */}
       {showEditProfileModal && (
-        <div className={styles.modalOverlay} onClick={() => setShowEditProfileModal(false)}>
-          <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
-            <div className={styles.modalHeader}>
-              <h3>Edit Profile</h3>
-              <button className={styles.modalClose} onClick={() => setShowEditProfileModal(false)}>
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          onClick={() => setShowEditProfileModal(false)}
+        >
+          <div
+            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-lg bg-white p-6"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-6 flex items-center justify-between border-b border-gray-200 pb-4">
+              <h3 className="text-xl font-bold text-gray-900">Edit Profile</h3>
+              <button onClick={() => setShowEditProfileModal(false)} className="text-gray-500 hover:text-gray-700">
                 <X size={20} />
               </button>
             </div>
-            <div className={styles.modalBody}>
-              <div className={styles.modalField}>
-                <label>Name</label>
-                <input
-                  type="text"
-                  value={editProfileData.name}
-                  onChange={(e) => setEditProfileData({ ...editProfileData, name: e.target.value })}
-                />
-              </div>
-              <div className={styles.modalField}>
-                <label>Gender</label>
-                <input
-                  type="text"
-                  value={editProfileData.gender}
-                  onChange={(e) => setEditProfileData({ ...editProfileData, gender: e.target.value })}
-                />
-              </div>
-              <div className={styles.modalField}>
-                <label>Birth Date</label>
-                <input
-                  type="text"
-                  value={editProfileData.birthDate}
-                  onChange={(e) => setEditProfileData({ ...editProfileData, birthDate: e.target.value })}
-                />
-              </div>
-              <div className={styles.modalField}>
-                <label>Address</label>
-                <input
-                  type="text"
-                  value={editProfileData.address}
-                  onChange={(e) => setEditProfileData({ ...editProfileData, address: e.target.value })}
-                />
-              </div>
-              <div className={styles.modalField}>
-                <label>Email</label>
-                <input
-                  type="email"
-                  value={editProfileData.email}
-                  onChange={(e) => setEditProfileData({ ...editProfileData, email: e.target.value })}
-                />
-              </div>
-              <div className={styles.modalField}>
-                <label>Phone</label>
-                <input
-                  type="text"
-                  value={editProfileData.phone}
-                  onChange={(e) => setEditProfileData({ ...editProfileData, phone: e.target.value })}
-                />
-              </div>
+
+            <div className="mb-6 flex flex-col gap-4">
+              {[
+                { label: "Name", key: "name" as const },
+                { label: "Gender", key: "gender" as const },
+                { label: "Birth Date", key: "birthDate" as const },
+                { label: "Address", key: "address" as const },
+                { label: "Email", key: "email" as const },
+                { label: "Phone", key: "phone" as const },
+              ].map((field) => (
+                <div key={field.key}>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">{field.label}</label>
+                  <input
+                    type={field.key === "email" ? "email" : "text"}
+                    value={editProfileData[field.key]}
+                    onChange={(e) =>
+                      setEditProfileData({
+                        ...editProfileData,
+                        [field.key]: e.target.value,
+                      })
+                    }
+                    className="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-[#a303a0] focus:outline-none focus:ring-2 focus:ring-[#a303a0]/10"
+                  />
+                </div>
+              ))}
             </div>
-            <div className={styles.modalFooter}>
-              <button className={styles.modalCancelBtn} onClick={() => setShowEditProfileModal(false)}>
+
+            <div className="flex gap-3 justify-end border-t border-gray-200 pt-4">
+              <button
+                onClick={() => setShowEditProfileModal(false)}
+                className="rounded border border-gray-300 px-6 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+              >
                 Cancel
               </button>
-              <button className={styles.modalSaveBtn} onClick={handleSaveProfile}>
+              <button
+                onClick={handleSaveProfile}
+                className="rounded bg-gradient-to-br from-[#f5a623] to-[#ee8c1d] px-6 py-2 text-sm font-medium text-white hover:shadow-lg hover:-translate-y-0.5 transition"
+              >
                 Save Changes
               </button>
             </div>
@@ -522,27 +548,41 @@ export default function ProfilePage({ onNavigate, isOwner = true }: ProfilePageP
 
       {/* Edit Bio Modal */}
       {showEditBioModal && (
-        <div className={styles.modalOverlay} onClick={() => setShowEditBioModal(false)}>
-          <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
-            <div className={styles.modalHeader}>
-              <h3>Edit Bio</h3>
-              <button className={styles.modalClose} onClick={() => setShowEditBioModal(false)}>
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          onClick={() => setShowEditBioModal(false)}
+        >
+          <div
+            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-lg bg-white p-6"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-6 flex items-center justify-between border-b border-gray-200 pb-4">
+              <h3 className="text-xl font-bold text-gray-900">Edit Bio</h3>
+              <button onClick={() => setShowEditBioModal(false)} className="text-gray-500 hover:text-gray-700">
                 <X size={20} />
               </button>
             </div>
-            <div className={styles.modalBody}>
+
+            <div className="mb-6">
               <textarea
-                className={styles.modalTextarea}
                 value={editBioText}
                 onChange={(e) => setEditBioText(e.target.value)}
-                rows={10}
+                rows={8}
+                className="w-full rounded border border-gray-300 px-3 py-2 text-sm resize-none focus:border-[#a303a0] focus:outline-none focus:ring-2 focus:ring-[#a303a0]/10"
               />
             </div>
-            <div className={styles.modalFooter}>
-              <button className={styles.modalCancelBtn} onClick={() => setShowEditBioModal(false)}>
+
+            <div className="flex gap-3 justify-end border-t border-gray-200 pt-4">
+              <button
+                onClick={() => setShowEditBioModal(false)}
+                className="rounded border border-gray-300 px-6 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+              >
                 Cancel
               </button>
-              <button className={styles.modalSaveBtn} onClick={handleSaveBio}>
+              <button
+                onClick={handleSaveBio}
+                className="rounded bg-gradient-to-br from-[#f5a623] to-[#ee8c1d] px-6 py-2 text-sm font-medium text-white hover:shadow-lg hover:-translate-y-0.5 transition"
+              >
                 Save Changes
               </button>
             </div>

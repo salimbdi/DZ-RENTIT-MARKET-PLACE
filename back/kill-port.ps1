@@ -12,4 +12,3 @@ if ($processes) {
 } else {
     Write-Host "✅ Port $port is already free"
 }
-

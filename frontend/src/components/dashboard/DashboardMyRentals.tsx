@@ -10,12 +10,12 @@ export default function DashboardMyRentals() {
 
   const handleAccept = (id: number) => {
     setRequests(requests.map((request) => (request.id === id ? { ...request, status: "accepted" as const } : request)))
-    console.log("[v0] Accepted rental:", id)
+    console.log(" Accepted rental:", id)
   }
 
   const handleDecline = (id: number) => {
     setRequests(requests.map((request) => (request.id === id ? { ...request, status: "declined" as const } : request)))
-    console.log("[v0] Declined rental:", id)
+    console.log(" Declined rental:", id)
   }
 
   return (

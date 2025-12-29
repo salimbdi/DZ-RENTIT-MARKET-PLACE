@@ -35,7 +35,7 @@ export default function ContactPage({ onNavigate }: ContactPageProps) {
     <div className="min-h-screen max-w-[1200px] mx-auto px-5 py-10 bg-gradient-to-br from-gray-50 to-gray-200">
       {/* Back Button */}
       <button
-        onClick={() => onNavigate("home")}
+        onClick={() => (window.location.href = "/")}
         className="flex items-center gap-2 text-sm font-medium text-violet-600 mb-8 hover:opacity-70 transition"
       >
         ← Back to Home

@@ -1,138 +1,201 @@
-import { Link } from "react-router-dom";
+"use client"
 
-export default function Landing() {
+import { useNavigate } from "react-router-dom"
+import { useAuth } from "../contexts/AuthContext"
+import { useState } from "react"
+import { MapPin, Calendar, Search, Menu } from "lucide-react"
+
+const Landing = () => {
+  const navigate = useNavigate()
+  const { isAuthenticated } = useAuth()
+  const [searchQuery, setSearchQuery] = useState("")
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
   const categories = [
-    { name: "Photography", icon: "📷", items: "234 items" },
-    { name: "Vehicles", icon: "🚗", items: "156 items" },
-    { name: "Camping", icon: "⛺", items: "89 items" },
-    { name: "Sports", icon: "⚽", items: "312 items" },
-    { name: "Electronics", icon: "💻", items: "445 items" },
-    { name: "Tools", icon: "🔧", items: "178 items" },
-  ];
+    { name: "Photography", icon: "📷" },
+    { name: "Vehicles", icon: "🚗" },
+    { name: "Camping", icon: "⛺" },
+    { name: "Sports", icon: "⚽" },
+    { name: "Electronics", icon: "💻" },
+    { name: "Tools", icon: "🔧" },
+  ]
+
+  const testimonials = [
+    {
+      id: 1,
+      quote: "I saved hundreds by renting tools instead of buying. Amazing platform!",
+      author: "Sarah Ahmed",
+      role: "Photography Enthusiast",
+      initial: "SA",
+    },
+    {
+      id: 2,
+      quote: "Renting out my camping gear generates extra income every month.",
+      author: "Omar Malik",
+      role: "Adventure Lover",
+      initial: "OM",
+    },
+    {
+      id: 3,
+      quote: "The verification process is thorough. I feel safe with every transaction.",
+      author: "Leila Boudjema",
+      role: "Equipment Owner",
+      initial: "LB",
+    },
+  ]
 
   return (
-    <div className="w-full min-h-screen bg-gray-100">
-      {/* Hero Section */}
-      <section
-        className="pt-14 pb-14 px-8 text-center
-                   bg-gradient-to-br from-gray-100 to-white
-                   min-h-[400px] flex items-center justify-center
-                   mt-14"
-      >
-        <div className="max-w-xl mx-auto">
-          <h1 className="text-5xl font-extrabold text-gray-900 mb-3 leading-tight md:text-4xl">
-            Rent anything, anytime
-          </h1>
-          <p className="text-base text-gray-600 mb-6 leading-relaxed md:text-sm">
-            Unlock a world of possibilities. Connect with owners and renters seamlessly to rent anything you need,
-            whenever you need it.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link
-              to="./SignupPage.tsx"
-              className="bg-[#e0a27b] text-white px-7 py-3 rounded-md font-semibold
-                         text-sm transition duration-300 hover:bg-[#d4915c] hover:-translate-y-0.5"
-            >
-              Get Started
-            </Link>
-            <Link
-              to="/login"
-              className="bg-white text-[#e0a27b] border-2 border-[#e0a27b] px-7 py-3 rounded-md font-semibold
-                         text-sm transition duration-300 hover:bg-[#e0a27b] hover:text-white"
-            >
-              Explore More
-            </Link>
+    <div className="w-full min-h-screen bg-white">
+      {/* Hero Section - Matches design image exactly */}
+      <section className="relative h-screen flex flex-col items-center justify-center overflow-hidden">
+        {/* Background Image with Overlay */}
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage: "url('/src/assets/coverpic.png')",
+            backgroundAttachment: "fixed",
+          }}
+        />
+        <div className="absolute inset-0 bg-black/40" />
+
+        {/* Header - Improved styling and spacing to match design image */}
+        <div className="absolute top-0 left-0 right-0 z-20 w-full">
+          <div className="flex items-center justify-between px-6 md:px-12 py-5 max-w-7xl mx-auto w-full">
+            {/* Logo */}
+            <div className="flex shrink-0 cursor-pointer items-center gap-2" onClick={() => navigate("/")}>
+              <img src="/logo o.svg" alt="Dz-RentIT Logo" className="h-10 md:h-14 w-auto object-contain" />
+              <span className="hidden sm:inline text-white text-sm font-semibold">Dz-RentIT</span>
+            </div>
+
+            {/* Language Selector + Navigation */}
+            <div className="flex items-center gap-8 flex-1 justify-center">
+              {/* Language Selector */}
+              <button className="flex items-center gap-1 text-white hover:text-amber-300 transition-colors text-sm font-medium">
+                <span>🇬🇧</span>
+                <span>GB</span>
+              </button>
+
+              {/* Center Navigation */}
+              <nav className="hidden lg:flex items-center gap-6">
+                {[
+                  { label: "How Dz_RentIT works", path: "/how-it-works" },
+                  { label: "Guarantee", path: "/guarantee" },
+                  { label: "FAQ's", path: "/faq" },
+                  { label: "Contact", path: "/contact" },
+                  { label: "Marketplace", path: "/marketplace" },
+                  { label: "Dashboard", path: "/dashboard" },
+                ].map(({ label, path }) => (
+                  <button
+                    key={label}
+                    onClick={() => navigate(path)}
+                    className="text-white text-sm font-medium whitespace-nowrap hover:text-amber-300 transition-colors duration-200"
+                  >
+                    {label}
+                  </button>
+                ))}
+              </nav>
+            </div>
+
+            {/* Right Actions */}
+            <div className="flex items-center gap-3 shrink-0">
+              {isAuthenticated ? (
+                <button
+                  onClick={() => navigate("/dashboard/profile")}
+                  className="flex items-center justify-center w-10 h-10 rounded-full border-2 border-white hover:border-amber-300 transition-colors"
+                >
+                  <span className="text-white text-sm font-bold">👤</span>
+                </button>
+              ) : (
+                <>
+                  <button
+                    className="hidden sm:block whitespace-nowrap rounded-full bg-amber-400 px-7 py-2.5 text-sm font-bold text-slate-900 
+                              shadow-md transition-all duration-300 hover:shadow-lg hover:bg-amber-300"
+                    onClick={() => navigate("/dashboard/add-listing")}
+                  >
+                    Create listing
+                  </button>
+
+                  <button
+                    className="hidden sm:block whitespace-nowrap rounded-full border-2 border-white px-7 py-2.5 text-sm font-medium text-white
+                              hover:bg-white/10 transition-all duration-300"
+                    onClick={() => navigate("/login")}
+                  >
+                    Log in or register
+                  </button>
+                </>
+              )}
+
+              {/* Mobile Menu Icon */}
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="lg:hidden flex items-center justify-center w-10 h-10 text-white hover:text-amber-300 transition-colors"
+              >
+                <Menu size={24} />
+              </button>
+            </div>
           </div>
         </div>
-      </section>
 
-      {/* How It Works */}
-      <section className="py-12 px-8 max-w-[1200px] mx-auto">
-        <h2 className="text-4xl font-extrabold text-gray-900 text-center mb-2 md:text-3xl">How It Works</h2>
-        <div className="grid gap-6 grid-cols-[repeat(auto-fit,minmax(220px,1fr))]">
-          {[
-            {
-              number: 1,
-              title: "Create Account",
-              description: "Sign up and set up your profile in minutes",
-            },
-            {
-              number: 2,
-              title: "Browse Items",
-              description: "Explore thousands of items available to rent",
-            },
-            {
-              number: 3,
-              title: "Rent & Enjoy",
-              description: "Rent anything instantly and enjoy hassle-free experience",
-            },
-          ].map(({ number, title, description }) => (
-            <div
-              key={number}
-              className="bg-white p-7 rounded-lg shadow-md text-center"
-              role="region"
-              aria-labelledby={`step-${number}`}
-            >
-              <div className="w-11 h-11 bg-[#e0a27b] text-white rounded-full flex items-center justify-center mx-auto mb-3 font-bold text-xl">
-                {number}
-              </div>
-              <h3 id={`step-${number}`} className="text-lg font-semibold text-gray-900 mb-2">
-                {title}
-              </h3>
-              <p className="text-gray-600 text-sm">{description}</p>
+        {/* Hero Content - Centered */}
+        <div className="relative z-10 w-full max-w-4xl mx-auto px-6 text-center space-y-8 pt-20">
+          {/* Logged in indicator */}
+          {isAuthenticated && (
+            <div className="inline-block bg-green-500 text-white px-4 py-2 rounded-full text-sm font-medium mx-auto">
+              ✓ You're logged in
             </div>
-          ))}
-        </div>
-      </section>
+          )}
 
-      {/* Featured Categories */}
-      <section className="py-12 px-8 max-w-[1200px] mx-auto">
-        <h2 className="text-4xl font-extrabold text-gray-900 text-center mb-2 md:text-3xl">Featured Categories</h2>
-        <p className="text-center text-gray-600 text-sm mb-10 leading-relaxed max-w-xl mx-auto">
-          Discover items across popular categories. Whatever you need, we have got you covered.
-        </p>
-        <div className="grid gap-5 grid-cols-[repeat(auto-fit,minmax(160px,1fr))]">
-          {categories.map(({ name, icon, items }) => (
-            <div
-              key={name}
-              className="bg-white p-7 rounded-lg text-center cursor-pointer border border-gray-200 shadow-sm
-                         transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg"
-              role="article"
-              tabIndex={0}
-              aria-label={`${name} category with ${items}`}
-            >
-              <div className="text-4xl mb-2 bg-[#f5f0ea] w-15 h-15 flex items-center justify-center rounded-md mx-auto">
-                {icon}
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-1">{name}</h3>
-              <p className="text-gray-600 text-xs m-0">{items}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+          {/* Main Headline */}
+          <h1
+            className="text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight"
+            style={{ textShadow: "2px 2px 4px rgba(0,0,0,0.3)" }}
+          >
+            Borrow instead of buying
+          </h1>
 
-      {/* Testimonials */}
-      <section className="py-12 px-8 max-w-[1200px] mx-auto">
-        <h2 className="text-4xl font-extrabold text-gray-900 text-center mb-4 md:text-3xl">What Our Users Say</h2>
-        <div
-          className="bg-white max-w-xl mx-auto p-10 rounded-lg shadow-md text-center"
-          role="region"
-          aria-label="User testimonial"
-        >
-          <p className="text-xl text-gray-900 mb-6 italic">
-            "Unlock a world of possibilities — rent anything, anytime."
+          {/* Subheadline */}
+          <p
+            className="text-lg md:text-xl text-white/95 max-w-2xl mx-auto"
+            style={{ textShadow: "1px 1px 3px rgba(0,0,0,0.3)" }}
+          >
+            The trusted platform to borrow the things you need and make money from the things you own.
           </p>
-          <div className="flex justify-center items-center gap-4">
-            <div className="w-11 h-11 bg-[#e0a27b] text-white rounded-full flex items-center justify-center font-bold text-base">
-              EM
+
+          {/* Search Bar */}
+          <div className="bg-white rounded-full p-2 flex items-center gap-2 shadow-xl max-w-2xl mx-auto">
+            <Search className="text-slate-400 ml-4" size={20} />
+            <input
+              type="text"
+              placeholder="Search for what you want to rent"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="flex-1 px-4 py-3 outline-none text-slate-700 placeholder-slate-400 text-sm md:text-base"
+            />
+            <button
+              onClick={() => navigate(`/marketplace?search=${searchQuery}`)}
+              className="bg-green-500 hover:bg-green-600 text-white px-8 py-3 rounded-full font-bold transition-colors flex-shrink-0"
+            >
+              Search
+            </button>
+          </div>
+
+          {/* Location and Date Selectors */}
+          <div className="flex flex-col sm:flex-row gap-6 justify-center max-w-2xl mx-auto text-white">
+            <div className="flex items-center gap-2">
+              <MapPin size={20} />
+              <span className="text-sm md:text-base">Set location</span>
+              <button className="text-green-300 hover:text-green-200 text-xs md:text-sm font-medium">(change)</button>
             </div>
-            <div className="text-left">
-              <p className="text-gray-900 font-semibold text-sm m-0">Elon Musk</p>
-              <p className="text-gray-600 text-xs m-0">Communication Manager</p>
+            <div className="flex items-center gap-2">
+              <Calendar size={20} />
+              <span className="text-sm md:text-base">Select Date</span>
+              <button className="text-green-300 hover:text-green-200 text-xs md:text-sm font-medium">(change)</button>
             </div>
           </div>
         </div>
       </section>
     </div>
-  );
+  )
 }
+
+export default Landing

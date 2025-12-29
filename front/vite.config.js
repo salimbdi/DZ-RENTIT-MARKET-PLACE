@@ -6,6 +6,7 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 5173,
+    host: true,
     strictPort: true, // Fail if port 5173 is already in use
   },
 })

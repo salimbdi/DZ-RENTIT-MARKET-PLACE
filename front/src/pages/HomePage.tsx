@@ -7,7 +7,6 @@ import Reviews from "../components/Reviews";
 import TopList from "../components/TopList";
 import Footer from "../components/Footer";
 import type { Item, PageName } from "../types";
-import ProfileFooter from "../components/ProfileFooter";
 
 type Props = {
   onNavigate: (page: PageName) => void;
@@ -31,7 +30,7 @@ export default function HomePage({
       <TopList />
       <Features />
 
-      <ProfileFooter  />
+     <Footer onNavigate={onNavigate} />
     </div>
   );
 }

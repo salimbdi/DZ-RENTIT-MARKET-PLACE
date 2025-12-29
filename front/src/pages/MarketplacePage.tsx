@@ -1,17 +1,18 @@
-"use client";
+"use client"
 
-import { useState, useMemo } from "react";
-import Header from "../components/Header";
-import Footer from "../components/Footer";
-import ProductCard from "../components/ui/ProductCard";
-import FilterSidebar from "../components/ui/FilterSidebar";
-import { allItems, categories } from "../data/items";
-import type { Item, SortOption, MarketplaceFilters } from "../types";
-import { Search, ChevronDown } from "lucide-react";
+import { useState, useMemo } from "react"
+import { useAuth } from "../contexts/AuthContext"
+import Header from "../components/Header"
+import Footer from "../components/Footer"
+import ProductCard from "../components/ui/ProductCard"
+import FilterSidebar from "../components/ui/FilterSidebar"
+import { allItems, categories } from "../data/items"
+import type { Item, SortOption, MarketplaceFilters } from "../types"
+import { Search, ChevronDown, ArrowLeft, Loader, ArrowRight } from "lucide-react"
 
 interface MarketplacePageProps {
-  onNavigate: (page: string) => void;
-  onItemSelect: (item: Item) => void;
+  onNavigate: (page: string) => void
+  onItemSelect: (item: Item) => void
 }
 
 const defaultFilters: MarketplaceFilters = {
@@ -22,141 +23,185 @@ const defaultFilters: MarketplaceFilters = {
   minRating: null,
   startDate: "",
   endDate: "",
-};
+}
 
 export default function MarketplacePage({ onNavigate, onItemSelect }: MarketplacePageProps) {
-  const [searchQuery, setSearchQuery] = useState<string>("");
-  const [sortBy, setSortBy] = useState<SortOption>("relevant");
-  const [filters, setFilters] = useState<MarketplaceFilters>(defaultFilters);
+  const [searchQuery, setSearchQuery] = useState<string>("")
+  const [sortBy, setSortBy] = useState<SortOption>("relevant")
+  const [filters, setFilters] = useState<MarketplaceFilters>(defaultFilters)
+  const [isLoading, setIsLoading] = useState(false)
+  const { isAuthenticated } = useAuth()
 
   const handleFilterChange = (newFilters: Partial<MarketplaceFilters>) => {
-    setFilters((prev) => ({ ...prev, ...newFilters }));
-  };
+    setIsLoading(true)
+    setTimeout(() => {
+      setFilters((prev) => ({ ...prev, ...newFilters }))
+      setIsLoading(false)
+    }, 300)
+  }
 
   const filteredItems = useMemo(() => {
-    let items = [...allItems];
+    let items = [...allItems]
 
-    // Filter by search query
     if (searchQuery.trim()) {
-      const query = searchQuery.toLowerCase();
+      const query = searchQuery.toLowerCase()
       items = items.filter(
         (item) =>
           item.title.toLowerCase().includes(query) ||
           item.location.toLowerCase().includes(query) ||
           item.category.toLowerCase().includes(query) ||
           item.description?.toLowerCase().includes(query),
-      );
+      )
     }
 
-    // Filter by category
     if (filters.category !== "all") {
-      items = items.filter((item) => item.category === filters.category);
+      items = items.filter((item) => item.category === filters.category)
     }
 
-    // Filter by price range
-    items = items.filter((item) => item.price >= filters.minPrice && item.price <= filters.maxPrice);
+    items = items.filter((item) => item.price >= filters.minPrice && item.price <= filters.maxPrice)
 
-    // Filter by location
     if (filters.location.trim()) {
-      const loc = filters.location.toLowerCase();
-      items = items.filter((item) => item.location.toLowerCase().includes(loc));
+      const loc = filters.location.toLowerCase()
+      items = items.filter((item) => item.location.toLowerCase().includes(loc))
     }
 
-    // Filter by minimum rating
     if (filters.minRating !== null) {
-      items = items.filter((item) => item.rating >= filters.minRating!);
+      items = items.filter((item) => item.rating >= filters.minRating!)
     }
 
-    // Sort items
     switch (sortBy) {
       case "price-low":
-        items.sort((a, b) => a.price - b.price);
-        break;
+        items.sort((a, b) => a.price - b.price)
+        break
       case "price-high":
-        items.sort((a, b) => b.price - a.price);
-        break;
+        items.sort((a, b) => b.price - a.price)
+        break
       case "rating":
-        items.sort((a, b) => b.rating - a.rating);
-        break;
+        items.sort((a, b) => b.rating - a.rating)
+        break
       case "newest":
-        items.sort((a, b) => b.id - a.id);
-        break;
+        items.sort((a, b) => b.id - a.id)
+        break
       default:
-        // relevant - keep original order
-        break;
+        break
     }
 
-    return items;
-  }, [searchQuery, filters, sortBy]);
+    return items
+  }, [searchQuery, filters, sortBy])
 
   const handleItemClick = (item: Item) => {
-    onItemSelect(item);
-  };
+    onItemSelect(item)
+  }
 
   const handleFavorite = (item: Item) => {
-    console.log("Favorited:", item.title);
-  };
+    console.log("Favorited:", item.title)
+  }
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen bg-slate-50">
       <Header onNavigate={onNavigate} variant="solid" />
 
-      <main className="max-w-[1400px] mx-auto px-6 py-12 md:py-14">
-        <div className="grid grid-cols-[280px_1fr] gap-8 items-start md:grid-cols-1">
-          {/* Left Sidebar */}
-          <FilterSidebar categories={categories} filters={filters} onFilterChange={handleFilterChange} />
+      <div className="bg-white border-b border-slate-200">
+        <div className="max-w-[1400px] mx-auto px-6 py-4">
+          <div className="flex items-center gap-4">
+            <button
+              onClick={() => (window.location.href = "/")}
+              className="flex items-center gap-2 text-slate-600 hover:text-slate-900 font-medium transition-colors duration-200"
+            >
+              <ArrowLeft size={20} />
+              Back to Home
+            </button>
+            {isAuthenticated && (
+              <button
+                onClick={() => (window.location.href = "/dashboard")}
+                className="flex items-center gap-2 text-slate-600 hover:text-slate-900 font-medium transition-colors duration-200"
+              >
+                Dashboard
+                <ArrowRight size={20} />
 
-          {/* Right Content */}
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <main className="max-w-[1400px] mx-auto px-6 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-8 items-start">
+          {/* Sidebar */}
+          <div className="md:sticky md:top-24">
+            <FilterSidebar categories={categories} filters={filters} onFilterChange={handleFilterChange} />
+          </div>
+
+          {/* Main content */}
           <div className="flex flex-col gap-6">
             {/* Header */}
-            <div className="flex justify-between items-start md:flex-col md:gap-4">
-              <div className="flex flex-col gap-1">
-                <h1 className="text-2xl font-bold text-gray-900 md:text-xl">All Items</h1>
-                <p className="text-sm text-gray-500">{filteredItems.length} items available</p>
+            <div className="space-y-4">
+              <div className="flex flex-col gap-2">
+                <h1 className="text-3xl md:text-4xl font-bold text-slate-900">Browse Items</h1>
+                <p className="text-base text-slate-600">{filteredItems.length} items available for rent</p>
               </div>
-              <div className="flex items-center gap-2">
-                <span className="text-sm text-gray-500">Sort by:</span>
-                <div className="relative">
+
+              {/* Controls */}
+              <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between bg-white p-4 rounded-lg border border-slate-200">
+                <div className="relative flex-1 w-full">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search items by name or category..."
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg py-2.5 px-4 pl-10 text-slate-900 text-base 
+                               placeholder-slate-400 transition-all duration-200
+                               focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500"
+                  />
+                </div>
+
+                <div className="relative min-w-[180px]">
                   <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value as SortOption)}
-                    className="appearance-none bg-white border border-gray-300 rounded-lg py-2 px-4 pr-10 text-gray-900 text-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#a303a0] focus:border-[#a303a0] min-w-[160px]"
+                    className="w-full appearance-none bg-white border border-slate-300 rounded-lg py-2.5 px-4 pr-10 
+                               text-slate-900 text-sm cursor-pointer transition-all duration-200
+                               focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500"
                   >
                     <option value="relevant">Most Relevant</option>
-                    <option value="newest">Newest</option>
+                    <option value="newest">Newest First</option>
                     <option value="price-low">Price: Low to High</option>
                     <option value="price-high">Price: High to Low</option>
                     <option value="rating">Highest Rated</option>
                   </select>
-                  <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+                  <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
                 </div>
               </div>
             </div>
 
-            {/* Search Bar */}
-            <div className="relative">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search items by title or description..."
-                className="w-full bg-white border border-gray-300 rounded-xl py-3 px-4 pl-12 text-gray-900 text-base placeholder-gray-400 transition focus:outline-none focus:ring-2 focus:ring-[#a303a0] focus:border-[#a303a0] focus:shadow-[0_0_0_3px_rgba(163,3,160,0.1)]"
-              />
-            </div>
-
             {/* Items Grid */}
-            {filteredItems.length > 0 ? (
-              <div className="grid grid-cols-3 gap-5 md:grid-cols-2 sm:grid-cols-1">
+            {isLoading ? (
+              <div className="flex items-center justify-center py-20">
+                <Loader size={32} className="text-slate-400 animate-spin" />
+              </div>
+            ) : filteredItems.length > 0 ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {filteredItems.map((item) => (
                   <ProductCard key={item.id} item={item} onSelect={handleItemClick} onFavorite={handleFavorite} />
                 ))}
               </div>
             ) : (
-              <div className="text-center p-20 bg-white rounded-xl">
-                <Search className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-                <h3 className="text-lg text-gray-900 mb-2">No items found</h3>
-                <p className="text-sm text-gray-500">Try adjusting your search or filter criteria</p>
+              <div className="text-center py-24 bg-white rounded-xl border-2 border-dashed border-slate-300">
+                <Search className="w-16 h-16 text-slate-300 mx-auto mb-4" />
+                <h3 className="text-2xl font-bold text-slate-900 mb-2">No items found</h3>
+                <p className="text-slate-600 mb-6 max-w-sm mx-auto">
+                  Try adjusting your search or filter criteria to find what you're looking for
+                </p>
+                <button
+                  onClick={() => {
+                    setSearchQuery("")
+                    setFilters(defaultFilters)
+                  }}
+                  className="inline-block bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-lg font-medium transition-colors"
+                >
+                  Clear Filters
+                </button>
               </div>
             )}
           </div>
@@ -165,5 +210,5 @@ export default function MarketplacePage({ onNavigate, onItemSelect }: Marketplac
 
       <Footer onNavigate={onNavigate} />
     </div>
-  );
+  )
 }

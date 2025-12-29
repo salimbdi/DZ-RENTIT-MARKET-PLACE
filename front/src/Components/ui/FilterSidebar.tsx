@@ -109,7 +109,9 @@ export default function FilterSidebar({ categories, filters, onFilterChange }: F
             />
           </label>
         </div>
-        <p className="text-xs text-gray-500 mt-1">${filters.minPrice} - ${filters.maxPrice} per day</p>
+        <p className="text-xs text-gray-500 mt-1">
+          DZD {filters.minPrice} - DZD {filters.maxPrice} per day
+        </p>
       </div>
 
       {/* Location */}

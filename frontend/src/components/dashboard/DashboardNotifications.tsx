@@ -12,12 +12,12 @@ export default function DashboardNotifications() {
 
   const handleMarkAllRead = () => {
     setNotifications(notifications.map((n) => ({ ...n, read: true })))
-    console.log("[v0] Marked all notifications as read")
+    console.log(" Marked all notifications as read")
   }
 
   const handleNotificationClick = (id: number) => {
     setNotifications(notifications.map((n) => (n.id === id ? { ...n, read: true } : n)))
-    console.log("[v0] Marked notification as read:", id)
+    console.log(" Marked notification as read:", id)
   }
 
   const getIcon = (type: string) => {

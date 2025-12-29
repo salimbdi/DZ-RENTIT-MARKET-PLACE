@@ -1,12 +1,15 @@
-import React, { FC } from 'react';
-import { motion } from 'framer-motion';
-import { User, Cake, MapPin, Mail, Phone, MessageSquare } from 'lucide-react';
+"use client"
+
+import type React from "react"
+import type { FC } from "react"
+import { motion } from "framer-motion"
+import { User, Cake, MessageSquare } from "lucide-react"
 
 // --- Reusable Detail Row Component ---
 interface DetailRowProps {
-  icon: React.ComponentType<{ className?: string }>;
-  label?: string;
-  value: string;
+  icon: React.ComponentType<{ className?: string }>
+  label?: string
+  value: string
 }
 
 const DetailRow: FC<DetailRowProps> = ({ icon: Icon, label, value }) => (
@@ -25,17 +28,14 @@ const DetailRow: FC<DetailRowProps> = ({ icon: Icon, label, value }) => (
       {/* <span className="text-gray-500 text-xs uppercase tracking-wider">{label}</span> */}
     </div>
   </motion.div>
-);
+)
 
 // --- Main Profile About Card Component ---
 const ProfileAboutV: FC = () => {
   const profileDetails = [
     { icon: User, value: "Male" },
     { icon: Cake, value: "Born June 26, 1980" },
-    { icon: MapPin, value: "2239 Hog Camp Schaumburg" },
-    { icon: Mail, value: "charles5182@ummoh.com" },
-    { icon: Phone, value: "33757005467" },
-  ];
+  ]
 
   return (
     <div className="relative w-full max-w-sm mx-auto my-8">
@@ -54,19 +54,13 @@ const ProfileAboutV: FC = () => {
         {/* Details List */}
         <div className="space-y-1">
           {profileDetails.map((detail, index) => (
-            <DetailRow
-              key={index}
-              icon={detail.icon}
-              value={detail.value}
-             
-            />
+            <DetailRow key={index} icon={detail.icon} value={detail.value} />
           ))}
         </div>
       </motion.div>
 
-      {/* 2. Floating Action Buttons (Message) */}
+      {/* 2. Message Button Only */}
       <div className="flex justify-center space-x-4 mt-6">
-        {/* Message Button */}
         <motion.button
           className="flex items-center justify-center gap-2 bg-purple-800 text-white font-semibold py-3 px-6 rounded-full shadow-lg transition-colors hover:bg-purple-900"
           whileHover={{ scale: 1.05 }}
@@ -76,7 +70,7 @@ const ProfileAboutV: FC = () => {
         </motion.button>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default ProfileAboutV;
+export default ProfileAboutV

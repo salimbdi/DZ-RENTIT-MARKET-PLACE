@@ -1,4 +1,4 @@
-"use client";
+"use client"
 
 export default function TopList() {
   return (
@@ -8,7 +8,7 @@ export default function TopList() {
           <img src="/cup.png" alt="Cup Icon" className="w-12 h-12" />
         </div>
 
-        <h2 className="text-3xl font-bold text-gray-900 mb-6">Top list 2024</h2>
+        <h2 className="text-3xl font-bold text-gray-900 mb-6">Top list 2025</h2>
 
         <p className="text-gray-600 leading-relaxed mb-2">
           Are you unsure about what you can actually rent out on a platform where you can rent (almost) anything?
@@ -21,5 +21,5 @@ export default function TopList() {
         </p>
       </div>
     </section>
-  );
+  )
 }

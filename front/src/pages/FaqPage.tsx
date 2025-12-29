@@ -57,7 +57,7 @@ export default function FaqPage({ onNavigate }: FaqPageProps) {
       {/* Back Button */}
       <button 
         className="flex items-center gap-2 bg-transparent border-none text-purple-600 text-sm font-medium cursor-pointer mb-8 p-2 hover:opacity-70 transition-opacity"
-        onClick={() => onNavigate("home")}
+        onClick={() => (window.location.href = "/")}
       >
         <span>←</span> Back to Home
       </button>

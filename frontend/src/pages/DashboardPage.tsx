@@ -31,7 +31,7 @@ export default function DashboardPage({ onNavigate, initialSection = "overview" 
   }
 
   const handleEditItem = (itemId: number) => {
-    console.log("[v0] Navigating to edit item:", itemId)
+    console.log(" Navigating to edit item:", itemId)
     setActiveSection("add-item")
   }
 

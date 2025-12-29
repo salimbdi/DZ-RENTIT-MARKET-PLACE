@@ -16,18 +16,18 @@ export default function DashboardMyItems({ onAddItem, onEditItem }: DashboardMyI
 
   const handleView = (item: DashboardItem) => {
     setSelectedItem(item)
-    console.log("[v0] Viewing item:", item)
+    console.log(" Viewing item:", item)
   }
 
   const handleEdit = (itemId: number) => {
-    console.log("[v0] Editing item:", itemId)
+    console.log(" Editing item:", itemId)
     onEditItem(itemId)
   }
 
   const handleDelete = (itemId: number) => {
     if (confirm("Are you sure you want to delete this item?")) {
       setItems(items.filter((item) => item.id !== itemId))
-      console.log("[v0] Deleted item:", itemId)
+      console.log(" Deleted item:", itemId)
     }
   }
 

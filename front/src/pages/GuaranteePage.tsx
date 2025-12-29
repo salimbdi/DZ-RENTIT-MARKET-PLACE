@@ -41,7 +41,7 @@ export default function GuaranteePage({ onNavigate }: GuaranteePageProps) {
       {/* Back Button */}
       <button 
         className="flex items-center gap-1.5 bg-transparent border-none text-[#7c3aed] text-sm font-medium cursor-pointer mb-8 p-2 hover:opacity-70 transition-opacity"
-        onClick={() => onNavigate("home")}
+        onClick={() => (window.location.href = "/")}
       >
         <span>←</span> Back to Home
       </button>

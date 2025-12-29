@@ -1,6 +1,5 @@
 "use client"
-
-import { useState } from "react"
+import { useLocation, useNavigate } from "react-router-dom"
 import DashboardLayout from "../components/dashboard/DashboardLayout"
 import DashboardOverview from "../components/dashboard/DashboardOverview"
 import DashboardMyItems from "../components/dashboard/DashboardMyItems"
@@ -8,65 +7,71 @@ import DashboardAddItem from "../components/dashboard/DashboardAddItem"
 import DashboardMyRentals from "../components/dashboard/DashboardMyRentals"
 import DashboardNotifications from "../components/dashboard/DashboardNotifications"
 import DashboardSettings from "../components/dashboard/DashboardSettings"
+import ProfileOwner from "../pages/ProfileOwner"
 import type { PageName } from "../types"
 import { useAuth } from "../contexts/AuthContext"
-import { Navigate } from "react-router-dom"
 
 interface DashboardPageProps {
   onNavigate: (page: PageName) => void
-  initialSection?: string
 }
 
-export default function DashboardPage({ onNavigate, initialSection = "overview" }: DashboardPageProps) {
-  const [activeSection, setActiveSection] = useState<string>(initialSection)
+export default function DashboardPage({ onNavigate }: DashboardPageProps) {
+  const location = useLocation()
+  const navigate = useNavigate()
+  const { logout } = useAuth()
+
+  // Extract the current section from the URL path
+  const pathSegments = location.pathname.split("/").filter(Boolean)
+  const currentSection = pathSegments[1] || "overview"
 
   const handleSectionChange = (section: string) => {
-    setActiveSection(section)
+    navigate(`/dashboard/${section}`)
   }
 
   const handleLogout = () => {
-    onNavigate("home")
+    logout()
+    navigate("/login")
   }
 
   const handleAddItem = () => {
-    setActiveSection("add-item")
+    handleSectionChange("add-item")
   }
 
   const handleEditItem = (itemId: number) => {
-    console.log("[v0] Navigating to edit item:", itemId)
-    setActiveSection("add-item")
-  }
-
-  const handleNavigateProfile = () => {
-    onNavigate("profile")
+    console.log(" Navigating to edit item:", itemId)
+    handleSectionChange("add-item")
   }
 
   const renderContent = () => {
-    switch (activeSection) {
+    switch (currentSection) {
       case "overview":
-        return <DashboardOverview />
+        return <DashboardOverview onNavigate={handleSectionChange} />
       case "my-items":
         return <DashboardMyItems onAddItem={handleAddItem} onEditItem={handleEditItem} />
       case "add-item":
-        return <DashboardAddItem onSuccess={() => setActiveSection("my-items")} />
+      case "add-listing":
+        return <DashboardAddItem onSuccess={() => handleSectionChange("my-items")} />
       case "my-rentals":
         return <DashboardMyRentals />
       case "notifications":
         return <DashboardNotifications />
       case "settings":
         return <DashboardSettings />
+      case "profile":
+        return <ProfileOwner />
       default:
-        return <DashboardOverview />
+        return <DashboardOverview onNavigate={handleSectionChange} />
     }
   }
 
   return (
     <DashboardLayout
-      activeSection={activeSection}
+      activeSection={currentSection}
       onSectionChange={handleSectionChange}
       onLogout={handleLogout}
-      onNavigateHome={() => onNavigate("home")}
-      onNavigateProfile={handleNavigateProfile}
+      onNavigateHome={() => {
+        navigate("/")
+      }}
     >
       {renderContent()}
     </DashboardLayout>
