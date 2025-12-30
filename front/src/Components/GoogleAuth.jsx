@@ -18,7 +18,7 @@ export default function GoogleAuthButton({ onSuccess, onError }) {
         if (onSuccess) {
           onSuccess();
         } else {
-          navigate('/');
+          navigate('/dashboard');
         }
       } else {
         if (onError) {

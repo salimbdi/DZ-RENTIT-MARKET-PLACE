@@ -47,8 +47,8 @@ export default function VerifyEmail() {
       const result = await verifyEmail(email, code);
 
       if (result && result.success) {
-        setSuccess("Email verified successfully! Redirecting...");
-        setTimeout(() => navigate("/"), 2000);
+        setSuccess("Email verified successfully! Redirecting to dashboard...");
+        setTimeout(() => navigate("/dashboard"), 2000);
       } else if (result && result.message) {
         setError(result.message);
       } else {

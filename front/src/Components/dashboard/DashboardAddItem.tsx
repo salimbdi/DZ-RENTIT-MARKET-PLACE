@@ -1,26 +1,25 @@
 "use client"
 
-import React, { useState } from "react"
+import React, { useState, useEffect } from "react"
 import { Upload, X } from "lucide-react"
-
+import api from '../../services/api';
+import { useAuth } from '../../contexts/AuthContext';
 interface DashboardAddItemProps {
   onSuccess: () => void
 }
 
-const categories = [
-  "Photography",
-  "Drones",
-  "Action Cameras",
-  "Laptops",
-  "Gaming",
-  "Audio Equipment",
-  "Video Equipment",
-  "Camping Gear",
-  "Sports Equipment",
-  "Tools",
-]
+interface Category {
+  id: string; // Primary key from categories table
+  category_id?: string; // Optional alias for compatibility
+  name: string;
+  [key: string]: any;
+}
 
 export default function DashboardAddItem({ onSuccess }: DashboardAddItemProps) {
+  const { user } = useAuth();
+  const [loading, setLoading] = useState(false);
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [categoriesLoading, setCategoriesLoading] = useState(true);
   const [formData, setFormData] = useState({
     name: "",
     description: "",
@@ -29,6 +28,187 @@ export default function DashboardAddItem({ onSuccess }: DashboardAddItemProps) {
     availability: "available",
   })
   const [images, setImages] = useState<string[]>([])
+  const [imageFiles, setImageFiles] = useState<File[]>([])
+
+  // جلب الفئات من API
+  useEffect(() => {
+    const fetchCategories = async () => {
+      try {
+        setCategoriesLoading(true);
+        const response = await api.getCategories();
+        if (response.success && response.data?.categories) {
+          setCategories(response.data.categories);
+        }
+      } catch (error) {
+        console.error('Error fetching categories:', error);
+        // في حالة الخطأ، يمكنك استخدام قائمة احتياطية أو عرض رسالة
+      } finally {
+        setCategoriesLoading(false);
+      }
+    };
+
+    fetchCategories();
+  }, []);
+
+  // Compress and convert File to base64
+  const compressImage = (file: File, maxWidth: number = 1920, quality: number = 0.8): Promise<File> => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          let width = img.width;
+          let height = img.height;
+
+          // Calculate new dimensions
+          if (width > maxWidth) {
+            height = (height * maxWidth) / width;
+            width = maxWidth;
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+
+          const ctx = canvas.getContext('2d');
+          if (!ctx) {
+            reject(new Error('Failed to get canvas context'));
+            return;
+          }
+
+          ctx.drawImage(img, 0, 0, width, height);
+
+          canvas.toBlob(
+            (blob) => {
+              if (blob) {
+                const compressedFile = new File([blob], file.name, {
+                  type: file.type,
+                  lastModified: Date.now(),
+                });
+                resolve(compressedFile);
+              } else {
+                reject(new Error('Failed to compress image'));
+              }
+            },
+            file.type,
+            quality
+          );
+        };
+        img.onerror = () => reject(new Error('Failed to load image'));
+        img.src = e.target?.result as string;
+      };
+      reader.onerror = () => reject(new Error('Failed to read file'));
+    });
+  };
+
+  // Convert File to base64
+  const fileToBase64 = (file: File): Promise<string> => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = () => resolve(reader.result as string);
+      reader.onerror = error => reject(error);
+    });
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+
+    try {
+      // Validate category_id is a UUID before proceeding
+      if (formData.category) {
+        const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+        if (!uuidRegex.test(formData.category)) {
+          alert('Please select a valid category');
+          setLoading(false);
+          return;
+        }
+      }
+
+      let imageUrls: string[] = [];
+
+      // رفع الصور إذا كانت هناك ملفات فعلية (ليست blob URLs فقط)
+      if (imageFiles.length > 0 && imageFiles.every(file => file instanceof File)) {
+        try {
+          // Compress images first to reduce size
+          const compressedFiles = await Promise.all(
+            imageFiles.map(file => compressImage(file).catch(() => file)) // Fallback to original if compression fails
+          );
+
+          // Convert compressed files to base64
+          const base64Images = await Promise.all(
+            compressedFiles.map(file => fileToBase64(file))
+          );
+
+          // Filter out empty or invalid base64 strings
+          const validBase64Images = base64Images.filter(img => img && typeof img === 'string' && img.length > 0);
+
+          if (validBase64Images.length > 0) {
+            // Upload images to server
+            try {
+              const uploadResponse = await api.uploadImages(validBase64Images);
+              if (uploadResponse.success && uploadResponse.data?.urls) {
+                imageUrls = uploadResponse.data.urls;
+              } else {
+                console.error('Failed to upload images:', uploadResponse);
+                alert('فشل في رفع الصور. سيتم إنشاء المنتج بدون صور.');
+                imageUrls = []; // Set to empty array to continue
+              }
+            } catch (uploadError: any) {
+              console.error('Error uploading images:', uploadError);
+              // Only show alert if it's not a "payload too large" error (which is expected sometimes)
+              if (uploadError.message && !uploadError.message.includes('entity too large')) {
+                alert('خطأ في رفع الصور: ' + (uploadError.message || 'خطأ غير معروف') + '. سيتم إنشاء المنتج بدون صور.');
+              }
+              imageUrls = []; // Set to empty array to continue
+            }
+          }
+        } catch (uploadError: any) {
+          console.error('Error uploading images:', uploadError);
+          // Only show alert if it's not a "payload too large" error (which is expected sometimes)
+          if (uploadError.message && !uploadError.message.includes('entity too large')) {
+            alert('خطأ في رفع الصور: ' + (uploadError.message || 'خطأ غير معروف') + '. سيتم إنشاء المنتج بدون صور.');
+          }
+          imageUrls = []; // Set to empty array to continue
+        }
+      }
+
+      // إنشاء المنتج
+      const response = await api.createProduct({
+        title: formData.name,
+        description: formData.description,
+        price: parseFloat(formData.price),
+        price_unit: 'per day',
+        category_id: formData.category,
+        location: '',
+        images: imageUrls
+      });
+
+      if (response.success) {
+        alert('تم إضافة المنتج بنجاح!');
+        // Reset form
+        setFormData({
+          name: "",
+          description: "",
+          price: "",
+          category: "",
+          availability: "available",
+        });
+        setImages([]);
+        setImageFiles([]);
+        onSuccess();
+      } else {
+        alert(response.message || 'فشل في إضافة المنتج');
+      }
+    } catch (error: any) {
+      alert(error.message || 'حدث خطأ');
+    } finally {
+      setLoading(false);
+    }
+  };
+
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData({
@@ -40,31 +220,26 @@ export default function DashboardAddItem({ onSuccess }: DashboardAddItemProps) {
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files
     if (files) {
-      const newImages = Array.from(files).map((file) => URL.createObjectURL(file))
-      setImages([...images, ...newImages])
+      const fileArray = Array.from(files);
+      const newImageFiles = [...imageFiles, ...fileArray];
+      setImageFiles(newImageFiles);
+      
+      // Create preview URLs for display
+      const newImages = fileArray.map((file) => URL.createObjectURL(file));
+      setImages([...images, ...newImages]);
     }
   }
 
   const removeImage = (index: number) => {
-    setImages(images.filter((_, i) => i !== index))
+    // Revoke the blob URL to free memory
+    URL.revokeObjectURL(images[index]);
+    
+    // Remove from both arrays
+    setImages(images.filter((_, i) => i !== index));
+    setImageFiles(imageFiles.filter((_, i) => i !== index));
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    console.log("Form submitted:", formData, images)
 
-    // Reset form
-    setFormData({
-      name: "",
-      description: "",
-      price: "",
-      category: "",
-      availability: "available",
-    })
-    setImages([])
-
-    onSuccess()
-  }
 
   return (
     <div className="max-w-[900px] mx-auto px-4">
@@ -104,20 +279,42 @@ export default function DashboardAddItem({ onSuccess }: DashboardAddItemProps) {
               Category *
             </label>
             <select
-              id="category"
-              name="category"
-              value={formData.category}
-              onChange={handleChange}
-              className="w-full px-4 py-3 border border-gray-300 rounded-md text-sm text-gray-900 bg-white transition focus:outline-none focus:ring-2 focus:ring-purple-700 focus:border-purple-700"
-              required
-            >
-              <option value="">Select a category</option>
-              {categories.map((cat) => (
-                <option key={cat} value={cat}>
-                  {cat}
-                </option>
-              ))}
-            </select>
+  id="category"
+  name="category"
+  value={formData.category}
+  onChange={handleChange}
+  className="w-full px-4 py-3 border border-gray-300 rounded-md text-sm text-gray-900 bg-white transition focus:outline-none focus:ring-2 focus:ring-purple-700 focus:border-purple-700"
+  required
+  disabled={categoriesLoading}
+>
+  <option value="">
+    {categoriesLoading ? "جاري تحميل الفئات..." : "Select a category"}
+  </option>
+  {categories.map((cat) => {
+    // Use id from database (categories table has 'id' column)
+    const categoryId = cat.id || cat.category_id;
+    const categoryName = cat.name || cat.label || 'Unnamed Category';
+    
+    // Validate that categoryId is a valid UUID format
+    if (!categoryId) {
+      console.warn('Category missing ID:', cat);
+      return null;
+    }
+    
+    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    if (!uuidRegex.test(categoryId)) {
+      console.warn('Invalid category ID format:', categoryId, cat);
+      return null;
+    }
+    
+    return (
+      <option key={`category-${categoryId}`} value={categoryId}>
+        {categoryName}
+      </option>
+    );
+  })}
+</select>
+
           </div>
 
           {/* Price */}
@@ -201,7 +398,7 @@ export default function DashboardAddItem({ onSuccess }: DashboardAddItemProps) {
           {images.length > 0 && (
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
               {images.map((image, index) => (
-                <div key={index} className="relative aspect-square rounded-md overflow-hidden border border-gray-300">
+                <div key={`image-${index}-${image.substring(0, 20)}`} className="relative aspect-square rounded-md overflow-hidden border border-gray-300">
                   <img
                     src={image || "/placeholder.svg"}
                     alt={`Preview ${index + 1}`}

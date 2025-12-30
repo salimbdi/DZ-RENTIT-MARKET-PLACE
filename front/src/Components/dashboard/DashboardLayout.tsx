@@ -1,27 +1,30 @@
-"use client"
+"use client";
 
-import type { ReactNode } from "react"
+import type { ReactNode } from "react";
 import {
-  LayoutDashboard,
+  Home,
   Package,
   PlusCircle,
   ShoppingBag,
+  MessageCircle,
   Bell,
   Settings,
   LogOut,
-  Menu,
-  X,
   User,
-} from "lucide-react"
-import { useState, useRef, useEffect } from "react"
+  LayoutDashboard,
+  Menu,
+  X
+} from "lucide-react";
+
+import { useState, useRef, useEffect } from "react";
 
 interface DashboardLayoutProps {
-  children: ReactNode
-  activeSection: string
-  onSectionChange: (section: string) => void
-  onLogout: () => void
-  onNavigateHome: () => void
-  onNavigateProfile?: () => void
+  children: ReactNode;
+  activeSection: string;
+  onSectionChange: (section: string) => void;
+  onLogout: () => void;
+  onNavigateHome: () => void;
+  onNavigateProfile?: () => void;
 }
 
 const sidebarItems = [
@@ -29,9 +32,11 @@ const sidebarItems = [
   { id: "my-items", label: "My Items", icon: Package },
   { id: "add-item", label: "Add Item", icon: PlusCircle },
   { id: "my-rentals", label: "My Rentals", icon: ShoppingBag },
+  { id: "rental-requests", label: "Rental Requests", icon: ShoppingBag },
+  { id: "messages", label: "Messages", icon: MessageCircle },
   { id: "notifications", label: "Notifications", icon: Bell },
   { id: "settings", label: "Settings", icon: Settings },
-]
+];
 
 export default function DashboardLayout({
   children,
@@ -41,31 +46,34 @@ export default function DashboardLayout({
   onNavigateHome,
   onNavigateProfile,
 }: DashboardLayoutProps) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [profileDropdownOpen, setProfileDropdownOpen] = useState(false)
-  const dropdownRef = useRef<HTMLDivElement>(null)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setProfileDropdownOpen(false)
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setProfileDropdownOpen(false);
       }
-    }
-    document.addEventListener("mousedown", handleClickOutside)
-    return () => document.removeEventListener("mousedown", handleClickOutside)
-  }, [])
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   const handleSectionClick = (sectionId: string) => {
-    onSectionChange(sectionId)
-    setMobileMenuOpen(false)
-  }
+    onSectionChange(sectionId);
+    setMobileMenuOpen(false);
+  };
 
   const handleProfileClick = () => {
-    setProfileDropdownOpen(false)
+    setProfileDropdownOpen(false);
     if (onNavigateProfile) {
-      onNavigateProfile()
+      onNavigateProfile();
     }
-  }
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">
@@ -91,8 +99,12 @@ export default function DashboardLayout({
                 onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
               >
                 <div className="flex flex-col items-end">
-                  <span className="text-gray-800 font-semibold text-sm select-none">Charles Deo</span>
-                  <span className="text-gray-500 text-xs select-none">Log out</span>
+                  <span className="text-gray-800 font-semibold text-sm select-none">
+                    Charles Deo
+                  </span>
+                  <span className="text-gray-500 text-xs select-none">
+                    Log out
+                  </span>
                 </div>
                 <div className="w-10 h-10 rounded-full border-2 border-yellow-400 overflow-hidden">
                   <img
@@ -115,8 +127,8 @@ export default function DashboardLayout({
                   <button
                     className="flex items-center gap-2 w-full px-4 py-3 text-gray-800 text-sm hover:bg-gray-100"
                     onClick={() => {
-                      setProfileDropdownOpen(false)
-                      onSectionChange("settings")
+                      setProfileDropdownOpen(false);
+                      onSectionChange("settings");
                     }}
                   >
                     <Settings size={18} />
@@ -126,8 +138,8 @@ export default function DashboardLayout({
                   <button
                     className="flex items-center gap-2 w-full px-4 py-3 text-gray-800 text-sm hover:bg-gray-100"
                     onClick={() => {
-                      setProfileDropdownOpen(false)
-                      onLogout()
+                      setProfileDropdownOpen(false);
+                      onLogout();
                     }}
                   >
                     <LogOut size={18} />
@@ -159,8 +171,8 @@ export default function DashboardLayout({
         >
           <nav className="flex flex-col gap-1 px-4">
             {sidebarItems.map((item) => {
-              const Icon = item.icon
-              const active = activeSection === item.id
+              const Icon = item.icon;
+              const active = activeSection === item.id;
               return (
                 <button
                   key={item.id}
@@ -176,7 +188,7 @@ export default function DashboardLayout({
                   <Icon size={20} />
                   <span>{item.label}</span>
                 </button>
-              )
+              );
             })}
 
             <div className="border-t border-gray-300 my-4" />
@@ -193,9 +205,7 @@ export default function DashboardLayout({
         </aside>
 
         {/* Main Content */}
-        <main className="flex-1 p-8 overflow-y-auto md:p-8">
-          {children}
-        </main>
+        <main className="flex-1 p-8 overflow-y-auto md:p-8">{children}</main>
       </div>
 
       {/* Mobile menu button for small screens */}
@@ -207,5 +217,5 @@ export default function DashboardLayout({
         {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
       </button>
     </div>
-  )
+  );
 }

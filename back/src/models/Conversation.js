@@ -11,6 +11,7 @@ class Conversation extends Model {
       participant1Id: {
         type: DataTypes.UUID,
         allowNull: false,
+        field: 'participant1Id', // Map to snake_case column in database
         references: {
           model: 'users',
           key: 'id'
@@ -19,6 +20,7 @@ class Conversation extends Model {
       participant2Id: {
         type: DataTypes.UUID,
         allowNull: false,
+        field: 'participant2Id', // Map to snake_case column in database
         references: {
           model: 'users',
           key: 'id'
@@ -26,20 +28,25 @@ class Conversation extends Model {
       },
       rentalId: {
         type: DataTypes.UUID,
-        allowNull: true
+        allowNull: true,
+        field: 'rentalId' // Map to snake_case column in database
       },
       productId: {
         type: DataTypes.UUID,
-        allowNull: true
+        allowNull: true,
+        field: 'productId' // Map to snake_case column in database
       },
       lastMessageAt: {
         type: DataTypes.DATE,
-        allowNull: true
+        allowNull: true,
+        field: 'lastMessageAt' // Map to snake_case column in database
       }
     }, {
       tableName: 'conversations',
       sequelize,
-      timestamps: true
+      timestamps: true,
+      createdAt: 'createdAt',
+      updatedAt: 'updatedAt'
     });
   }
 }

@@ -17,7 +17,8 @@ class User extends Model {
       googleId: {
         type: DataTypes.STRING,
         allowNull: true,
-        unique: true
+        unique: true , 
+          field: 'googleId'
       },
       email: {
         type: DataTypes.STRING,
@@ -33,11 +34,13 @@ class User extends Model {
       },
       firstName: {
         type: DataTypes.STRING,
-        allowNull: false
+        allowNull: false , 
+         field: 'first_name'
       },
       lastName: {
         type: DataTypes.STRING,
-        allowNull: false
+        allowNull: false , 
+        field: 'last_name'
       },
       role: {
         type: DataTypes.STRING,
@@ -46,28 +49,35 @@ class User extends Model {
       },
       phoneNumber: {
         type: DataTypes.STRING,
-        allowNull: true
+        allowNull: true ,
+        field: 'phone_number'
       },
       isEmailVerified: {
         type: DataTypes.BOOLEAN,
-        defaultValue: false
+        defaultValue: false , 
+        field: 'is_email_verified'
       },
       profilePicture: {
         type: DataTypes.STRING,
-        allowNull: true
+        allowNull: true , 
+        field: 'profile_picture'
       },
       averageRating: {
         type: DataTypes.DECIMAL(2, 1),
-        defaultValue: 0.0
+        defaultValue: 0.0 , 
+         field: 'average_rating'
       },
       totalRatings: {
         type: DataTypes.INTEGER,
-        defaultValue: 0
+        defaultValue: 0 , 
+         field: 'total_ratings'
       }
     }, {
       tableName: 'users',
       sequelize, // passing the sequelize instance
       timestamps: true,
+      createdAt: 'created_at',
+      updatedAt: 'updated_at',
       hooks: {
         beforeCreate: async (user) => {
           // Only hash password if it exists and user is not using Google OAuth

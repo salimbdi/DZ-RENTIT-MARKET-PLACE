@@ -51,7 +51,7 @@ const initialUserProfile: UserProfile = {
   address: "2239 Hog Camp Road, Schaumburg",
   email: "charles5182@ummoh.com",
   phone: "33757005467",
-  bio: `Hi, I'm Charles Deo! I'm passionate about sharing and connecting with people through the items I own. I believe that the best way to make life easier and more sustainable is by lending what we have to others who need it, instead of letting things sit unused. Every item I share is cared for carefully, and I make sure each rental experience is safe, smooth, and enjoyable for everyone involved.
+  bio: `hHi, I'm Charles Deo! I'm passionate about sharing and connecting with people through the items I own. I believe that the best way to make life easier and more sustainable is by lending what we have to others who need it, instead of letting things sit unused. Every item I share is cared for carefully, and I make sure each rental experience is safe, smooth, and enjoyable for everyone involved.
 
 I enjoy seeing how my belongings can help others—whether it's for a project, an event, or just trying something new without committing to buying it. For me, renting isn't just about items; it's about building trust, fostering a sense of community, and creating opportunities for people to make the most of what they need. I'm always happy to answer questions, give tips, and make sure each transaction feels personal and hassle-free.
 
@@ -231,7 +231,7 @@ export default function ProfilePage({ onNavigate, isOwner = true }: ProfilePageP
                 </button>
               </div>
             ) : (
-              <button className={styles.sendMessageBtn}>Send message</button>
+              <button className={styles.sendMessageBtn} onClick={() => onNavigate("dashboard-messages")}>Send message</button>
             )}
           </div>
         </aside>

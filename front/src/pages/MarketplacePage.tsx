@@ -1,14 +1,16 @@
 "use client";
 
-import { useState, useMemo } from "react";
+
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-import ProductCard from "../Components/ui/ProductCard";
+import ProductCard from "../components/ui/ProductCard";
 import FilterSidebar from "../Components/ui/FilterSidebar";
 import { allItems, categories } from "../data/items";
 import type { Item, SortOption, MarketplaceFilters } from "../types";
 import { Search, ChevronDown } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { useEffect, useState, useMemo } from "react";
+import api from "../services/api";
 
 interface MarketplacePageProps {
   onNavigate: (page: string) => void;
@@ -30,18 +32,21 @@ export default function MarketplacePage({ onNavigate, onItemSelect }: Marketplac
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [sortBy, setSortBy] = useState<SortOption>("relevant");
   const [filters, setFilters] = useState<MarketplaceFilters>(defaultFilters);
+  const [items, setItems] = useState<Item[]>([]);
+const [loading, setLoading] = useState(true);
+
 const navigate = useNavigate();
   const handleFilterChange = (newFilters: Partial<MarketplaceFilters>) => {
     setFilters((prev) => ({ ...prev, ...newFilters }));
   };
 
   const filteredItems = useMemo(() => {
-    let items = [...allItems];
+    let filtered = [...items];
 
     // Filter by search query
     if (searchQuery.trim()) {
       const query = searchQuery.toLowerCase();
-      items = items.filter(
+      filtered = filtered.filter(
         (item) =>
           item.title.toLowerCase().includes(query) ||
           item.location.toLowerCase().includes(query) ||
@@ -52,44 +57,44 @@ const navigate = useNavigate();
 
     // Filter by category
     if (filters.category !== "all") {
-      items = items.filter((item) => item.category === filters.category);
+      filtered = filtered.filter((item) => item.category === filters.category);
     }
 
     // Filter by price range
-    items = items.filter((item) => item.price >= filters.minPrice && item.price <= filters.maxPrice);
+    filtered = filtered.filter((item) => item.price >= filters.minPrice && item.price <= filters.maxPrice);
 
     // Filter by location
     if (filters.location.trim()) {
       const loc = filters.location.toLowerCase();
-      items = items.filter((item) => item.location.toLowerCase().includes(loc));
+      filtered = filtered.filter((item) => item.location.toLowerCase().includes(loc));
     }
 
     // Filter by minimum rating
     if (filters.minRating !== null) {
-      items = items.filter((item) => item.rating >= filters.minRating!);
+      filtered = filtered.filter((item) => item.rating >= filters.minRating!);
     }
 
     // Sort items
     switch (sortBy) {
       case "price-low":
-        items.sort((a, b) => a.price - b.price);
+        filtered.sort((a, b) => a.price - b.price);
         break;
       case "price-high":
-        items.sort((a, b) => b.price - a.price);
+        filtered.sort((a, b) => b.price - a.price);
         break;
       case "rating":
-        items.sort((a, b) => b.rating - a.rating);
+        filtered.sort((a, b) => b.rating - a.rating);
         break;
       case "newest":
-        items.sort((a, b) => b.id - a.id);
+        filtered.sort((a, b) => b.id - a.id);
         break;
       default:
         // relevant - keep original order
         break;
     }
 
-    return items;
-  }, [searchQuery, filters, sortBy]);
+    return filtered;
+  }, [items, searchQuery, filters, sortBy]);
 
 const handleItemClick = (item: Item) => {
   navigate(`/item/${item.id}`); // Navigate to item details page
@@ -100,6 +105,47 @@ const handleItemClick = (item: Item) => {
   const handleFavorite = (item: Item) => {
     console.log("Favorited:", item.title);
   };
+
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        setLoading(true);
+        const response = await api.getProducts(); // GET /api/products
+  
+        if (response.success) {
+          const normalizedItems: Item[] = response.data.products.map((p: any) => {
+            // Sort photos by ordering and get first image
+            let imageUrl = "/placeholder.svg";
+            if (p.product_photos && p.product_photos.length > 0) {
+              const sortedPhotos = [...p.product_photos].sort((a: any, b: any) => (a.ordering || 0) - (b.ordering || 0));
+              imageUrl = sortedPhotos[0].url || "/placeholder.svg";
+            }
+
+            return {
+              id: p.product_id,
+              title: p.title,
+              description: p.description,
+              price: p.price,
+              location: p.location || "",
+              category: p.category?.name || "Other",
+              rating: p.owner?.average_rating || 0,
+              image: imageUrl,
+              owner: p.owner,
+            };
+          });
+  
+          setItems(normalizedItems);
+        }
+      } catch (error) {
+        console.error("Failed to fetch products", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+  
+    fetchProducts();
+  }, []);
+  
 
   return (
     <div className="min-h-screen bg-gray-100">

@@ -5,6 +5,7 @@ const ConversationModel = require('./Conversation');
 const MessageModel = require('./Message');
 const ProductModel = require('./Product');
 const RentalModel = require('./Rental');
+const NotificationModel = require('./Notification');
 // Initialize models
 const User = UserModel(sequelize);
 const VerificationCode = VerificationCodeModel(sequelize);
@@ -12,6 +13,7 @@ const Conversation = ConversationModel(sequelize);
 const Message = MessageModel(sequelize);
 const Product = ProductModel(sequelize);
 const Rental = RentalModel(sequelize);
+const Notification = NotificationModel(sequelize);
 
 
 // Define relationships
@@ -111,6 +113,39 @@ Message.belongsTo(User, {
   as: 'sender'
 });
 
+// User - Notification
+User.hasMany(Notification, {
+  foreignKey: 'userId',
+  as: 'notifications'
+});
+
+Notification.belongsTo(User, {
+  foreignKey: 'userId',
+  as: 'user'
+});
+
+// Rental - Notification
+Rental.hasMany(Notification, {
+  foreignKey: 'rentalId',
+  as: 'notifications'
+});
+
+Notification.belongsTo(Rental, {
+  foreignKey: 'rentalId',
+  as: 'rental'
+});
+
+// Conversation - Notification
+Conversation.hasMany(Notification, {
+  foreignKey: 'conversationId',
+  as: 'notifications'
+});
+
+Notification.belongsTo(Conversation, {
+  foreignKey: 'conversationId',
+  as: 'conversation'
+});
+
 // Sync database (create tables if they don't exist)
 // Replace the sync block with:
 const syncDatabase = async () => {
@@ -132,5 +167,6 @@ module.exports = {
   Message,
   Product,
   Rental,
+  Notification,
   syncDatabase
 };

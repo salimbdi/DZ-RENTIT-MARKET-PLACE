@@ -130,6 +130,12 @@ class ApiService {
     });
   }
 
+  async getOrCreateConversationByProduct(productId) {
+    return this.request(`/api/chat/product/${productId}/conversation`, {
+      method: 'GET',
+    });
+  }
+
   async googleAuth(token) {
     const response = await this.request('/api/auth/google', {
       method: 'POST',
@@ -142,6 +148,173 @@ class ApiService {
     
     return response;
   }
-}
 
+  // Product endpoints
+  async getCategories() {
+    return this.request('/api/products/categories', {
+      method: 'GET',
+    });
+  }
+
+  async getProducts(filters = {}) {
+    const params = new URLSearchParams();
+    if (filters.category_id) params.append('category_id', filters.category_id);
+    if (filters.owner_id) params.append('owner_id', filters.owner_id);
+    if (filters.status) params.append('status', filters.status);
+    
+    return this.request(`/api/products?${params.toString()}`, {
+      method: 'GET',
+    });
+  }
+
+  async getMyProducts() {
+    return this.request('/api/products/my-items', {
+      method: 'GET',
+    });
+  }
+  
+  async getProductById(id) {
+    return this.request(`/api/products/${id}`, {
+      method: 'GET',
+    });
+  }
+  
+  async createProduct(productData) {
+    return this.request('/api/products', {
+      method: 'POST',
+      body: JSON.stringify(productData),
+    });
+  }
+  
+  async updateProduct(id, productData) {
+    return this.request(`/api/products/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(productData),
+    });
+  }
+  
+  async deleteProduct(id) {
+    return this.request(`/api/products/${id}`, {
+      method: 'DELETE',
+    });
+  }
+
+  // Upload product images (accepts array of base64 strings)
+  async uploadImages(images) {
+    return this.request('/api/upload/images', {
+      method: 'POST',
+      body: JSON.stringify({ images }),
+    });
+  }
+  
+  // Rental endpoints
+  async createRentalRequest(requestData) {
+    return this.request('/api/rentals/request', {
+      method: 'POST',
+      body: JSON.stringify(requestData),
+    });
+  }
+  
+  async acceptRentalRequest(rental_id) {
+    return this.request('/api/rentals/accept', {
+      method: 'POST',
+      body: JSON.stringify({ rental_id }),
+    });
+  }
+  
+  async rejectRentalRequest(rental_id) {
+    return this.request('/api/rentals/reject', {
+      method: 'POST',
+      body: JSON.stringify({ rental_id }),
+    });
+  }
+  
+  async getOwnerRentalRequests(status) {
+    const params = status ? `?status=${status}` : '';
+    return this.request(`/api/rentals/owner${params}`, {
+      method: 'GET',
+    });
+  }
+  
+  async getRenterRentals(status) {
+    const params = status ? `?status=${status}` : '';
+    return this.request(`/api/rentals/renter${params}`, {
+      method: 'GET',
+    });
+  }
+  
+  async getRentalQRCode(rentalId) {
+    return this.request(`/api/rentals/${rentalId}/qr-code`, {
+      method: 'GET',
+    });
+  }
+  
+  async returnViaQR(rentalId, qrToken) {
+    return this.request(`/api/rentals/${rentalId}/return-via-qr`, {
+      method: 'POST',
+      body: JSON.stringify({ qrToken }),
+    });
+  }
+  
+  // Admin endpoints
+  async verifyAdminPassword(password) {
+    return this.request('/api/admin/verify', {
+      method: 'POST',
+      body: JSON.stringify({ password }),
+    });
+  }
+  
+  async getReturnedProducts(password) {
+    return this.request(`/api/admin/returned-products?password=${encodeURIComponent(password)}`, {
+      method: 'GET',
+    });
+  }
+  
+  async getAuditLogs(password) {
+    return this.request(`/api/admin/audit-logs?password=${encodeURIComponent(password)}`, {
+      method: 'GET',
+    });
+  }
+  
+  async getAllUsers(password) {
+    return this.request(`/api/admin/users?password=${encodeURIComponent(password)}`, {
+      method: 'GET',
+    });
+  }
+
+  // Notification endpoints
+  async getNotifications(filters = {}) {
+    const params = new URLSearchParams();
+    if (filters.isRead !== undefined) params.append('isRead', filters.isRead);
+    if (filters.type) params.append('type', filters.type);
+    
+    return this.request(`/api/notifications?${params.toString()}`, {
+      method: 'GET',
+    });
+  }
+
+  async getUnreadNotificationCount() {
+    return this.request('/api/notifications/unread/count', {
+      method: 'GET',
+    });
+  }
+
+  async markNotificationAsRead(notificationId) {
+    return this.request(`/api/notifications/${notificationId}/read`, {
+      method: 'PUT',
+    });
+  }
+
+  async markAllNotificationsAsRead() {
+    return this.request('/api/notifications/read-all', {
+      method: 'PUT',
+    });
+  }
+
+  async deleteNotification(notificationId) {
+    return this.request(`/api/notifications/${notificationId}`, {
+      method: 'DELETE',
+    });
+  }
+}
 export default new ApiService();

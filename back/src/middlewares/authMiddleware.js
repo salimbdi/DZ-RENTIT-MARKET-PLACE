@@ -28,7 +28,8 @@ exports.authenticateToken = (req, res, next) => {
       }
 
       // Add user info to request
-      req.userId = decoded.userId;
+      req.userId = decoded.userId || decoded.id; // Support both formats
+
       req.userEmail = decoded.email;
       next();
     });

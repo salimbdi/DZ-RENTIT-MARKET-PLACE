@@ -1,10 +1,8 @@
-const QRCode = require('qrcode');
-const { Rental } = require('../models');
-const { Op } = require('sequelize');
+// team-project-PROJET_GL/back/src/controllers/qrController.js
 
-/**
- * Generate QR Code for rental return
- */
+const QRCode = require('qrcode');
+const { supabase } = require('../config/supabase');
+
 exports.generateRentalQR = async (req, res) => {
   try {
     const { rentalId, productId } = req.body;
@@ -18,17 +16,14 @@ exports.generateRentalQR = async (req, res) => {
     }
 
     // Verify rental exists and user has permission
-    const rental = await Rental.findOne({
-      where: {
-        id: rentalId,
-        [Op.or]: [
-          { renterId: userId },
-          { ownerId: userId }
-        ]
-      }
-    });
+    const { data: rental, error: rentalError } = await supabase
+      .from('rentals')
+      .select('*')
+      .eq('id', rentalId)
+      .or(`renter_id.eq.${userId},owner_id.eq.${userId}`)
+      .single();
 
-    if (!rental) {
+    if (rentalError || !rental) {
       return res.status(404).json({
         success: false,
         message: 'Rental not found or access denied'
@@ -36,9 +31,10 @@ exports.generateRentalQR = async (req, res) => {
     }
 
     const qrData = {
-      rentalId,
-      productId: productId || rental.productId,
-      userId,
+      rental_id: rentalId,
+      product_id: productId || rental.product_id,
+      renter_id: rental.renter_id,
+      owner_id: rental.owner_id,
       type: 'rental_return',
       timestamp: new Date().toISOString(),
       uniqueCode: Math.random().toString(36).substring(7)
@@ -53,10 +49,13 @@ exports.generateRentalQR = async (req, res) => {
     });
 
     // Save QR code data to rental
-    await rental.update({
-      qrCodeData: qrCodeURL,
-      qrCodeUsed: false
-    });
+    await supabase
+      .from('rentals')
+      .update({
+        qrCodeData: qrCodeURL,
+        qrCodeUsed: false
+      })
+      .eq('id', rentalId);
 
     res.status(200).json({
       success: true,
@@ -76,9 +75,6 @@ exports.generateRentalQR = async (req, res) => {
   }
 };
 
-/**
- * Verify QR Code for rental return
- */
 exports.verifyQRCode = async (req, res) => {
   try {
     const { qrData } = req.body;
@@ -86,7 +82,7 @@ exports.verifyQRCode = async (req, res) => {
     if (!qrData) {
       return res.status(400).json({
         success: false,
-        message: 'Please provide QR code data'
+        message: 'Please provide QR Code data'
       });
     }
 
@@ -96,58 +92,117 @@ exports.verifyQRCode = async (req, res) => {
     } catch (error) {
       return res.status(400).json({
         success: false,
-        message: 'Invalid QR code format'
+        message: 'Invalid QR Code format'
       });
     }
 
     if (parsedData.type !== 'rental_return') {
       return res.status(400).json({
         success: false,
-        message: 'Invalid QR code type'
+        message: 'Invalid QR Code type'
       });
     }
 
-    // Find rental
-    const rental = await Rental.findOne({
-      where: {
-        id: parsedData.rentalId
-      }
-    });
+    // البحث عن الإيجار
+    const { data: rental, error: rentalError } = await supabase
+      .from('rentals')
+      .select('*, renter:users!rentals_renter_id_fkey(*)')
+      .eq('id', parsedData.rental_id)
+      .single();
 
-    if (!rental) {
+    if (rentalError || !rental) {
       return res.status(404).json({
         success: false,
-        message: 'Rental not found'
+        message: 'Rental request not found'
       });
     }
 
-    // Check if QR code already used
-    if (rental.qrCodeUsed) {
+    // التحقق من QR Code
+    const { data: qrCode } = await supabase
+      .from('qr_codes')
+      .select('*')
+      .eq('rental_id', parsedData.rental_id)
+      .eq('rental_status', 'ACTIVE')
+      .is('used_at', null)
+      .single();
+
+    if (!qrCode) {
       return res.status(400).json({
         success: false,
-        message: 'QR Code has already been used'
+        message: 'QR Code is invalid or already used'
       });
     }
 
-    // Update rental status
-    await rental.update({
-      qrCodeUsed: true,
-      returnTime: new Date(),
-      status: 'completed'
+    // التحقق من انتهاء الصلاحية
+    const expiresAt = new Date(qrCode.expires_at);
+    if (new Date() > expiresAt) {
+      return res.status(400).json({
+        success: false,
+        message: 'QR Code expired'
+      });
+    }
+
+    // تحديث حالة الإيجار
+    await supabase
+      .from('rentals')
+      .update({
+        rental_status: 'COMPLETED',
+        return_time: new Date().toISOString(),
+        updated_at: new Date().toISOString()
+      })
+      .eq('id', parsedData.rental_id);
+
+    // تحديث QR Code
+    await supabase
+      .from('qr_codes')
+      .update({
+        used_at: new Date().toISOString(),
+        rental_status: 'COMPLETED',
+        updated_at: new Date().toISOString()
+      })
+      .eq('id', qrCode.id);
+
+    // تحديث أيام التقويم لإتاحتها مرة أخرى
+    await supabase
+      .from('calendar_days')
+      .update({
+        rental_status: 'COMPLETED'
+      })
+      .eq('rental_id', parsedData.rental_id);
+
+   
+    await supabase
+      .from('products')
+      .update({
+        rental_status: 'ACTIVE'
+      })
+      .eq('product_id', rental.product_id); 
+
+    // تسجيل في audit_logs
+    await supabase.from('audit_logs').insert({
+      actor_id: parsedData.renter_id,
+      action: 'RETURN_PRODUCT',
+      data: {
+        rental_id: parsedData.rental_id,
+        return_time: new Date().toISOString(),
+        renter_name: `${rental.renter?.first_name || ''} ${rental.renter?.last_name || ''}`
+      },
+      product_id: rental.product_id,
+      rental_id: parsedData.rental_id
     });
 
     res.status(200).json({
       success: true,
-      message: 'تم تسجيل الإرجاع بنجاح',
+      message: 'Returned product successfully',
       data: {
-        returnTime: new Date(),
+        return_time: new Date().toISOString(),
         rental: {
           id: rental.id,
-          status: 'completed'
+          status: 'COMPLETED',
+          renter_name: `${rental.renter?.first_name || ''} ${rental.renter?.last_name || ''}`
         }
       }
     });
-
   } catch (error) {
     console.error('Verify QR error:', error);
     res.status(500).json({

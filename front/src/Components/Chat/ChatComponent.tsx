@@ -37,26 +37,35 @@ const ChatComponent: React.FC<ChatComponentProps> = ({
   const [newMessage, setNewMessage] = useState("")
   const [socket, setSocket] = useState<Socket | null>(null)
   const messagesEndRef = useRef<HTMLDivElement>(null)
+  const isMountedRef = useRef(true) // Add ref to track mount status
 
   useEffect(() => {
+    isMountedRef.current = true;
+    
     // Initialize socket connection
     const newSocket = io(apiBaseUrl, {
       auth: { token },
     })
 
     newSocket.on("connect", () => {
-      console.log("✅ Connected to chat server, Socket ID:", newSocket.id)
-      newSocket.emit("join_conversation", conversationId)
-      console.log("📤 Joined conversation:", conversationId)
+      if (isMountedRef.current) {
+        console.log("✅ Connected to chat server, Socket ID:", newSocket.id)
+       newSocket.emit("join_conversation", conversationId)
+        console.log("📤 Joined conversation:", conversationId)
+      }
     })
 
     newSocket.on("connect_error", (error) => {
-      console.error("❌ Socket connection error:", error)
+      if (isMountedRef.current) {
+        console.error("❌ Socket connection error:", error)
+      }
     })
 
     newSocket.on(
       "receive_message",
       (data: { success: boolean; data: Message }) => {
+        if (!isMountedRef.current) return;
+        
         console.log("📨 Received message:", data)
         if (data.success && data.data) {
           setMessages((prev) => {
@@ -72,37 +81,52 @@ const ChatComponent: React.FC<ChatComponentProps> = ({
     )
 
     newSocket.on("error", (error: { message: string }) => {
-      console.error("❌ Socket error:", error)
-      alert("خطأ في الاتصال: " + error.message)
+      if (isMountedRef.current) {
+        console.error("❌ Socket error:", error)
+        alert("خطأ في الاتصال: " + error.message)
+      }
     })
 
     setSocket(newSocket)
 
     // Load existing messages
+    const abortController = new AbortController(); // Add abort controller
+    
     fetch(`${apiBaseUrl}/api/chat/conversations/${conversationId}/messages`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },
+      signal: abortController.signal, // Add signal
     })
       .then((res) => res.json())
       .then((data) => {
-        console.log("Loaded messages:", data)
-        if (data.success) {
-          setMessages(data.data.messages || [])
-        } else {
-          console.error("Failed to load messages:", data.message)
+        if (isMountedRef.current) {
+          console.log("Loaded messages:", data)
+          if (data.success) {
+            setMessages(data.data.messages || [])
+          } else {
+            console.error("Failed to load messages:", data.message)
+          }
         }
       })
-      .catch((err) => console.error("Error loading messages:", err))
+      .catch((err) => {
+        if (err.name !== 'AbortError' && isMountedRef.current) {
+          console.error("Error loading messages:", err)
+        }
+      })
 
     return () => {
-      newSocket.emit("leave_conversation", conversationId)
+      isMountedRef.current = false; // Mark as unmounted
+      abortController.abort(); // Cancel fetch
+     newSocket.emit("leave_conversation", conversationId)
       newSocket.disconnect()
     }
   }, [conversationId, token, apiBaseUrl])
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
+    if (isMountedRef.current && messagesEndRef.current) {
+      messagesEndRef.current.scrollIntoView({ behavior: "smooth" })
+    }
   }, [messages])
 
   const sendMessage = () => {

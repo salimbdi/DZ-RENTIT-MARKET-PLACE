@@ -79,6 +79,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const response = await api.verifyEmail(email, code);
       if (response.success) {
         setUser(response.data.user);
+        // Token is already saved in api.verifyEmail
         return { success: true };
       }
       return { success: false, message: response.message };

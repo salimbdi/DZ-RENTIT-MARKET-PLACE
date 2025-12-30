@@ -39,6 +39,7 @@ export type PageName =
   | "dashboard-add-item"
   | "dashboard-my-rentals"
   | "dashboard-notifications"
+  | "dashboard-messages"
   | "dashboard-settings"
   | "profile"
 

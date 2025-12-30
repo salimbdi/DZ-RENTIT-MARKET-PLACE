@@ -1,6 +1,8 @@
 const { OAuth2Client } = require('google-auth-library');
 const jwt = require('jsonwebtoken');
-const { User } = require('../models');
+const { supabase } = require('../config/supabase');
+const bcrypt = require('bcrypt');
+const crypto = require('crypto');
 require('dotenv/config');
 
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
@@ -28,59 +30,82 @@ exports.googleAuth = async (req, res) => {
     const payload = ticket.getPayload();
     const { sub: googleId, email, given_name: firstName, family_name: lastName, picture: profilePicture } = payload;
 
-    // Check if user exists by Google ID
-    let user = await User.findOne({ where: { googleId } });
+    // Check if user exists by Google ID in Supabase
+    let { data: user, error: userError } = await supabase
+      .from('users')
+      .select('*')
+      .eq('googleId', googleId)
+      .single();
 
     // If not found by Google ID, check by email
-    if (!user) {
-      user = await User.findOne({ where: { email } });
+    if (userError || !user) {
+      const { data: userByEmail } = await supabase
+        .from('users')
+        .select('*')
+        .eq('email', email)
+        .single();
       
-      if (user) {
+      if (userByEmail) {
         // Link Google account to existing user
-        user.googleId = googleId;
-        if (!user.profilePicture && profilePicture) {
-          user.profilePicture = profilePicture;
-        }
-        await user.save();
+        const { data: updatedUser, error: updateError } = await supabase
+          .from('users')
+          .update({
+            googleId: googleId,
+            profile_picture: userByEmail.profile_picture || profilePicture,
+            updated_at: new Date().toISOString()
+          })
+          .eq('id', userByEmail.id)
+          .select()
+          .single();
+        
+        if (updateError) throw updateError;
+        user = updatedUser;
       }
     }
 
     // Create new user if doesn't exist
     if (!user) {
       // Generate a random password (won't be used for Google users)
-      const randomPassword = require('crypto').randomBytes(32).toString('hex');
+      const randomPassword = crypto.randomBytes(32).toString('hex');
+      const hashedPassword = await bcrypt.hash(randomPassword, 10);
       
-      user = await User.create({
-        email,
-        password: randomPassword, // Google users won't use password
-        firstName: firstName || 'User',
-        lastName: lastName || '',
-        googleId,
-        profilePicture: profilePicture || null,
-        isEmailVerified: true // Google emails are already verified
-      });
+      // Generate UUID for user ID
+      const userId = crypto.randomUUID();
+      
+      const { data: newUser, error: createError } = await supabase
+        .from('users')
+        .insert({
+          id: userId,
+          email,
+          password: hashedPassword,
+          first_name: firstName || 'User',
+          last_name: lastName || '',
+          googleId: googleId,
+          profile_picture: profilePicture || null,
+          is_email_verified: true, // Google emails are already verified
+          role: 'user'
+        })
+        .select()
+        .single();
+
+      if (createError) throw createError;
+      user = newUser;
     }
 
     // Generate JWT token
     const jwtToken = jwt.sign(
       { userId: user.id, email: user.email },
-      process.env.JWT_SECRET,
+      process.env.JWT_SECRET || 'your-secret-key',
       { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
     );
+
+    const { password: _, ...userWithoutPassword } = user;
 
     res.status(200).json({
       success: true,
       message: 'Google authentication successful',
       data: {
-        user: {
-          id: user.id,
-          email: user.email,
-          firstName: user.firstName,
-          lastName: user.lastName,
-          phoneNumber: user.phoneNumber,
-          profilePicture: user.profilePicture,
-          isEmailVerified: user.isEmailVerified
-        },
+        user: userWithoutPassword,
         token: jwtToken
       }
     });

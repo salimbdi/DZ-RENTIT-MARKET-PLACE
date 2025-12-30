@@ -10,11 +10,13 @@ class Rental extends Model {
       },
       productId: {
         type: DataTypes.UUID,
-        allowNull: false
+        allowNull: false,
+        field: 'product_id' // Map to snake_case column in database
       },
       renterId: {
         type: DataTypes.UUID,
         allowNull: false,
+        field: 'renter_id', // Map to snake_case column in database
         references: {
           model: 'users',
           key: 'id'
@@ -23,6 +25,7 @@ class Rental extends Model {
       ownerId: {
         type: DataTypes.UUID,
         allowNull: false,
+        field: 'owner_id', // Map to snake_case column in database
         references: {
           model: 'users',
           key: 'id'
@@ -30,33 +33,41 @@ class Rental extends Model {
       },
       startDate: {
         type: DataTypes.DATE,
-        allowNull: false
+        allowNull: false,
+        field: 'start_date' // Map to snake_case column in database
       },
       endDate: {
         type: DataTypes.DATE,
-        allowNull: false
+        allowNull: false,
+        field: 'end_date' // Map to snake_case column in database
       },
       status: {
         type: DataTypes.STRING,
         defaultValue: 'pending',
-        allowNull: false
+        allowNull: false,
+        field: 'rental_status' // Map to rental_status column in database
       },
       qrCodeData: {
         type: DataTypes.TEXT,
-        allowNull: true
+        allowNull: true,
+        field: 'qr_code_data' // Map to snake_case column in database
       },
       qrCodeUsed: {
         type: DataTypes.BOOLEAN,
-        defaultValue: false
+        defaultValue: false,
+        field: 'qr_code_used' // Map to snake_case column in database
       },
       returnTime: {
         type: DataTypes.DATE,
-        allowNull: true
+        allowNull: true,
+        field: 'return_time' // Map to snake_case column in database
       }
     }, {
       tableName: 'rentals',
       sequelize,
-      timestamps: true
+      timestamps: true,
+      createdAt: 'created_at',
+      updatedAt: 'updated_at'
     });
   }
 }

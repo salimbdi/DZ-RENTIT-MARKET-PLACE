@@ -1,7 +1,10 @@
-import React, { FC } from 'react';
+import React, { FC, useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 // Icons from Lucide: Star for rating, Plus for the button
 import { Star, Plus } from 'lucide-react'; 
+import api from '../services/api';
+import { useAuth } from '../contexts/AuthContext';
 import i1 from '../assets/item1.png' ;
 import i2 from '../assets/item2.png' ;
 import i3 from '../assets/item3.png' ;
@@ -15,10 +18,18 @@ interface RentalItemCardProps {
   rating: number;
   price: string;
   profilePicSrc: string;
+  productId?: string;
 }
 
 // --- Reusable Rental Item Card Component ---
-const RentalItemCard: FC<RentalItemCardProps> = ({ imageSrc, name, rating, price, profilePicSrc }) => {
+const RentalItemCard: FC<RentalItemCardProps> = ({ imageSrc, name, rating, price, profilePicSrc, productId }) => {
+    const navigate = useNavigate();
+    
+    const handleClick = () => {
+        if (productId) {
+            navigate(`/item/${productId}`);
+        }
+    };
     
     // Renders STARS based on the rating (5 maximum)
     const renderStars = () => {
@@ -39,11 +50,12 @@ const RentalItemCard: FC<RentalItemCardProps> = ({ imageSrc, name, rating, price
 
     return (
         <motion.div
-            className="flex-shrink-0 w-72 bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100"
+            className="flex-shrink-0 w-72 bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 cursor-pointer"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
             whileHover={{ y: -5, boxShadow: "0 10px 15px rgba(0, 0, 0, 0.1)" }}
+            onClick={handleClick}
         >
             {/* Image Container - h-40 defines the height of the image box */}
             <div className="relative h-40 bg-gray-100 flex items-center justify-center overflow-hidden">
@@ -78,38 +90,55 @@ const RentalItemCard: FC<RentalItemCardProps> = ({ imageSrc, name, rating, price
 };
 
 // --- Main Rental Slider Component ---
-const ProfileItems: FC = () => {
-    // Placeholder Data for the slider (Simulates items added to the profile)
-    const rentalItems: RentalItemCardProps[] = [
-        { 
-            name: "K2 karcher pressure washer", 
-            rating: 5, 
-            price: "DZD 80 - 220/ day", 
-            imageSrc: i1, 
-            profilePicSrc: pp 
-        },
-        { 
-            name: "Sigma 16-28mm 2.8 e mount - full frame lens", 
-            rating: 4, 
-            price: "DZD 160 - 250/ day", 
-            imageSrc: i2, 
-            profilePicSrc: pp 
-        },
-        { 
-            name: "Bosch corded drill with bits and extra hand tools", 
-            rating: 3, 
-            price: "DZD 150 - 200/ day", 
-            imageSrc: i3, 
-            profilePicSrc: pp 
-        },
-        { 
-            name: "DJI Mavic Pro Drone Kit", 
-            rating: 5, 
-            price: "DZD 300 - 450/ day", 
-            imageSrc: i4, 
-            profilePicSrc: pp 
-        },
-    ];
+interface ProfileItemsProps {
+    userId?: string;
+}
+
+const ProfileItems: FC<ProfileItemsProps> = ({ userId }) => {
+    const [rentalItems, setRentalItems] = useState<RentalItemCardProps[]>([]);
+    const [loading, setLoading] = useState(true);
+    const { user } = useAuth();
+
+    useEffect(() => {
+        if (userId || user?.id) {
+            fetchUserProducts(userId || user.id);
+        }
+    }, [userId, user?.id]);
+
+    const fetchUserProducts = async (ownerId: string) => {
+        try {
+            setLoading(true);
+            const response = await api.getProducts({ owner_id: ownerId });
+            if (response.success && response.data.products) {
+                const products = response.data.products.map((product: any) => ({
+                    name: product.title,
+                    rating: product.owner?.average_rating || 0,
+                    price: `DZD ${product.price}/ day`,
+                    imageSrc: product.product_photos?.[0]?.url || i1,
+                    profilePicSrc: product.owner?.profile_picture || pp,
+                    productId: product.product_id
+                }));
+                setRentalItems(products);
+            }
+        } catch (error) {
+            console.error('Error fetching user products:', error);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    if (loading) {
+        return (
+            <div className="w-full max-w-7xl mx-auto py-8">
+                <h2 className="text-3xl font-bold text-gray-900 mb-6 px-4">
+                    Browse my Rentals
+                </h2>
+                <div className="flex justify-center py-12">
+                    <div className="text-gray-500">Loading items...</div>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <div className="w-full max-w-7xl mx-auto py-8">
@@ -117,16 +146,21 @@ const ProfileItems: FC = () => {
                 Browse my Rentals
             </h2>
 
-            {/* Horizontal Slider/Scroller Container */}
-            <div className="flex space-x-6 pb-4 px-4 overflow-x-auto scrolling-touch">
-                
-                {rentalItems.map((item, index) => (
-                    <RentalItemCard 
-                        key={index}
-                        {...item}
-                    />
-                ))}
-            </div>
+            {rentalItems.length === 0 ? (
+                <div className="text-center py-12 px-4">
+                    <p className="text-gray-500 mb-4">No items available</p>
+                </div>
+            ) : (
+                /* Horizontal Slider/Scroller Container */
+                <div className="flex space-x-6 pb-4 px-4 overflow-x-auto scrolling-touch">
+                    {rentalItems.map((item, index) => (
+                        <RentalItemCard 
+                            key={item.productId || index}
+                            {...item}
+                        />
+                    ))}
+                </div>
+            )}
 
             {/* Add New Item Button (Centered below the slider) */}
             <div className="flex justify-center mt-10">

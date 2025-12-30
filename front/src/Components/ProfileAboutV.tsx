@@ -1,6 +1,6 @@
-import React, { FC } from 'react';
-import { motion } from 'framer-motion';
-import { User, Cake, MapPin, Mail, Phone, MessageSquare } from 'lucide-react';
+import React, { FC } from "react";
+import { motion } from "framer-motion";
+import { User, Cake, MapPin, Mail, Phone, MessageSquare } from "lucide-react";
 
 // --- Reusable Detail Row Component ---
 interface DetailRowProps {
@@ -29,6 +29,7 @@ const DetailRow: FC<DetailRowProps> = ({ icon: Icon, label, value }) => (
 
 // --- Main Profile About Card Component ---
 const ProfileAboutV: FC = () => {
+  const navigate = useNavigate();
   const profileDetails = [
     { icon: User, value: "Male" },
     { icon: Cake, value: "Born June 26, 1980" },
@@ -54,12 +55,7 @@ const ProfileAboutV: FC = () => {
         {/* Details List */}
         <div className="space-y-1">
           {profileDetails.map((detail, index) => (
-            <DetailRow
-              key={index}
-              icon={detail.icon}
-              value={detail.value}
-             
-            />
+            <DetailRow key={index} icon={detail.icon} value={detail.value} />
           ))}
         </div>
       </motion.div>
@@ -68,6 +64,7 @@ const ProfileAboutV: FC = () => {
       <div className="flex justify-center space-x-4 mt-6">
         {/* Message Button */}
         <motion.button
+          onClick={() => navigate("/dashboard/messages")}
           className="flex items-center justify-center gap-2 bg-purple-800 text-white font-semibold py-3 px-6 rounded-full shadow-lg transition-colors hover:bg-purple-900"
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}

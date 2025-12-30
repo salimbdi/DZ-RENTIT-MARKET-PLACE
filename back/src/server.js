@@ -3,7 +3,7 @@ const cors = require('cors');
 const http = require('http');
 const { Server } = require('socket.io');
 require('dotenv/config');
-
+const adminRoutes = require('./routes/adminRoutes');
 // Import configurations
 const { testConnection } = require('./config/database');
 const { testEmailConnection } = require('./config/email');
@@ -12,6 +12,10 @@ const { syncDatabase } = require('./models');
 // Import routes
 const authRoutes = require('./routes/authRoutes');
 const chatRoutes = require('./routes/chatRoutes');
+const productRoutes = require('./routes/productRoutes');
+const rentalRoutes = require('./routes/rentalRoutes');
+const notificationRoutes = require('./routes/notificationRoutes');
+const uploadRoutes = require('./routes/uploadRoutes');
 
 // Import middlewares
 const { errorHandler } = require('./middlewares/errorHandler');
@@ -43,8 +47,10 @@ app.use(cors({
   origin: process.env.FRONTEND_URL || 'http://localhost:5173',
   credentials: true
 }));
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: '50mb' }));
+app.use(express.urlencoded({ limit: '50mb', extended: true }));
+
+
 
 // Health check endpoint
 app.get('/health', (req, res) => {
@@ -58,7 +64,11 @@ app.get('/health', (req, res) => {
 // Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/chat', chatRoutes);
-
+app.use('/api/products', productRoutes);
+app.use('/api/rentals', rentalRoutes);
+app.use('/api/notifications', notificationRoutes);
+app.use('/api/admin', adminRoutes);
+app.use('/api/upload', uploadRoutes);
 // Socket.IO Authentication Middleware
 io.use(async (socket, next) => {
   try {
@@ -193,11 +203,26 @@ app.use(errorHandler);
 // Initialize server
 const startServer = async () => {
   try {
-    // Test database connection
-    await testConnection();
+    // Test Supabase connection (if configured)
+    if (process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
+      console.log('✅ Supabase configured');
+    } else {
+      console.log('⚠️  Supabase not configured - some features may not work');
+    }
 
-    // Sync database (create tables)
-    await syncDatabase();
+    // Test database connection (Sequelize - optional)
+    try {
+      await testConnection();
+    } catch (dbError) {
+      console.log('⚠️  Sequelize database connection failed (using Supabase instead)');
+    }
+
+    // Sync database (create tables) - optional if using Supabase
+    try {
+      await syncDatabase();
+    } catch (syncError) {
+      console.log('⚠️  Database sync skipped (using Supabase instead)');
+    }
 
     // Test email connection (non-blocking)
     await testEmailConnection().catch(console.error);

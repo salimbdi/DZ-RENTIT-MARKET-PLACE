@@ -8,17 +8,33 @@ class Message extends Model {
         defaultValue: DataTypes.UUIDV4,
         primaryKey: true
       },
-      conversationId: {
+      conversationId: {  
         type: DataTypes.UUID,
-        allowNull: false,
+        allowNull: true,
+        field: 'conversation_id' 
+      },
+      reservationId: {  
+        type: DataTypes.UUID,
+        allowNull: true,
+        field: 'reservation_id',
         references: {
-          model: 'conversations',
+          model: 'rentals',  // ⚠️ ربما rentals بدلاً من conversations
           key: 'id'
         }
       },
       senderId: {
         type: DataTypes.UUID,
         allowNull: false,
+        field: 'sender_id',
+        references: {
+          model: 'users',
+          key: 'id'
+        }
+      },
+      receiverId: {  // ⚠️ هذا العمود موجود في schema
+        type: DataTypes.UUID,
+        allowNull: true,
+        field: 'receiver_id',
         references: {
           model: 'users',
           key: 'id'
@@ -30,12 +46,15 @@ class Message extends Model {
       },
       isRead: {
         type: DataTypes.BOOLEAN,
-        defaultValue: false
+        defaultValue: false,
+        field: 'is_read'
       }
     }, {
       tableName: 'messages',
       sequelize,
-      timestamps: true
+      timestamps: true,
+      createdAt: 'created_at',
+      updatedAt: 'updated_at'
     });
   }
 }

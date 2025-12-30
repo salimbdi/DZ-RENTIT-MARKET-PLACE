@@ -1,6 +1,15 @@
-import React, { FC } from 'react';
-import { motion } from 'framer-motion';
-import { User, Cake, MapPin, Mail, Phone, ShoppingCart, MessageSquare } from 'lucide-react';
+import React, { FC } from "react";
+import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
+import {
+  User,
+  Cake,
+  MapPin,
+  Mail,
+  Phone,
+  ShoppingCart,
+  MessageSquare,
+} from "lucide-react";
 
 // --- Reusable Detail Row Component ---
 interface DetailRowProps {
@@ -29,6 +38,7 @@ const DetailRow: FC<DetailRowProps> = ({ icon: Icon, label, value }) => (
 
 // --- Main Profile About Card Component ---
 const ProfileAbout: FC = () => {
+  const navigate = useNavigate();
   const profileDetails = [
     { icon: User, value: "Male" },
     { icon: Cake, value: "Born June 26, 1980" },
@@ -51,7 +61,7 @@ const ProfileAbout: FC = () => {
           <h3 className="text-2xl font-bold text-purple-800">About</h3>
           <motion.button
             className="border border-purple-800 text-purple-800 font-medium py-2 px-4 rounded-full text-sm transition-colors"
-            whileHover={{ backgroundColor: '#EDE7F6' }} // Light hover background
+            whileHover={{ backgroundColor: "#EDE7F6" }} // Light hover background
             whileTap={{ scale: 0.98 }}
           >
             Edit Profile
@@ -61,12 +71,7 @@ const ProfileAbout: FC = () => {
         {/* Details List */}
         <div className="space-y-1">
           {profileDetails.map((detail, index) => (
-            <DetailRow
-              key={index}
-              icon={detail.icon}
-              value={detail.value}
-              
-            />
+            <DetailRow key={index} icon={detail.icon} value={detail.value} />
           ))}
         </div>
       </motion.div>
@@ -76,7 +81,7 @@ const ProfileAbout: FC = () => {
         {/* Basket Button */}
         <motion.button
           className="flex items-center justify-center gap-2 bg-white border border-purple-800 text-purple-800 font-semibold py-3 px-6 rounded-full shadow-lg transition-colors"
-          whileHover={{ scale: 1.05, backgroundColor: '#F3E5F5' }}
+          whileHover={{ scale: 1.05, backgroundColor: "#F3E5F5" }}
           whileTap={{ scale: 0.95 }}
         >
           Basket <ShoppingCart className="w-5 h-5" />
@@ -84,6 +89,7 @@ const ProfileAbout: FC = () => {
 
         {/* Message Button */}
         <motion.button
+          onClick={() => navigate("/dashboard/messages")}
           className="flex items-center justify-center gap-2 bg-purple-800 text-white font-semibold py-3 px-6 rounded-full shadow-lg transition-colors hover:bg-purple-900"
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
