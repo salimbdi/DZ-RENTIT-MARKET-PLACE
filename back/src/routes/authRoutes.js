@@ -6,6 +6,7 @@ const {
   login,
   getProfile
 } = require('../controllers/authController');
+const { googleAuth } = require('../controllers/googleAuthController');
 const { authenticateToken } = require('../middlewares/authMiddleware');
 
 const router = express.Router();
@@ -44,5 +45,12 @@ router.post('/login', login);
  * @access  Private (requires authentication)
  */
 router.get('/profile', authenticateToken, getProfile);
+
+/**
+ * @route   POST /api/auth/google
+ * @desc    Authenticate with Google OAuth
+ * @access  Public
+ */
+router.post('/google', googleAuth);
 
 module.exports = router;
