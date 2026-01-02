@@ -16,6 +16,7 @@ class VerificationCode extends Model {
       userId: {
         type: DataTypes.UUID,
         allowNull: false,
+        field: 'user_id',
         references: {
           model: 'users',
           key: 'id'
@@ -28,16 +29,21 @@ class VerificationCode extends Model {
       },
       expiresAt: {
         type: DataTypes.DATE,
-        allowNull: false
+        allowNull: false,
+        field: 'expires_at'
       },
       isUsed: {
         type: DataTypes.BOOLEAN,
-        defaultValue: false
+        defaultValue: false,
+        field: 'is_used'
       }
     }, {
       tableName: 'verification_codes',
-      sequelize, // passing the sequelize instance
-      timestamps: true
+      sequelize,
+      timestamps: true,
+      underscored: true,
+      createdAt: 'created_at',
+      updatedAt: 'updated_at'
     });
   }
 }

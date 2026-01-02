@@ -24,40 +24,50 @@ class User extends Model {
       },
       password: {
         type: DataTypes.STRING,
-        allowNull: false
+        allowNull: true // Allow null for Google OAuth users
       },
       firstName: {
         type: DataTypes.STRING,
-        allowNull: false
+        allowNull: true, // Allow null for Google OAuth users
+        field: 'first_name'
       },
       lastName: {
         type: DataTypes.STRING,
-        allowNull: false
+        allowNull: true, // Allow null for Google OAuth users
+        field: 'last_name'
       },
       phoneNumber: {
         type: DataTypes.STRING,
-        allowNull: true
+        allowNull: true,
+        field: 'phone_number'
       },
       isEmailVerified: {
         type: DataTypes.BOOLEAN,
-        defaultValue: false
+        defaultValue: false,
+        field: 'is_email_verified'
       },
       profilePicture: {
         type: DataTypes.STRING,
-        allowNull: true
+        allowNull: true,
+        field: 'profile_picture'
       },
       averageRating: {
         type: DataTypes.DECIMAL(2, 1),
-        defaultValue: 0.0
+        defaultValue: 0.0,
+        field: 'average_rating'
       },
       totalRatings: {
         type: DataTypes.INTEGER,
-        defaultValue: 0
+        defaultValue: 0,
+        field: 'total_ratings'
       }
     }, {
       tableName: 'users',
-      sequelize, // passing the sequelize instance
+      sequelize,
       timestamps: true,
+      underscored: true, // Use snake_case column names
+      createdAt: 'created_at',
+      updatedAt: 'updated_at',
       hooks: {
         beforeCreate: async (user) => {
           if (user.password) {
