@@ -6,6 +6,7 @@ const MessageModel = require('./Message');
 const ProductModel = require('./Product');
 const RentalModel = require('./Rental');
 const NotificationModel = require('./Notification');
+const CategoryModel = require('./Category');
 
 // Initialize models
 const User = UserModel(sequelize);
@@ -15,6 +16,7 @@ const Message = MessageModel(sequelize);
 const Product = ProductModel(sequelize);
 const Rental = RentalModel(sequelize);
 const Notification = NotificationModel(sequelize);
+const Category = CategoryModel(sequelize);
 
 // Define relationships
 
@@ -149,6 +151,17 @@ Notification.belongsTo(Conversation, {
   as: 'conversation'
 });
 
+// Category - Product
+Category.hasMany(Product, {
+  foreignKey: 'categoryId',
+  as: 'products'
+});
+
+Product.belongsTo(Category, {
+  foreignKey: 'categoryId',
+  as: 'category'
+});
+
 // Sync database (create tables if they don't exist)
 const syncDatabase = async () => {
   try {
@@ -171,5 +184,6 @@ module.exports = {
   Product,
   Rental,
   Notification,
+  Category,
   syncDatabase
 };

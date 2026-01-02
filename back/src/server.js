@@ -18,6 +18,7 @@ const notificationRoutes = require('./routes/notificationRoutes');
 const uploadRoutes = require('./routes/uploadRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 const qrRoutes = require('./routes/qrRoutes');
+const categoryRoutes = require('./routes/categoryRoutes');
 
 // Import middlewares
 const { errorHandler } = require('./middlewares/errorHandler');
@@ -29,7 +30,7 @@ const jwt = require('jsonwebtoken');
 
 // Create Express app
 const app = express();
-const PORT = parseInt(process.env.PORT || '5000');
+const DEFAULT_PORT = parseInt(process.env.PORT || '5050');
 
 // Create HTTP server
 const server = http.createServer(app);
@@ -69,6 +70,7 @@ app.use('/api/notifications', notificationRoutes);
 app.use('/api/upload', uploadRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/qr', qrRoutes);
+app.use('/api/categories', categoryRoutes);
 
 // Socket.IO Authentication Middleware
 io.use(async (socket, next) => {
@@ -229,10 +231,10 @@ const startServer = async () => {
     await testEmailConnection().catch(console.error);
 
     // Start server with Socket.IO
-    server.listen(PORT, () => {
+    server.listen(DEFAULT_PORT, () => {
       console.log('='.repeat(50));
       console.log(`🚀 DZ-RentIt Backend Server`);
-      console.log(`📡 Running on: http://localhost:${PORT}`);
+      console.log(`📡 Running on: http://localhost:${DEFAULT_PORT}`);
       console.log(`🔌 Socket.IO enabled for real-time chat`);
       console.log(`🌍 Environment: ${process.env.NODE_ENV}`);
       console.log(`✅ Database: Connected`);
@@ -242,7 +244,8 @@ const startServer = async () => {
     // Handle server errors
     server.on('error', (error) => {
       if (error.code === 'EADDRINUSE') {
-        console.error(`❌ Port ${PORT} is already in use.`);
+        console.error(`❌ Port ${DEFAULT_PORT} is already in use.`);
+        console.error(`   Try: PORT=5051 node src/server.js`);
         process.exit(1);
       } else {
         console.error('❌ Server error:', error);

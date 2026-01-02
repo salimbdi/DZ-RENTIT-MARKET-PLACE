@@ -24,9 +24,13 @@ class Product extends Model {
         type: DataTypes.TEXT,
         allowNull: true
       },
-      category: {
-        type: DataTypes.STRING,
-        allowNull: false
+      categoryId: {
+        type: DataTypes.UUID,
+        allowNull: true,
+        references: {
+          model: 'categories',
+          key: 'id'
+        }
       },
       price: {
         type: DataTypes.DECIMAL(10, 2),

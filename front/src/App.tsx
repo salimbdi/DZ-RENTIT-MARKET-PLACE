@@ -24,10 +24,10 @@ import AdminDashboard from "./pages/AdminDashboard";
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   const { isAuthenticated, loading } = useAuth();
 
-  if (loading) return <div>Loading...</div>;
-  if (!isAuthenticated) return <Navigate to="/loginpage" replace />;
+  if (loading) return <div className="flex items-center justify-center h-screen">Loading...</div>;
+  if (!isAuthenticated) return <Navigate to="/login" replace />;
 
-  return <>{children}</>; // Wrap in a fragment to be safe
+  return <>{children}</>;
 };
 
 function App() {
@@ -83,6 +83,14 @@ function App() {
         />
         <Route
           path="/chat/:conversationId"
+          element={
+            <ProtectedRoute>
+              <ChatPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/chat"
           element={
             <ProtectedRoute>
               <ChatPage />

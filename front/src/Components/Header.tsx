@@ -3,7 +3,8 @@
 import type { MouseEvent } from "react"
 import { useState, useRef, useEffect } from "react"
 import { useNavigate } from "react-router-dom"
-import { Search, User, Settings, LogOut } from "lucide-react"
+import { Search, User, Settings, LogOut, MessageSquare, Bell } from "lucide-react"
+import { useAuth } from "../contexts/AuthContext"
 
 // Ensure this path matches your project structure
 import type { PageName } from "../types" 
@@ -12,16 +13,15 @@ interface HeaderProps {
   onNavigate?: (page: PageName) => void 
   onProfileClick?: () => void
   variant?: "transparent" | "solid"
-  isLoggedIn?: boolean
 }
 
 export default function Header({ 
   onNavigate, 
   onProfileClick,
-  variant = "transparent", 
-  isLoggedIn = false 
+  variant = "transparent"
 }: HeaderProps) {
-  // 1. Hook MUST be here at the top level
+  // Use auth context for real auth state
+  const { isAuthenticated, user, logout } = useAuth();
   const navigate = useNavigate();
   
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false)
@@ -44,8 +44,13 @@ export default function Header({
     navigate(`/${page.replace("home", "")}`)
   }
 
+  const handleLogout = () => {
+    setProfileDropdownOpen(false);
+    logout();
+  }
+
   // LOGGED IN VIEW
-  if (isLoggedIn) {
+  if (isAuthenticated) {
     return (
       <header className="sticky top-0 z-[100] w-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
         <div className="mx-auto flex max-w-[1400px] items-center gap-5 px-5 py-2.5">
@@ -57,14 +62,43 @@ export default function Header({
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#803182]" size={16} />
             <input
               type="text"
-              placeholder="Search"
+              placeholder="Search for items..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && searchQuery && navigate(`/marketplace?search=${encodeURIComponent(searchQuery)}`)}
               className="w-full rounded-md border border-[#e0e0e0] bg-[#f9f9f9] py-2.5 pl-10 pr-3.5 text-sm outline-none focus:border-[#803182] focus:bg-white"
             />
           </div>
 
-          <div className="relative ml-auto" ref={dropdownRef}>
+          {/* Navigation Links */}
+          <nav className="hidden lg:flex items-center gap-6">
+            <button onClick={() => navigate("/marketplace")} className="text-sm font-medium text-[#555] hover:text-[#803182] transition-colors">
+              Marketplace
+            </button>
+            <button onClick={() => navigate("/dashboard")} className="text-sm font-medium text-[#555] hover:text-[#803182] transition-colors">
+              Dashboard
+            </button>
+          </nav>
+
+          {/* Icons */}
+          <div className="flex items-center gap-3">
+            <button 
+              onClick={() => navigate("/chat")} 
+              className="p-2 rounded-full hover:bg-gray-100 transition-colors"
+              title="Messages"
+            >
+              <MessageSquare size={20} className="text-[#555]" />
+            </button>
+            <button 
+              onClick={() => navigate("/dashboard/notifications")} 
+              className="p-2 rounded-full hover:bg-gray-100 transition-colors"
+              title="Notifications"
+            >
+              <Bell size={20} className="text-[#555]" />
+            </button>
+          </div>
+
+          <div className="relative" ref={dropdownRef}>
             <button 
               className="flex items-center gap-3 p-1 bg-transparent cursor-pointer border-none" 
               onClick={() => {
@@ -73,11 +107,11 @@ export default function Header({
               }}
             >
               <div className="flex flex-col items-end">
-                <span className="text-sm font-semibold text-[#333]">Charles Deo</span>
-                <span className="text-[12px] text-[#888]">Log out</span>
+                <span className="text-sm font-semibold text-[#333]">{user?.firstName || user?.email?.split('@')[0] || 'User'}</span>
+                <span className="text-[12px] text-[#888]">{user?.role || 'Member'}</span>
               </div>
               <div className="h-[42px] w-[42px] overflow-hidden rounded-full border-2 border-[#f5a623]">
-                <img src="/placeholder-user.jpg" alt="Profile" className="h-full w-full object-cover" />
+                <img src={user?.profileImage || "/placeholder-user.jpg"} alt="Profile" className="h-full w-full object-cover" />
               </div>
             </button>
 
@@ -87,7 +121,7 @@ export default function Header({
                   className="flex w-full items-center gap-2.5 px-4 py-3 text-left text-sm text-[#333] transition-colors hover:bg-[#f5f5f5]"
                   onClick={() => {
                     setProfileDropdownOpen(false)
-                    navigate("/profileowner")
+                    navigate("/dashboard/profile")
                   }}
                 >
                   <User size={16} />
@@ -101,14 +135,24 @@ export default function Header({
                   }}
                 >
                   <Settings size={16} />
-                  <span>Settings</span>
+                  <span>Dashboard</span>
                 </button>
-                <div className="my-1 h-px bg-[#eee]" />
                 <button
                   className="flex w-full items-center gap-2.5 px-4 py-3 text-left text-sm text-[#333] transition-colors hover:bg-[#f5f5f5]"
                   onClick={() => {
                     setProfileDropdownOpen(false)
-                    navigate("/") // Log out takes you home
+                    navigate("/dashboard/listings")
+                  }}
+                >
+                  <Settings size={16} />
+                  <span>My Listings</span>
+                </button>
+                <div className="my-1 h-px bg-[#eee]" />
+                <button
+                  className="flex w-full items-center gap-2.5 px-4 py-3 text-left text-sm text-red-600 transition-colors hover:bg-[#f5f5f5]"
+                  onClick={() => {
+                    setProfileDropdownOpen(false)
+                    handleLogout()
                   }}
                 >
                   <LogOut size={16} />
