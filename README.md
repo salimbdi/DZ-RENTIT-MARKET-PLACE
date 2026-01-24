@@ -110,6 +110,7 @@ npm start
 ```bash
 http://localhost:3000
 ```
+---
 
 📁 Architecture du projet
 ```pgsql
@@ -131,6 +132,7 @@ team-project-PROJET_GL/
 ├── .env
 └── README.md
 ```
+---
 👨‍👩‍👧‍👦 Équipe du projet
 
  - Salim Bdirina
@@ -143,7 +145,7 @@ team-project-PROJET_GL/
 
  - Dhia Mohamed Laghrour
 
-
+---
 🚀 Perspectives d’évolution
 
  - Système de notation et d’évaluation des utilisateurs
