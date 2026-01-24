@@ -1,0 +1,144 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Improved light mode with brighter, clearer colors */
+  /* DZ-RentIt brand colors - purple and orange theme */
+  --background: oklch(1 0 0); /* Pure white */
+  --foreground: oklch(0.15 0 0); /* Very dark gray, almost black for text */
+  --card: oklch(1 0 0); /* Pure white cards */
+  --card-foreground: oklch(0.15 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.15 0 0);
+
+  /* Primary: Purple/Magenta for CTAs */
+  --primary: oklch(0.50 0.20 320); /* Vibrant purple */
+  --primary-foreground: oklch(1 0 0);
+
+  /* Secondary: Orange for accents */
+  --secondary: oklch(0.70 0.18 50); /* Bright orange */
+  --secondary-foreground: oklch(0.1 0 0); /* Dark text on orange */
+
+  --muted: oklch(0.97 0 0); /* Very light gray background */
+  --muted-foreground: oklch(0.45 0 0); /* Medium gray for muted text */
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.15 0 0);
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.92 0 0); /* Light border */
+  --input: oklch(0.97 0 0); /* Very light input background */
+  --ring: oklch(0.50 0.20 320);
+
+  --chart-1: oklch(0.50 0.20 320);
+  --chart-2: oklch(0.70 0.18 50);
+  --chart-3: oklch(0.6 0.15 200);
+  --chart-4: oklch(0.65 0.2 140);
+  --chart-5: oklch(0.55 0.18 280);
+
+  --radius: 0.5rem;
+
+  --sidebar: oklch(0.99 0 0); /* Almost white sidebar */
+  --sidebar-foreground: oklch(0.15 0 0);
+  --sidebar-primary: oklch(0.50 0.20 320);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.15 0 0);
+  --sidebar-border: oklch(0.92 0 0);
+  --sidebar-ring: oklch(0.50 0.20 320);
+}
+
+.dark {
+  /* Improved dark mode with better contrast and clarity */
+  /* Dark mode with adjusted purple/orange brand colors */
+  --background: oklch(0.12 0 0); /* Darker background for better contrast */
+  --foreground: oklch(0.98 0 0); /* Brighter white text */
+  --card: oklch(0.16 0 0); /* Slightly lighter than background */
+  --card-foreground: oklch(0.98 0 0);
+  --popover: oklch(0.14 0 0);
+  --popover-foreground: oklch(0.98 0 0);
+
+  --primary: oklch(0.58 0.20 320); /* Brighter purple for dark mode */
+  --primary-foreground: oklch(1 0 0);
+
+  --secondary: oklch(0.70 0.18 50); /* Keep orange bright */
+  --secondary-foreground: oklch(0.1 0 0);
+
+  --muted: oklch(0.20 0 0); /* Lighter muted background */
+  --muted-foreground: oklch(0.70 0 0); /* Lighter muted text */
+  --accent: oklch(0.22 0 0);
+  --accent-foreground: oklch(0.98 0 0);
+  --destructive: oklch(0.50 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.24 0 0); /* Clearer border */
+  --input: oklch(0.18 0 0);
+  --ring: oklch(0.58 0.20 320);
+
+  --chart-1: oklch(0.58 0.20 320);
+  --chart-2: oklch(0.70 0.18 50);
+  --chart-3: oklch(0.65 0.15 200);
+  --chart-4: oklch(0.70 0.2 140);
+  --chart-5: oklch(0.62 0.18 280);
+
+  --sidebar: oklch(0.10 0 0); /* Very dark sidebar */
+  --sidebar-foreground: oklch(0.98 0 0);
+  --sidebar-primary: oklch(0.58 0.20 320);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.20 0 0);
+  --sidebar-accent-foreground: oklch(0.98 0 0);
+  --sidebar-border: oklch(0.24 0 0);
+  --sidebar-ring: oklch(0.58 0.20 320);
+}
+
+@theme inline {
+  --font-sans: "Inter", "Geist", "Geist Fallback", system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", monospace;
+  /* Added smooth transitions for theme changes */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  /* Global transition for theme changes */
+  body {
+    @apply bg-background text-foreground transition-colors duration-300;
+  }
+}

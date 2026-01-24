@@ -1,0 +1,20 @@
+ID,Nom,ID_Parent
+1,Bricolage,
+2,Outils Electriques,1
+3,Perceuse,2
+4,Marteleuse,2
+5,Outils Manuels,1
+6,Socquettes,5
+7,Cle Anglaise,5
+8,Camping,
+9,Tentes,8
+10,Sacs de couchage,8
+11,Matelas gonflables,8
+12,Sports,
+13,Football,12
+14,Handball,12
+15,Volley-ball,12
+16,Photo,
+17,Appareil Photo,16
+18,Drone,16
+19,Lumière photo,16

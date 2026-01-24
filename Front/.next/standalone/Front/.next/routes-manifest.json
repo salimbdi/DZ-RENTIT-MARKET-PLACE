@@ -1,0 +1,249 @@
+{
+  "version": 3,
+  "pages404": true,
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "internal": true,
+      "priority": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    }
+  ],
+  "headers": [],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [],
+    "fallback": []
+  },
+  "dynamicRoutes": [
+    {
+      "page": "/book/[id]",
+      "regex": "^/book/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/book/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/item/[id]",
+      "regex": "^/item/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/item/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/profile/[id]",
+      "regex": "^/profile/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/profile/(?<nxtPid>[^/]+?)(?:/)?$"
+    }
+  ],
+  "staticRoutes": [
+    {
+      "page": "/",
+      "regex": "^/(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/(?:/)?$"
+    },
+    {
+      "page": "/_global-error",
+      "regex": "^/_global\\-error(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_global\\-error(?:/)?$"
+    },
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/admin-dashboard",
+      "regex": "^/admin\\-dashboard(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin\\-dashboard(?:/)?$"
+    },
+    {
+      "page": "/admin-dashboard/analytics",
+      "regex": "^/admin\\-dashboard/analytics(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin\\-dashboard/analytics(?:/)?$"
+    },
+    {
+      "page": "/admin-dashboard/disputes",
+      "regex": "^/admin\\-dashboard/disputes(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin\\-dashboard/disputes(?:/)?$"
+    },
+    {
+      "page": "/admin-dashboard/items",
+      "regex": "^/admin\\-dashboard/items(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin\\-dashboard/items(?:/)?$"
+    },
+    {
+      "page": "/admin-dashboard/overview",
+      "regex": "^/admin\\-dashboard/overview(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin\\-dashboard/overview(?:/)?$"
+    },
+    {
+      "page": "/admin-dashboard/rentals",
+      "regex": "^/admin\\-dashboard/rentals(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin\\-dashboard/rentals(?:/)?$"
+    },
+    {
+      "page": "/admin-dashboard/reports",
+      "regex": "^/admin\\-dashboard/reports(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin\\-dashboard/reports(?:/)?$"
+    },
+    {
+      "page": "/admin-dashboard/settings",
+      "regex": "^/admin\\-dashboard/settings(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin\\-dashboard/settings(?:/)?$"
+    },
+    {
+      "page": "/admin-dashboard/users",
+      "regex": "^/admin\\-dashboard/users(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin\\-dashboard/users(?:/)?$"
+    },
+    {
+      "page": "/admin-dashboard/verifications",
+      "regex": "^/admin\\-dashboard/verifications(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin\\-dashboard/verifications(?:/)?$"
+    },
+    {
+      "page": "/chat",
+      "regex": "^/chat(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/chat(?:/)?$"
+    },
+    {
+      "page": "/login",
+      "regex": "^/login(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/login(?:/)?$"
+    },
+    {
+      "page": "/marketplace",
+      "regex": "^/marketplace(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/marketplace(?:/)?$"
+    },
+    {
+      "page": "/marketplace/visitor",
+      "regex": "^/marketplace/visitor(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/marketplace/visitor(?:/)?$"
+    },
+    {
+      "page": "/profile",
+      "regex": "^/profile(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/profile(?:/)?$"
+    },
+    {
+      "page": "/signup",
+      "regex": "^/signup(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/signup(?:/)?$"
+    },
+    {
+      "page": "/user-dashboard",
+      "regex": "^/user\\-dashboard(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/user\\-dashboard(?:/)?$"
+    },
+    {
+      "page": "/user-dashboard/add-item",
+      "regex": "^/user\\-dashboard/add\\-item(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/user\\-dashboard/add\\-item(?:/)?$"
+    },
+    {
+      "page": "/user-dashboard/messages",
+      "regex": "^/user\\-dashboard/messages(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/user\\-dashboard/messages(?:/)?$"
+    },
+    {
+      "page": "/user-dashboard/my-items",
+      "regex": "^/user\\-dashboard/my\\-items(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/user\\-dashboard/my\\-items(?:/)?$"
+    },
+    {
+      "page": "/user-dashboard/my-rentals",
+      "regex": "^/user\\-dashboard/my\\-rentals(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/user\\-dashboard/my\\-rentals(?:/)?$"
+    },
+    {
+      "page": "/user-dashboard/notifications",
+      "regex": "^/user\\-dashboard/notifications(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/user\\-dashboard/notifications(?:/)?$"
+    },
+    {
+      "page": "/user-dashboard/overview",
+      "regex": "^/user\\-dashboard/overview(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/user\\-dashboard/overview(?:/)?$"
+    },
+    {
+      "page": "/user-dashboard/profile",
+      "regex": "^/user\\-dashboard/profile(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/user\\-dashboard/profile(?:/)?$"
+    },
+    {
+      "page": "/user-dashboard/rentals-by-me",
+      "regex": "^/user\\-dashboard/rentals\\-by\\-me(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/user\\-dashboard/rentals\\-by\\-me(?:/)?$"
+    },
+    {
+      "page": "/user-dashboard/rentals-to-me",
+      "regex": "^/user\\-dashboard/rentals\\-to\\-me(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/user\\-dashboard/rentals\\-to\\-me(?:/)?$"
+    },
+    {
+      "page": "/user-dashboard/settings",
+      "regex": "^/user\\-dashboard/settings(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/user\\-dashboard/settings(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSuffix": ".prefetch.rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments",
+    "clientParamParsing": false,
+    "dynamicRSCPrerender": false
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  }
+}
