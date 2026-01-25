@@ -51,7 +51,8 @@ app.use(cors({
   origin: [
     process.env.FRONTEND_URL || 'http://localhost:3000',
     'http://localhost:5173',
-    'http://localhost:3001'
+    'http://localhost:3001',
+    /\.vercel\.app$/  // Allow all Vercel preview deployments
   ],
   credentials: true
 }));
@@ -152,5 +153,11 @@ const startServer = async () => {
   }
 };
 
-// Start the server
-startServer();
+// For Vercel serverless deployment
+if (process.env.VERCEL) {
+  // Export the Express app for Vercel
+  module.exports = app;
+} else {
+  // Start the server normally for local development
+  startServer();
+}
