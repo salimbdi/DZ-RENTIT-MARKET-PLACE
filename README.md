@@ -108,7 +108,7 @@ npm start
 ```
  6. Accéder à l’application via le navigateur :
 ```bash
-http://localhost:3000
+http://localhost:5173
 ```
 ---
 
