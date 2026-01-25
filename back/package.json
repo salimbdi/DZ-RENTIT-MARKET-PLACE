@@ -6,6 +6,8 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
+    "build": "npm install",
+    "vercel-build": "npm install",
     "docker-start": "node src/server.js",
     "init-db": "node scripts/init-supabase-db.js",
     "import-categories": "node scripts/import-categories-simple.js",
