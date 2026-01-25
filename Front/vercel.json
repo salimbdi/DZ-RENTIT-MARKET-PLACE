@@ -1,18 +1,5 @@
 {
-  "version": 2,
-  "name": "dz-rentit-frontend",
   "framework": "nextjs",
-  "builds": [
-    {
-      "src": "package.json",
-      "use": "@vercel/next",
-      "config": {}
-    }
-  ],
-  "github": {
-    "enabled": true,
-    "autoJobCancelation": true
-  },
   "headers": [
     {
       "source": "/(.*)",
