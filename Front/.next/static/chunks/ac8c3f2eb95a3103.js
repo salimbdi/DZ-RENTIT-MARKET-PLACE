@@ -1,1 +1,0 @@
-(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,14855,t=>{"use strict";var e=t.i(97053),u=t.i(53652);function c(){let t=(0,u.useRouter)();return(0,e.useEffect)(()=>{t.push("/chat")},[t]),null}t.s(["default",()=>c])}]);

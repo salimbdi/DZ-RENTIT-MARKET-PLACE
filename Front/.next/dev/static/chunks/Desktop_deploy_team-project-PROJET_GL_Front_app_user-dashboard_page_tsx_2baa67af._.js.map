@@ -1,6 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/ISSER%20TECH/Desktop/deploy/team-project-PROJET_GL/Front/app/user-dashboard/page.tsx"],"sourcesContent":["\"use client\"\r\n\r\nimport { useEffect } from \"react\";\r\nimport { useRouter } from \"next/navigation\";\r\n\r\nexport default function UserDashboard() {\r\n  const router = useRouter();\r\n\r\n  useEffect(() => {\r\n    // Redirect to the overview page\r\n    router.push(\"/user-dashboard/overview\");\r\n  }, [router]);\r\n\r\n  return null; // Render nothing since we're redirecting\r\n}"],"names":[],"mappings":";;;;AAEA;AACA;;AAHA;;;AAKe,SAAS;;IACtB,MAAM,SAAS,IAAA,gNAAS;IAExB,IAAA,wOAAS;mCAAC;YACR,gCAAgC;YAChC,OAAO,IAAI,CAAC;QACd;kCAAG;QAAC;KAAO;IAEX,OAAO,MAAM,yCAAyC;AACxD;GATwB;;QACP,gNAAS;;;KADF"}}]
-}
