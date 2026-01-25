@@ -227,6 +227,7 @@ export const adminAPI = {
 
   // Rental management
   getAllRentals: (params?: any) => api.get('/admin/rentals', { params }),
+  getAllReservations: (params?: any) => api.get('/admin/rentals', { params }), // Alias for getAllRentals
   getRentalById: (id: string) => api.get(`/admin/rentals/${id}`),
 
   // Reports management

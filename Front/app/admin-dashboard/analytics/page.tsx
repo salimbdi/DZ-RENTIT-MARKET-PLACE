@@ -3,16 +3,20 @@
 import { useState, useEffect } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { TrendingUp, Users, Package, ShoppingCart, Loader2, CalendarDays, Star, AlertCircle } from "lucide-react"
+import { TrendingUp, Users, Package, ShoppingCart, Loader2, CalendarDays, Calendar, Star, AlertCircle } from "lucide-react"
 import { adminAPI } from "@/lib/api"
 
 interface Stats {
-  totalUsers: number;
-  totalItems: number;
-  totalReservations: number;
-  totalReports: number;
-  activeReservations: number;
-  pendingItems: number;
+  totals: {
+    users: number;
+    items: number;
+    reservations: number;
+    reports: number;
+    activeReservations: number;
+    pendingItems: number;
+    availableItems: number;
+  };
+  platform?: any;
 }
 
 interface RecentReservation {
@@ -34,8 +38,8 @@ export default function AnalyticsPage() {
     const fetchData = async () => {
       try {
         const [statsRes, reservationsRes] = await Promise.all([
-          adminAPI.getPlatformStats(),
-          adminAPI.getAllReservations({ limit: 10, page: 1 })
+          adminAPI.getPlatformStats() as any,
+          adminAPI.getAllReservations({ limit: 5, page: 1 }) as any
         ]);
         setStats(statsRes.data);
         setRecentReservations(reservationsRes.data?.reservations || []);
@@ -56,37 +60,42 @@ export default function AnalyticsPage() {
     );
   }
 
-  const metrics = [
+  const statCards = [
     {
       title: "Total Users",
-      value: stats?.totalUsers?.toLocaleString() || "0",
+      value: stats?.totals?.users || 0,
       icon: Users,
-      color: "text-blue-600",
+      color: "text-blue-500",
+      bgColor: "bg-blue-100 dark:bg-blue-900/30",
     },
     {
       title: "Total Items",
-      value: stats?.totalItems?.toLocaleString() || "0",
+      value: stats?.totals?.items || 0,
       icon: Package,
-      color: "text-green-600",
+      color: "text-green-500",
+      bgColor: "bg-green-100 dark:bg-green-900/30",
     },
     {
       title: "Total Reservations",
-      value: stats?.totalReservations?.toLocaleString() || "0",
-      icon: ShoppingCart,
-      color: "text-purple-600",
+      value: stats?.totals?.reservations || 0,
+      icon: Calendar,
+      color: "text-purple-500",
+      bgColor: "bg-purple-100 dark:bg-purple-900/30",
     },
     {
-      title: "Active Reservations",
-      value: stats?.activeReservations?.toLocaleString() || "0",
-      icon: CalendarDays,
-      color: "text-orange-600",
+      title: "Reports",
+      value: stats?.totals?.reports || 0,
+      icon: AlertCircle,
+      color: "text-orange-500",
+      bgColor: "bg-orange-100 dark:bg-orange-900/30",
     },
-  ]
+  ];
+
 
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'completed': return 'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300';
-      case 'approved': case 'confirmed': return 'bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300';
+      case 'approved': case 'confirmed': case 'active': return 'bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300';
       case 'pending': return 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-300';
       case 'cancelled': case 'rejected': return 'bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300';
       default: return '';
@@ -100,16 +109,18 @@ export default function AnalyticsPage() {
         <p className="text-muted-foreground">Platform performance and insights</p>
       </div>
 
-      {/* Key Metrics */}
+      {/* Stats Grid */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        {metrics.map((metric) => (
-          <Card key={metric.title}>
+        {statCards.map((stat) => (
+          <Card key={stat.title}>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">{metric.title}</CardTitle>
-              <metric.icon className={`h-4 w-4 ${metric.color}`} />
+              <CardTitle className="text-sm font-medium">{stat.title}</CardTitle>
+              <div className={`p-2 rounded-full ${stat.bgColor}`}>
+                <stat.icon className={`h-4 w-4 ${stat.color}`} />
+              </div>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{metric.value}</div>
+              <div className="text-2xl font-bold">{stat.value.toLocaleString()}</div>
             </CardContent>
           </Card>
         ))}
@@ -128,14 +139,14 @@ export default function AnalyticsPage() {
                   <Package className="h-4 w-4 text-yellow-600" />
                   <span className="text-sm">Pending Items</span>
                 </div>
-                <Badge variant="secondary">{stats?.pendingItems || 0}</Badge>
+                <Badge variant="secondary">{stats?.totals?.pendingItems || 0}</Badge>
               </div>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <AlertCircle className="h-4 w-4 text-red-600" />
                   <span className="text-sm">Open Reports</span>
                 </div>
-                <Badge variant="destructive">{stats?.totalReports || 0}</Badge>
+                <Badge variant="destructive">{stats?.totals?.reports || 0}</Badge>
               </div>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
@@ -143,7 +154,7 @@ export default function AnalyticsPage() {
                   <span className="text-sm">Active Reservations</span>
                 </div>
                 <Badge className="bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300">
-                  {stats?.activeReservations || 0}
+                  {stats?.totals?.activeReservations || 0}
                 </Badge>
               </div>
             </div>
@@ -160,28 +171,47 @@ export default function AnalyticsPage() {
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-sm text-muted-foreground">User Base</span>
-                  <Badge variant="default" className="bg-green-600">Healthy</Badge>
+                  <Badge variant="default" className="bg-green-600">
+                    {(stats?.totals?.users || 0) > 0 ? 'Active' : 'No Users'}
+                  </Badge>
                 </div>
                 <div className="w-full bg-muted rounded-full h-2">
-                  <div className="bg-green-600 h-2 rounded-full" style={{ width: '85%' }} />
+                  <div
+                    className="bg-green-600 h-2 rounded-full"
+                    style={{ width: `${Math.min(((stats?.totals?.users || 0) / 100) * 100, 100)}%` }}
+                  />
                 </div>
               </div>
+
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-sm text-muted-foreground">Item Availability</span>
-                  <Badge variant="default">Good</Badge>
+                  <Badge variant="default">
+                    {stats?.totals?.items ? Math.round(((stats.totals.availableItems || 0) / stats.totals.items) * 100) + '%' : '0%'}
+                  </Badge>
                 </div>
                 <div className="w-full bg-muted rounded-full h-2">
-                  <div className="bg-primary h-2 rounded-full" style={{ width: '72%' }} />
+                  <div
+                    className="bg-primary h-2 rounded-full"
+                    style={{
+                      width: `${stats?.totals?.items ? ((stats.totals.availableItems || 0) / stats.totals.items) * 100 : 0}%`
+                    }}
+                  />
                 </div>
               </div>
+
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-sm text-muted-foreground">Booking Activity</span>
-                  <Badge variant="default" className="bg-blue-600">Active</Badge>
+                  <Badge variant="default" className="bg-blue-600">
+                    {(stats?.totals?.activeReservations || 0) > 0 ? 'Active' : 'Quiet'}
+                  </Badge>
                 </div>
                 <div className="w-full bg-muted rounded-full h-2">
-                  <div className="bg-blue-600 h-2 rounded-full" style={{ width: '68%' }} />
+                  <div
+                    className="bg-blue-600 h-2 rounded-full"
+                    style={{ width: `${Math.min(((stats?.totals?.activeReservations || 0) * 10), 100)}%` }}
+                  />
                 </div>
               </div>
             </div>

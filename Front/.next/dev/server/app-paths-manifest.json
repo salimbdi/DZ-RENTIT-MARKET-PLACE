@@ -13,6 +13,7 @@
   "/marketplace/page": "app/marketplace/page.js",
   "/page": "app/page.js",
   "/profile/[id]/page": "app/profile/[id]/page.js",
+  "/signup/page": "app/signup/page.js",
   "/user-dashboard/add-item/page": "app/user-dashboard/add-item/page.js",
   "/user-dashboard/messages/page": "app/user-dashboard/messages/page.js",
   "/user-dashboard/my-items/page": "app/user-dashboard/my-items/page.js",

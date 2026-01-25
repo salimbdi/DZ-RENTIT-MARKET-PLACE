@@ -269,6 +269,9 @@ const adminAPI = {
     getAllRentals: (params)=>api.get('/admin/rentals', {
             params
         }),
+    getAllReservations: (params)=>api.get('/admin/rentals', {
+            params
+        }),
     getRentalById: (id)=>api.get(`/admin/rentals/${id}`),
     // Reports management
     getAllReports: (params)=>api.get('/admin/reports', {

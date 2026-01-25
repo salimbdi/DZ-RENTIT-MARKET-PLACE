@@ -225,27 +225,8 @@ export default function SignUpPage() {
           </div>
 
           <div className="space-y-3">
-            <Button
-              variant="outline"
-              className="w-full h-12 rounded-full border-muted-foreground/20 hover:bg-muted/50 gap-3 bg-transparent"
-            >
-              <img src="/google-logo.png" alt="Google" className="h-5 w-5" />
-              Sign up with Google
-            </Button>
-            <Button
-              variant="outline"
-              className="w-full h-12 rounded-full border-muted-foreground/20 hover:bg-muted/50 gap-3 bg-transparent"
-            >
-              <img src="/facebook-logo.png" alt="Facebook" className="h-5 w-5" />
-              Sign up with Facebook
-            </Button>
-            <Button
-              variant="outline"
-              className="w-full h-12 rounded-full border-muted-foreground/20 hover:bg-muted/50 gap-3 bg-transparent"
-            >
-              <img src="/apple-logo-minimalist.png" alt="Apple" className="h-5 w-5" />
-              Sign up with Apple
-            </Button>
+          
+          
           </div>
 
           <p className="text-center text-sm text-muted-foreground">

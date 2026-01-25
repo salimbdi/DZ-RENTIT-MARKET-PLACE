@@ -234,7 +234,7 @@ export default function ItemManagementPage() {
       {/* Items List */}
       <Card>
         <CardHeader>
-          <CardTitle>All Items ({pagination.total})</CardTitle>
+          <CardTitle>All Items </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="space-y-4">

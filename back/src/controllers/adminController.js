@@ -22,7 +22,10 @@ exports.getPlatformStats = async (req, res) => {
       users: await User.count(),
       items: await Item.count(),
       reservations: await Reservation.count(),
-      reports: await Report.count()
+      reports: await Report.count(),
+      activeReservations: await Reservation.count({ where: { status: ['active', 'approved'] } }),
+      availableItems: await Item.count({ where: { isAvailable: true } }),
+      pendingItems: 0 // Placeholder until approval workflow is implemented
     };
 
     res.status(200).json({
@@ -136,7 +139,7 @@ exports.toggleUserSuspend = async (req, res) => {
     // In a real system, you'd want to store suspension status properly
     // For now, we'll just use the role field to indicate suspended status
     const isCurrentlySuspended = user.role === 'suspended';
-    
+
     if (isCurrentlySuspended) {
       await user.update({ role: 'user' });
     } else {
@@ -148,8 +151,8 @@ exports.toggleUserSuspend = async (req, res) => {
       userId: user.id,
       type: isCurrentlySuspended ? 'account_unsuspended' : 'account_suspended',
       title: isCurrentlySuspended ? 'Account Unsuspended' : 'Account Suspended',
-      message: isCurrentlySuspended 
-        ? 'Your account has been unsuspended by an administrator' 
+      message: isCurrentlySuspended
+        ? 'Your account has been unsuspended by an administrator'
         : 'Your account has been suspended by an administrator',
       relatedEntityType: 'user',
       relatedEntityId: user.id
@@ -352,7 +355,7 @@ exports.approveItem = async (req, res) => {
     // In a real system, you might have an isApproved column
     // For now, we'll just acknowledge the approval
     // This could be implemented by adding an 'approved' status field to items
-    
+
     res.status(200).json({
       success: true,
       message: 'Item approved successfully',
@@ -385,7 +388,7 @@ exports.rejectItem = async (req, res) => {
 
     // In a real system, you would remove the item or mark as rejected
     // For now, just return a success message
-    
+
     res.status(200).json({
       success: true,
       message: 'Item rejected successfully',
@@ -417,7 +420,7 @@ exports.deleteItem = async (req, res) => {
     }
 
     await item.destroy();
-    
+
     res.status(200).json({
       success: true,
       message: 'Item deleted successfully'
@@ -449,7 +452,7 @@ exports.toggleItemApproval = async (req, res) => {
 
     // Placeholder for toggling approval status
     // In a real system, you'd have approval flags on the item record
-    
+
     res.status(200).json({
       success: true,
       message: 'Item approval status updated',
@@ -893,33 +896,33 @@ exports.getAnalytics = async (req, res) => {
     const analytics = {
       users: {
         total: await User.count(),
-        today: await User.count({ 
-          where: { 
-            createdAt: { 
-              [Op.gte]: new Date(new Date().setHours(0, 0, 0, 0)) 
-            } 
-          } 
+        today: await User.count({
+          where: {
+            createdAt: {
+              [Op.gte]: new Date(new Date().setHours(0, 0, 0, 0))
+            }
+          }
         }),
         monthlyGrowth: [] // Would calculate from historical data
       },
       items: {
         total: await Item.count(),
-        today: await Item.count({ 
-          where: { 
-            createdAt: { 
-              [Op.gte]: new Date(new Date().setHours(0, 0, 0, 0)) 
-            } 
-          } 
+        today: await Item.count({
+          where: {
+            createdAt: {
+              [Op.gte]: new Date(new Date().setHours(0, 0, 0, 0))
+            }
+          }
         })
       },
       reservations: {
         total: await Reservation.count(),
-        today: await Reservation.count({ 
-          where: { 
-            createdAt: { 
-              [Op.gte]: new Date(new Date().setHours(0, 0, 0, 0)) 
-            } 
-          } 
+        today: await Reservation.count({
+          where: {
+            createdAt: {
+              [Op.gte]: new Date(new Date().setHours(0, 0, 0, 0))
+            }
+          }
         }),
         statusBreakdown: {}
       },
@@ -1006,7 +1009,7 @@ exports.updatePlatformSettings = async (req, res) => {
     // For now, return success with the new settings
     // In a real system, these would be stored in a database table
     const newSettings = req.body;
-    
+
     res.status(200).json({
       success: true,
       message: 'Platform settings updated successfully',

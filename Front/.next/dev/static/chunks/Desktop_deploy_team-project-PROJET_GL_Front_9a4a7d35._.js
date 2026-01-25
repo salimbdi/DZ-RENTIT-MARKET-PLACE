@@ -690,12 +690,8 @@ function ItemManagementPage() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$deploy$2f$team$2d$project$2d$PROJET_GL$2f$Front$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$deploy$2f$team$2d$project$2d$PROJET_GL$2f$Front$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CardHeader"], {
                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$deploy$2f$team$2d$project$2d$PROJET_GL$2f$Front$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$deploy$2f$team$2d$project$2d$PROJET_GL$2f$Front$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CardTitle"], {
-                            children: [
-                                "All Items (",
-                                pagination.total,
-                                ")"
-                            ]
-                        }, void 0, true, {
+                            children: "All Items "
+                        }, void 0, false, {
                             fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/admin-dashboard/items/page.tsx",
                             lineNumber: 237,
                             columnNumber: 11

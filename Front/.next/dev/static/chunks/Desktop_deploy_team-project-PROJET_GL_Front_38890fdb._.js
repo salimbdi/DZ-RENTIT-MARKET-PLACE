@@ -860,70 +860,8 @@ function SignUpPage() {
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$deploy$2f$team$2d$project$2d$PROJET_GL$2f$Front$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "space-y-3",
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$deploy$2f$team$2d$project$2d$PROJET_GL$2f$Front$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$deploy$2f$team$2d$project$2d$PROJET_GL$2f$Front$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
-                                    variant: "outline",
-                                    className: "w-full h-12 rounded-full border-muted-foreground/20 hover:bg-muted/50 gap-3 bg-transparent",
-                                    children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$deploy$2f$team$2d$project$2d$PROJET_GL$2f$Front$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
-                                            src: "/google-logo.png",
-                                            alt: "Google",
-                                            className: "h-5 w-5"
-                                        }, void 0, false, {
-                                            fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                                            lineNumber: 232,
-                                            columnNumber: 15
-                                        }, this),
-                                        "Sign up with Google"
-                                    ]
-                                }, void 0, true, {
-                                    fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                                    lineNumber: 228,
-                                    columnNumber: 13
-                                }, this),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$deploy$2f$team$2d$project$2d$PROJET_GL$2f$Front$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$deploy$2f$team$2d$project$2d$PROJET_GL$2f$Front$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
-                                    variant: "outline",
-                                    className: "w-full h-12 rounded-full border-muted-foreground/20 hover:bg-muted/50 gap-3 bg-transparent",
-                                    children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$deploy$2f$team$2d$project$2d$PROJET_GL$2f$Front$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
-                                            src: "/facebook-logo.png",
-                                            alt: "Facebook",
-                                            className: "h-5 w-5"
-                                        }, void 0, false, {
-                                            fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                                            lineNumber: 239,
-                                            columnNumber: 15
-                                        }, this),
-                                        "Sign up with Facebook"
-                                    ]
-                                }, void 0, true, {
-                                    fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                                    lineNumber: 235,
-                                    columnNumber: 13
-                                }, this),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$deploy$2f$team$2d$project$2d$PROJET_GL$2f$Front$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$deploy$2f$team$2d$project$2d$PROJET_GL$2f$Front$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
-                                    variant: "outline",
-                                    className: "w-full h-12 rounded-full border-muted-foreground/20 hover:bg-muted/50 gap-3 bg-transparent",
-                                    children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$deploy$2f$team$2d$project$2d$PROJET_GL$2f$Front$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
-                                            src: "/apple-logo-minimalist.png",
-                                            alt: "Apple",
-                                            className: "h-5 w-5"
-                                        }, void 0, false, {
-                                            fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                                            lineNumber: 246,
-                                            columnNumber: 15
-                                        }, this),
-                                        "Sign up with Apple"
-                                    ]
-                                }, void 0, true, {
-                                    fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                                    lineNumber: 242,
-                                    columnNumber: 13
-                                }, this)
-                            ]
-                        }, void 0, true, {
+                            className: "space-y-3"
+                        }, void 0, false, {
                             fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
                             lineNumber: 227,
                             columnNumber: 11
@@ -939,13 +877,13 @@ function SignUpPage() {
                                     children: "LOGIN HERE"
                                 }, void 0, false, {
                                     fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                                    lineNumber: 253,
+                                    lineNumber: 234,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                            lineNumber: 251,
+                            lineNumber: 232,
                             columnNumber: 11
                         }, this)
                     ]
@@ -968,14 +906,14 @@ function SignUpPage() {
                         className: "absolute inset-0 w-full h-full object-cover"
                     }, void 0, false, {
                         fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                        lineNumber: 262,
+                        lineNumber: 243,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$deploy$2f$team$2d$project$2d$PROJET_GL$2f$Front$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         className: "absolute inset-0 bg-black/20"
                     }, void 0, false, {
                         fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                        lineNumber: 267,
+                        lineNumber: 248,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$deploy$2f$team$2d$project$2d$PROJET_GL$2f$Front$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -990,7 +928,7 @@ function SignUpPage() {
                                         className: "mx-auto mb-2"
                                     }, void 0, false, {
                                         fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                                        lineNumber: 272,
+                                        lineNumber: 253,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$deploy$2f$team$2d$project$2d$PROJET_GL$2f$Front$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -998,13 +936,13 @@ function SignUpPage() {
                                         children: "Gaming Consoles"
                                     }, void 0, false, {
                                         fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                                        lineNumber: 273,
+                                        lineNumber: 254,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                                lineNumber: 271,
+                                lineNumber: 252,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$deploy$2f$team$2d$project$2d$PROJET_GL$2f$Front$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1016,7 +954,7 @@ function SignUpPage() {
                                         className: "mx-auto mb-2"
                                     }, void 0, false, {
                                         fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                                        lineNumber: 276,
+                                        lineNumber: 257,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$deploy$2f$team$2d$project$2d$PROJET_GL$2f$Front$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1024,13 +962,13 @@ function SignUpPage() {
                                         children: "Laptop/Computers"
                                     }, void 0, false, {
                                         fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                                        lineNumber: 277,
+                                        lineNumber: 258,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                                lineNumber: 275,
+                                lineNumber: 256,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$deploy$2f$team$2d$project$2d$PROJET_GL$2f$Front$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1042,7 +980,7 @@ function SignUpPage() {
                                         className: "mx-auto mb-2"
                                     }, void 0, false, {
                                         fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                                        lineNumber: 280,
+                                        lineNumber: 261,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$deploy$2f$team$2d$project$2d$PROJET_GL$2f$Front$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1050,25 +988,25 @@ function SignUpPage() {
                                         children: "Fitness Equipment"
                                     }, void 0, false, {
                                         fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                                        lineNumber: 281,
+                                        lineNumber: 262,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                                lineNumber: 279,
+                                lineNumber: 260,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                        lineNumber: 270,
+                        lineNumber: 251,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                lineNumber: 261,
+                lineNumber: 242,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$deploy$2f$team$2d$project$2d$PROJET_GL$2f$Front$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$deploy$2f$team$2d$project$2d$PROJET_GL$2f$Front$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Dialog"], {
@@ -1085,19 +1023,19 @@ function SignUpPage() {
                                         className: "h-5 w-5 text-green-500"
                                     }, void 0, false, {
                                         fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                                        lineNumber: 291,
+                                        lineNumber: 272,
                                         columnNumber: 15
                                     }, this),
                                     "Verify Your Email"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                                lineNumber: 290,
+                                lineNumber: 271,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                            lineNumber: 289,
+                            lineNumber: 270,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$deploy$2f$team$2d$project$2d$PROJET_GL$2f$Front$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1112,14 +1050,14 @@ function SignUpPage() {
                                             children: formData.email
                                         }, void 0, false, {
                                             fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                                            lineNumber: 298,
+                                            lineNumber: 279,
                                             columnNumber: 57
                                         }, this),
                                         ". Please enter the code below to verify your account."
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                                    lineNumber: 297,
+                                    lineNumber: 278,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$deploy$2f$team$2d$project$2d$PROJET_GL$2f$Front$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1137,12 +1075,12 @@ function SignUpPage() {
                                                 className: "text-center text-lg tracking-widest w-full max-w-[200px]"
                                             }, void 0, false, {
                                                 fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                                                lineNumber: 304,
+                                                lineNumber: 285,
                                                 columnNumber: 17
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                                            lineNumber: 303,
+                                            lineNumber: 284,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$deploy$2f$team$2d$project$2d$PROJET_GL$2f$Front$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1157,14 +1095,14 @@ function SignUpPage() {
                                                             className: "mr-2 h-4 w-4 animate-spin"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                                                            lineNumber: 321,
+                                                            lineNumber: 302,
                                                             columnNumber: 38
                                                         }, this),
                                                         "Confirm"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                                                    lineNumber: 316,
+                                                    lineNumber: 297,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$deploy$2f$team$2d$project$2d$PROJET_GL$2f$Front$2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$deploy$2f$team$2d$project$2d$PROJET_GL$2f$Front$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -1177,43 +1115,43 @@ function SignUpPage() {
                                                             className: "mr-2 h-4 w-4"
                                                         }, void 0, false, {
                                                             fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                                                            lineNumber: 331,
+                                                            lineNumber: 312,
                                                             columnNumber: 19
                                                         }, this),
                                                         "Resend Code"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                                                    lineNumber: 325,
+                                                    lineNumber: 306,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                                            lineNumber: 315,
+                                            lineNumber: 296,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                                    lineNumber: 302,
+                                    lineNumber: 283,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                            lineNumber: 296,
+                            lineNumber: 277,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                    lineNumber: 288,
+                    lineNumber: 269,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/Desktop/deploy/team-project-PROJET_GL/Front/app/signup/page.tsx",
-                lineNumber: 287,
+                lineNumber: 268,
                 columnNumber: 7
             }, this)
         ]
