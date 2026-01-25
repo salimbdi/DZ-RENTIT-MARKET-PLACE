@@ -18,12 +18,14 @@ import { useParams, useRouter } from "next/navigation"
 import { itemAPI, reservationAPI } from "@/lib/api"
 import { toast } from "sonner"
 import { Loader2 } from "lucide-react"
+import { useAuth } from "@/context/AuthContext"
 
 export default function BookingPage() {
   const params = useParams()
   const router = useRouter()
+  const { user, isAuthenticated } = useAuth()
   const id = params.id as string
-  
+
   const [startDate, setStartDate] = useState<Date>()
   const [endDate, setEndDate] = useState<Date>()
   const [paymentMethod, setPaymentMethod] = useState("hand") // Default to hand payment as per "Changement de Cap"
@@ -31,8 +33,16 @@ export default function BookingPage() {
   const [item, setItem] = useState<any>(null)
   const [loading, setLoading] = useState(true)
   const [submitting, setSubmitting] = useState(false)
+  const [unavailableDates, setUnavailableDates] = useState<Date[]>([])
 
   useEffect(() => {
+    // Redirect to login if not authenticated
+    if (!isAuthenticated) {
+      toast.error("Please log in to make a reservation")
+      router.push("/login")
+      return
+    }
+
     const fetchItem = async () => {
       try {
         const response = await itemAPI.getItemById(id) as any
@@ -47,8 +57,31 @@ export default function BookingPage() {
       }
     }
 
-    if (id) fetchItem()
-  }, [id])
+    const fetchAvailability = async () => {
+      try {
+        const response = await itemAPI.getItemAvailability(id) as any
+        if (response.success) {
+          const calendar = response.data?.availabilityCalendar || []
+          // Extract dates that are reserved or blocked
+          const blocked = calendar
+            .filter((entry: any) =>
+              entry.status === 'reserved' ||
+              entry.status === 'blocked_by_owner' ||
+              entry.status === 'pending_approval'
+            )
+            .map((entry: any) => new Date(entry.date))
+          setUnavailableDates(blocked)
+        }
+      } catch (error) {
+        console.error("Failed to fetch availability:", error)
+      }
+    }
+
+    if (id && isAuthenticated) {
+      fetchItem()
+      fetchAvailability()
+    }
+  }, [id, isAuthenticated, router])
 
   const calculateDays = () => {
     if (!startDate || !endDate) return 0
@@ -56,7 +89,7 @@ export default function BookingPage() {
     start.setHours(0, 0, 0, 0)
     const end = new Date(endDate)
     end.setHours(0, 0, 0, 0)
-    
+
     const diffTime = end.getTime() - start.getTime()
     const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24)) + 1
     return diffDays > 0 ? diffDays : 0
@@ -64,7 +97,7 @@ export default function BookingPage() {
 
   const days = calculateDays()
   const subtotal = days * (item?.dailyPrice || 0)
-  
+
   let discount = 0
   let discountPercent = 0
   if (days >= 30) {
@@ -74,13 +107,41 @@ export default function BookingPage() {
     discountPercent = 10
     discount = subtotal * 0.1
   }
-  
+
   const total = subtotal - discount
 
   const handleBooking = async () => {
     if (!startDate || !endDate) {
       toast.error("Please select start and end dates")
       return
+    }
+
+    // Check if any date in the selected range is unavailable
+    const start = new Date(startDate)
+    const end = new Date(endDate)
+    start.setHours(0, 0, 0, 0)
+    end.setHours(0, 0, 0, 0)
+
+    // Validate dates
+    if (end <= start) {
+      toast.error("End date must be after start date")
+      return
+    }
+
+    const currentDate = new Date(start)
+    while (currentDate <= end) {
+      const isUnavailable = unavailableDates.some(unavailableDate => {
+        const d = new Date(unavailableDate)
+        d.setHours(0, 0, 0, 0)
+        return d.getTime() === currentDate.getTime()
+      })
+
+      if (isUnavailable) {
+        toast.error("The date is not available. Please select different dates.")
+        return
+      }
+
+      currentDate.setDate(currentDate.getDate() + 1)
     }
 
     setSubmitting(true)
@@ -94,11 +155,29 @@ export default function BookingPage() {
 
       if (response.success) {
         setStep(3)
-        toast.success("Reservation request sent successfully!")
+        toast.success("Reservation request sent successfully! The owner will be notified.")
+      } else {
+        toast.error(response.message || "Failed to create reservation")
       }
     } catch (error: any) {
       console.error("Booking error:", error)
-      toast.error(error.response?.data?.message || "Failed to create reservation")
+
+      // Handle network errors
+      if (error.code === 'ECONNREFUSED' || error.message === 'Network Error' || !error.response) {
+        toast.error("Cannot connect to server. Please check if the backend server is running.")
+        return
+      }
+
+      // Handle authentication errors
+      if (error.response?.status === 401) {
+        toast.error("Please log in to make a reservation")
+        router.push("/login")
+        return
+      }
+
+      // Handle other errors
+      const errorMessage = error.response?.data?.message || error.message || "Failed to create reservation"
+      toast.error(errorMessage)
     } finally {
       setSubmitting(false)
     }
@@ -124,7 +203,7 @@ export default function BookingPage() {
               </div>
               <h1 className="text-2xl font-bold mb-2">Booking Confirmed!</h1>
               <p className="text-muted-foreground mb-6">
-                Your rental request has been sent to {item.owner}. You'll receive a confirmation once they accept.
+                Your rental request has been sent to {item.owner?.firstName} {item.owner?.lastName}. You'll receive a confirmation once they accept.
               </p>
               <div className="space-y-3">
                 <Button className="w-full" asChild>
@@ -180,7 +259,21 @@ export default function BookingPage() {
                               mode="single"
                               selected={startDate}
                               onSelect={setStartDate}
-                              disabled={(date) => date < new Date()}
+                              disabled={(date) => {
+                                // Disable past dates
+                                const today = new Date()
+                                today.setHours(0, 0, 0, 0)
+                                if (date < today) return true
+
+                                // Disable unavailable dates
+                                return unavailableDates.some(unavailableDate => {
+                                  const d1 = new Date(date)
+                                  const d2 = new Date(unavailableDate)
+                                  d1.setHours(0, 0, 0, 0)
+                                  d2.setHours(0, 0, 0, 0)
+                                  return d1.getTime() === d2.getTime()
+                                })
+                              }}
                               initialFocus
                             />
                           </PopoverContent>
@@ -204,7 +297,22 @@ export default function BookingPage() {
                               mode="single"
                               selected={endDate}
                               onSelect={setEndDate}
-                              disabled={(date) => !startDate || date <= startDate}
+                              disabled={(date) => {
+                                // Must select start date first
+                                if (!startDate) return true
+
+                                // End date must be after start date
+                                if (date <= startDate) return true
+
+                                // Disable unavailable dates
+                                return unavailableDates.some(unavailableDate => {
+                                  const d1 = new Date(date)
+                                  const d2 = new Date(unavailableDate)
+                                  d1.setHours(0, 0, 0, 0)
+                                  d2.setHours(0, 0, 0, 0)
+                                  return d1.getTime() === d2.getTime()
+                                })
+                              }}
                               initialFocus
                             />
                           </PopoverContent>
@@ -326,7 +434,7 @@ export default function BookingPage() {
                         </span>
                         <span className="font-medium">{subtotal} DZD</span>
                       </div>
-                      
+
                       {discount > 0 && (
                         <div className="flex justify-between text-green-600">
                           <span>Duration Discount ({discountPercent}%)</span>
@@ -349,10 +457,10 @@ export default function BookingPage() {
                       <span className="text-primary">{total} DZD</span>
                     </div>
 
-                    <Button 
-                      className="w-full" 
-                      size="lg" 
-                      disabled={!startDate || !endDate || submitting} 
+                    <Button
+                      className="w-full"
+                      size="lg"
+                      disabled={!startDate || !endDate || submitting}
                       onClick={handleBooking}
                     >
                       {submitting ? (

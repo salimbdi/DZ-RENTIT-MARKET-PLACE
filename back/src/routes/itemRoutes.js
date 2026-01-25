@@ -14,7 +14,7 @@ const itemPhotoStorage = multer.diskStorage({
     // Create uploads directory if it doesn't exist
     const uploadDir = './uploads';
     const fs = require('fs');
-    if (!fs.existsSync(uploadDir)){
+    if (!fs.existsSync(uploadDir)) {
       fs.mkdirSync(uploadDir, { recursive: true });
     }
     cb(null, uploadDir);
@@ -61,6 +61,7 @@ router.get('/reservations/my-reservations', authenticateToken, reservationContro
 router.put('/reservations/:reservationId/approve', authenticateToken, reservationController.approveReservation);
 router.put('/reservations/:reservationId/reject', authenticateToken, reservationController.rejectReservation);
 router.put('/reservations/:reservationId/cancel', authenticateToken, reservationController.cancelReservation);
+router.put('/reservations/:reservationId/complete', authenticateToken, reservationController.completeReservation);
 
 // Item availability and date blocking routes
 router.post('/:id/block-dates', authenticateToken, itemController.blockItemDates); // Block dates for personal use

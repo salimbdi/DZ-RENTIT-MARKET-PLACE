@@ -173,7 +173,7 @@ function NotificationsContent() {
                   <p className="text-xs text-muted-foreground mt-1">
                     {new Date(notif.createdAt).toLocaleString()}
                   </p>
-                  
+
                   {/* Action buttons for reservation requests */}
                   {notif.type === 'reservation_request' && notif.relatedEntityType === 'reservation' && notif.relatedEntityId && !notif.isRead && (
                     <div className="flex gap-2 mt-3">
@@ -201,7 +201,7 @@ function NotificationsContent() {
                         ) : (
                           <X className="h-4 w-4 mr-1" />
                         )}
-                        Decline
+                        Reject
                       </Button>
                       <Button
                         size="sm"

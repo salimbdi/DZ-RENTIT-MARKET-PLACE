@@ -66,19 +66,19 @@ export default api;
 
 // Export individual API endpoints for better organization
 export const authAPI = {
-  signup: (userData: { email: string; password: string; firstName: string; lastName: string; phoneNumber?: string }) => 
+  signup: (userData: { email: string; password: string; firstName: string; lastName: string; phoneNumber?: string }) =>
     api.post('/auth/signup', userData),
-  
-  login: (credentials: { email: string; password: string }) => 
+
+  login: (credentials: { email: string; password: string }) =>
     api.post('/auth/login', credentials),
-  
-  verifyEmail: (data: { email: string; code: string }) => 
+
+  verifyEmail: (data: { email: string; code: string }) =>
     api.post('/auth/verify-email', data),
-  
-  resendVerification: (email: string) => 
+
+  resendVerification: (email: string) =>
     api.post('/auth/resend-code', { email }),
-  
-  getProfile: () => 
+
+  getProfile: () =>
     api.get('/auth/profile'),
 };
 
@@ -143,12 +143,13 @@ export const reservationAPI = {
   approveReservation: (reservationId: string) => api.put(`/items/reservations/${reservationId}/approve`),
   rejectReservation: (reservationId: string) => api.put(`/items/reservations/${reservationId}/reject`),
   cancelReservation: (reservationId: string) => api.put(`/items/reservations/${reservationId}/cancel`),
+  completeReservation: (reservationId: string) => api.put(`/items/reservations/${reservationId}/complete`),
 };
 
 export const reviewAPI = {
   getItemReviews: (itemId: string) => api.get(`/reviews/item/${itemId}`),
   getUserReviews: (userId: string) => api.get(`/reviews/user/${userId}`),
-  createItemReview: (reviewData: { itemId: string; rating: number; comment?: string }) => 
+  createItemReview: (reviewData: { itemId: string; rating: number; comment?: string }) =>
     api.post('/reviews', reviewData),
   getMyReviews: () => api.get('/reviews/my-reviews'),
 };

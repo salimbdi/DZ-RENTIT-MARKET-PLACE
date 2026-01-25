@@ -53,7 +53,7 @@ exports.createItem = async (req, res) => {
 
     // If there are uploaded photos, add them
     if (req.files && req.files.length > 0) {
-      const photoPromises = req.files.map((file, index) => 
+      const photoPromises = req.files.map((file, index) =>
         ItemPhoto.create({
           itemId: item.id,
           url: `/uploads/${file.filename}`,
@@ -103,7 +103,7 @@ exports.createItem = async (req, res) => {
 exports.getItems = async (req, res) => {
   try {
     const { page = 1, limit = 10, search, categoryId, sort = 'createdAt',
-           sortOrder = 'DESC', minPrice, maxPrice, wilaya, city, minDate, maxDate } = req.query;
+      sortOrder = 'DESC', minPrice, maxPrice, wilaya, city, minDate, maxDate } = req.query;
     const offset = (parseInt(page) - 1) * parseInt(limit);
 
     // Build where clause
@@ -440,8 +440,8 @@ exports.updateItem = async (req, res) => {
     if (req.files && req.files.length > 0) {
       // Get current photo count after deletions
       const existingPhotosCount = await ItemPhoto.count({ where: { itemId: item.id } });
-      
-      const photoPromises = req.files.map((file, index) => 
+
+      const photoPromises = req.files.map((file, index) =>
         ItemPhoto.create({
           itemId: item.id,
           url: `/uploads/${file.filename}`,
@@ -593,7 +593,7 @@ exports.getMyItems = async (req, res) => {
  */
 exports.blockItemDates = async (req, res) => {
   try {
-    const { itemId } = req.params;
+    const { id: itemId } = req.params;
     const { startDate, endDate, reason } = req.body;
     const userId = req.userId;
 
@@ -740,7 +740,7 @@ exports.blockItemDates = async (req, res) => {
  */
 exports.unblockItemDates = async (req, res) => {
   try {
-    const { itemId } = req.params;
+    const { id: itemId } = req.params;
     const { startDate, endDate } = req.body;
     const userId = req.userId;
 
@@ -840,7 +840,7 @@ exports.unblockItemDates = async (req, res) => {
  */
 exports.getItemAvailability = async (req, res) => {
   try {
-    const { itemId } = req.params;
+    const { id: itemId } = req.params;
 
     // Check if item exists
     const item = await Item.findByPk(itemId);

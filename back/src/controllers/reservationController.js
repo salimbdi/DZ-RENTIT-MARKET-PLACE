@@ -1,4 +1,4 @@
-const { Item, Reservation, AvailabilityCalendar, User, Notification } = require('../models');
+const { sequelize, Item, Reservation, AvailabilityCalendar, User, Notification } = require('../models');
 const { Op, Sequelize } = require('sequelize');
 
 /**
@@ -38,15 +38,16 @@ const calculateTotalPrice = (dailyPrice, startDate, endDate, depositAmount) => {
  * Create a new reservation request with transaction protection to prevent race conditions
  */
 exports.createReservation = async (req, res) => {
-  const transaction = await Sequelize.transaction();
+  let transaction;
 
   try {
+    transaction = await sequelize.transaction();
     const { itemId, startDate, endDate, notes } = req.body;
 
     // Verify user is authenticated
     const userId = req.userId;
     if (!userId) {
-      await transaction.rollback();
+      if (transaction) await transaction.rollback();
       return res.status(401).json({
         success: false,
         message: 'Authentication required'
@@ -55,7 +56,7 @@ exports.createReservation = async (req, res) => {
 
     // Validate required fields
     if (!itemId || !startDate || !endDate) {
-      await transaction.rollback();
+      if (transaction) await transaction.rollback();
       return res.status(400).json({
         success: false,
         message: 'Item ID, start date, and end date are required'
@@ -65,7 +66,7 @@ exports.createReservation = async (req, res) => {
     // Check if item exists and is available
     const item = await Item.findByPk(itemId, { transaction });
     if (!item) {
-      await transaction.rollback();
+      if (transaction) await transaction.rollback();
       return res.status(404).json({
         success: false,
         message: 'Item not found'
@@ -74,7 +75,7 @@ exports.createReservation = async (req, res) => {
 
     // Ensure the user is not trying to rent their own item
     if (item.ownerId === userId) {
-      await transaction.rollback();
+      if (transaction) await transaction.rollback();
       return res.status(400).json({
         success: false,
         message: 'You cannot rent your own item'
@@ -86,7 +87,7 @@ exports.createReservation = async (req, res) => {
     const end = new Date(endDate);
 
     if (isNaN(start.getTime()) || isNaN(end.getTime())) {
-      await transaction.rollback();
+      if (transaction) await transaction.rollback();
       return res.status(400).json({
         success: false,
         message: 'Invalid date format'
@@ -94,31 +95,34 @@ exports.createReservation = async (req, res) => {
     }
 
     if (end <= start) {
-      await transaction.rollback();
+      if (transaction) await transaction.rollback();
       return res.status(400).json({
         success: false,
         message: 'End date must be after start date'
       });
     }
 
-    // Check availability for each day in the range - THIS IS THE CRITICAL SECTION
+    // Check availability for each day in the range
     // Using SELECT FOR UPDATE to lock the rows and prevent race conditions
-    const unavailableDates = await AvailabilityCalendar.findAll({
+    // We fetch ALL entries for the range to handle "available" rows correctly
+    const existingEntries = await AvailabilityCalendar.findAll({
       where: {
         itemId,
         date: {
           [Op.between]: [start, end]
-        },
-        status: {
-          [Op.in]: ['reserved', 'blocked_by_owner'] // Updated to match the schema
         }
       },
       transaction,
-      lock: transaction.LOCK.UPDATE // This prevents concurrent updates
+      lock: Sequelize.Transaction.LOCK.UPDATE
     });
 
+    // Check for unavailable dates (reserved or blocked)
+    const unavailableDates = existingEntries.filter(entry =>
+      ['reserved', 'blocked_by_owner'].includes(entry.status)
+    );
+
     if (unavailableDates.length > 0) {
-      await transaction.rollback();
+      if (transaction) await transaction.rollback();
       return res.status(400).json({
         success: false,
         message: 'Some dates are not available for reservation',
@@ -126,21 +130,11 @@ exports.createReservation = async (req, res) => {
       });
     }
 
-    // Check for any pending approvals that might conflict - also locked
-    const pendingApprovals = await AvailabilityCalendar.findAll({
-      where: {
-        itemId,
-        date: {
-          [Op.between]: [start, end]
-        },
-        status: 'pending_approval'
-      },
-      transaction,
-      lock: transaction.LOCK.UPDATE // Lock these rows too
-    });
+    // Check for pending approvals
+    const pendingApprovals = existingEntries.filter(entry => entry.status === 'pending_approval');
 
     if (pendingApprovals.length > 0) {
-      await transaction.rollback();
+      if (transaction) await transaction.rollback();
       return res.status(400).json({
         success: false,
         message: 'Some dates have pending reservations and cannot be booked yet',
@@ -166,18 +160,41 @@ exports.createReservation = async (req, res) => {
       notes: notes || null
     }, { transaction });
 
-    // Create availability calendar entries for pending approval
+    // Create or update availability calendar entries
     const calendarPromises = [];
     const currentDate = new Date(start);
+
+    // Map existing entries by date string for easy lookup
+    const existingEntriesMap = new Map();
+    existingEntries.forEach(entry => {
+      // Format date to YYYY-MM-DD to match
+      const dateStr = new Date(entry.date).toISOString().split('T')[0];
+      existingEntriesMap.set(dateStr, entry);
+    });
+
     while (currentDate <= end) {
-      calendarPromises.push(
-        AvailabilityCalendar.create({
-          itemId,
-          date: new Date(currentDate),
-          status: 'pending_approval',
-          reservationId: reservation.id
-        }, { transaction })
-      );
+      const dateStr = currentDate.toISOString().split('T')[0];
+      const existingEntry = existingEntriesMap.get(dateStr);
+
+      if (existingEntry) {
+        // Update existing entry
+        calendarPromises.push(
+          existingEntry.update({
+            status: 'pending_approval',
+            reservationId: reservation.id
+          }, { transaction })
+        );
+      } else {
+        // Create new entry
+        calendarPromises.push(
+          AvailabilityCalendar.create({
+            itemId,
+            date: new Date(currentDate),
+            status: 'pending_approval',
+            reservationId: reservation.id
+          }, { transaction })
+        );
+      }
       currentDate.setDate(currentDate.getDate() + 1);
     }
     await Promise.all(calendarPromises);
@@ -225,6 +242,14 @@ exports.createReservation = async (req, res) => {
 
   } catch (error) {
     console.error('Create reservation error:', error);
+    // Rollback transaction if it exists
+    if (transaction) {
+      try {
+        await transaction.rollback();
+      } catch (rollbackError) {
+        console.error('Error rolling back transaction:', rollbackError);
+      }
+    }
     res.status(500).json({
       success: false,
       message: 'Server error during reservation creation',
@@ -476,19 +501,19 @@ exports.approveReservation = async (req, res) => {
       });
     }
 
-    // Update reservation status to pending_payment (following the pivoting decision in CC)
+    // Update reservation status to approved
     await reservation.update({
-      status: 'pending_payment',
+      status: 'approved',
       approvedAt: new Date()
     });
 
     // Update availability calendar to 'reserved' status (it's held for them)
     await AvailabilityCalendar.update(
       { status: 'reserved' },
-      { 
-        where: { 
-          reservationId: reservation.id 
-        } 
+      {
+        where: {
+          reservationId: reservation.id
+        }
       }
     );
 
@@ -503,7 +528,7 @@ exports.approveReservation = async (req, res) => {
           endDate: { [Op.gt]: new Date() } // Future or ongoing reservations
         }
       });
-      
+
       await item.update({
         isAvailable: futureReservations === 0
       });
@@ -513,8 +538,8 @@ exports.approveReservation = async (req, res) => {
     await Notification.create({
       userId: reservation.renterId,
       type: 'reservation_approved',
-      title: 'Reservation Approved - Pending Payment',
-      message: `Your reservation for "${reservation.item.title}" has been approved! Please arrange payment with the owner.`,
+      title: 'Reservation Approved',
+      message: `Your request was accepted by the owner.`,
       relatedEntityType: 'reservation',
       relatedEntityId: reservation.id
     });
@@ -602,7 +627,7 @@ exports.rejectReservation = async (req, res) => {
           endDate: { [Op.gt]: new Date() } // Future or ongoing reservations
         }
       });
-      
+
       await item.update({
         isAvailable: futureReservations === 0
       });
@@ -613,7 +638,7 @@ exports.rejectReservation = async (req, res) => {
       userId: reservation.renterId,
       type: 'reservation_rejected',
       title: 'Reservation Rejected',
-      message: `Your reservation for "${reservation.item.title}" has been rejected.`,
+      message: `Your request was rejected by the owner.`,
       relatedEntityType: 'reservation',
       relatedEntityId: reservation.id
     });
@@ -688,10 +713,10 @@ exports.cancelReservation = async (req, res) => {
     if (previousStatus === 'approved') {
       await AvailabilityCalendar.update(
         { status: 'available' },
-        { 
-          where: { 
-            reservationId: reservation.id 
-          } 
+        {
+          where: {
+            reservationId: reservation.id
+          }
         }
       );
 
@@ -705,7 +730,7 @@ exports.cancelReservation = async (req, res) => {
             endDate: { [Op.gt]: new Date() } // Future or ongoing reservations
           }
         });
-        
+
         await item.update({
           isAvailable: futureReservations === 0
         });
@@ -728,6 +753,132 @@ exports.cancelReservation = async (req, res) => {
     res.status(500).json({
       success: false,
       message: 'Server error during reservation cancellation',
+      error: error.message
+    });
+  }
+};
+
+/**
+ * Complete a reservation (via QR scan)
+ */
+exports.completeReservation = async (req, res) => {
+  try {
+    const { reservationId } = req.params;
+
+    // Verify user is authenticated
+    const userId = req.userId;
+    if (!userId) {
+      return res.status(401).json({
+        success: false,
+        message: 'Authentication required'
+      });
+    }
+
+    // Find the reservation
+    const reservation = await Reservation.findByPk(reservationId, {
+      include: [{
+        model: Item,
+        as: 'item'
+      }]
+    });
+
+    if (!reservation) {
+      return res.status(404).json({
+        success: false,
+        message: 'Reservation not found'
+      });
+    }
+
+    // Check if the user is the renter (Security Check)
+    // The requirement says "Ahmed (Renter) scans the code". So the logged-in user MUST be the renter.
+    if (reservation.renterId !== userId) {
+      return res.status(403).json({
+        success: false,
+        message: 'Only the renter can complete the reservation via QR scan'
+      });
+    }
+
+    // Check if reservation is active or approved
+    if (!['active', 'approved'].includes(reservation.status)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Reservation is not active and cannot be completed'
+      });
+    }
+
+    // Update reservation status to completed
+    await reservation.update({
+      status: 'completed',
+      completedAt: new Date()
+    });
+
+    // Free up availability for future dates
+    // If returned early, we should free up the remaining blocked days?
+    // "In calendar_days, the next day becomes available automatically."
+    // We will find all calendar entries for this reservation that are in the future relative to NOW, and set them to available.
+    // Actually, we should set ALL entries linked to this reservation to 'available' status IF we want to free them up? 
+    // No, historical entries (past) should probably remain 'reserved' for record-keeping? 
+    // But the AvailabilityCalendar table is mainly for *future* availability checks. 
+    // If we mark past days as 'available', it doesn't matter much.
+    // However, to be safe and strictly follow "next day becomes available":
+
+    // We update all calendar entries associated with this reservation to remove the reservation link and set status to available
+    // OR just update the entries that are AFTER today.
+    // Let's stick to the simplest interpretation first: The *item* becomes available.
+    // The calendar dates specific to this reservation are currently marked 'reserved'.
+    // We should probably remove the link `reservationId` so they are free? 
+    // Wait, if we remove `reservationId`, we lose the history in the calendar table.
+    // But `Reservation` table keeps the history. `AvailabilityCalendar` is for availability.
+
+    // Strategy: Update all calendar entries for this reservation to available, 
+    // effectively "releasing" the days.
+    await AvailabilityCalendar.update(
+      { status: 'available', reservationId: null },
+      {
+        where: {
+          reservationId: reservation.id
+        }
+      }
+    );
+
+    // Update item availability
+    const item = await Item.findByPk(reservation.itemId);
+    if (item) {
+      const futureReservations = await Reservation.count({
+        where: {
+          itemId: reservation.itemId,
+          status: { [Op.in]: ['approved', 'active'] },
+          id: { [Op.ne]: reservationId }, // Exclude current one
+          endDate: { [Op.gt]: new Date() } // Future or ongoing reservations
+        }
+      });
+
+      await item.update({
+        isAvailable: futureReservations === 0
+      });
+    }
+
+    // Notification for Owner
+    await Notification.create({
+      userId: reservation.ownerId,
+      type: 'system', // or new type 'reservation_completed'
+      title: 'Rental Completed',
+      message: `The rental for "${reservation.item.title}" has been completed and the item returned.`,
+      relatedEntityType: 'reservation',
+      relatedEntityId: reservation.id
+    });
+
+    res.status(200).json({
+      success: true,
+      message: 'Reservation completed successfully',
+      data: { reservation }
+    });
+
+  } catch (error) {
+    console.error('Complete reservation error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Server error during reservation completion',
       error: error.message
     });
   }

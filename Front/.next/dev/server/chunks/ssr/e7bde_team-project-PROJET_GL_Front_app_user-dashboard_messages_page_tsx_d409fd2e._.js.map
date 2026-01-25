@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/ISSER%20TECH/Desktop/deploy/team-project-PROJET_GL/Front/app/user-dashboard/messages/page.tsx"],"sourcesContent":["\"use client\"\r\n\r\nimport { useEffect } from \"react\";\r\nimport { useRouter } from \"next/navigation\";\r\n\r\nexport default function UserDashboardMessages() {\r\n  const router = useRouter();\r\n\r\n  useEffect(() => {\r\n    // Redirect to the chat page\r\n    router.push(\"/chat\");\r\n  }, [router]);\r\n\r\n  return null; // Render nothing since we're redirecting\r\n}"],"names":[],"mappings":";;;;AAEA;AACA;AAHA;;;AAKe,SAAS;IACtB,MAAM,SAAS,IAAA,6MAAS;IAExB,IAAA,gRAAS,EAAC;QACR,4BAA4B;QAC5B,OAAO,IAAI,CAAC;IACd,GAAG;QAAC;KAAO;IAEX,OAAO,MAAM,yCAAyC;AACxD"}}]
+}

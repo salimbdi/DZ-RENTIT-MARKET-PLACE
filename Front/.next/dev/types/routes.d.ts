@@ -5,7 +5,7 @@ type AppRoutes = "/" | "/admin-dashboard" | "/admin-dashboard/analytics" | "/adm
 type PageRoutes = never
 type LayoutRoutes = "/" | "/admin-dashboard" | "/user-dashboard"
 type RedirectRoutes = never
-type RewriteRoutes = never
+type RewriteRoutes = "/uploads/[[...path]]"
 type Routes = AppRoutes | PageRoutes | LayoutRoutes | RedirectRoutes | RewriteRoutes
 
 
@@ -30,6 +30,7 @@ interface ParamMap {
   "/profile": {}
   "/profile/[id]": { "id": string; }
   "/signup": {}
+  "/uploads/[[...path]]": { "path"?: string[]; }
   "/user-dashboard": {}
   "/user-dashboard/add-item": {}
   "/user-dashboard/edit-item/[id]": { "id": string; }
