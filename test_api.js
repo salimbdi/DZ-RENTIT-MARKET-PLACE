@@ -26,7 +26,6 @@ const testEndpoints = async () => {
     console.error('\n✗ API test failed:', error.message);
     if (error.response) {
       console.error('Status:', error.response.status);
-      console.error('Data:', error.response.data);
     }
   }
 };
