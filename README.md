@@ -1,161 +1,110 @@
-# DZ-RENTIT
+# DZ-RENTIT-MARKET-PLACE 🚀
 
-DZ-RENTIT est un site web de location d’objets entre individus.  
-Il permet aux utilisateurs de proposer des objets à la location, de louer ceux des autres utilisateurs et de gérer l’ensemble des transactions de manière sécurisée et intuitive.
+DZ-RENTIT-MARKET-PLACE is a peer-to-peer online platform designed to facilitate the rental of items between individuals. It provides a secure and intuitive interface for users to list items for rent, discover and rent items from other users, and manage all rental transactions.
 
-Ce projet a été réalisé dans le cadre d’un **projet universitaire (1CS)**.
-
----
-
-## 🎯 Objectif du projet
-
-L’objectif principal de DZ-RENTIT est de faciliter la location d’objets entre particuliers tout en garantissant :
-- la sécurité des transactions,
-- la traçabilité des locations,
-- la confiance entre les utilisateurs,
-- une expérience utilisateur simple et fluide.
+This project was developed as part of an academic university project (1CS).
 
 ---
 
-## 👥 Types d’utilisateurs
+## 🌟 Features
 
-### Utilisateur
-- Inscription et authentification via **Google (Email)**
-- Consultation des objets disponibles
-- Ajout d’objets à louer
-- Location d’objets
-- Accès au panier
-- Consultation de l’historique des locations
-- Gestion du profil (photo, bio, localisation, nom, adresse, email)
-- Publication de commentaires visibles sur la page d’accueil
-
-### Administrateur
-- Visualisation de tous les membres de la plateforme
-- Ajout et suppression de membres
-- Gestion des locations
-- Confirmation des paiements via **scan de code QR** lors du retour des objets
-- Traçabilité des locations (utilisateur, durée, date de retour)
-- Gestion des litiges (objet cassé, fissuré, retard, etc.)
-- Garantie de la sécurité des objets et des transactions
+*   **User Registration & Authentication:** Securely create accounts and log in to manage your rentals.
+*   **Item Listing:** Easily list items available for rent with detailed descriptions and images.
+*   **Item Discovery:** Browse and search for a wide variety of items available for rent in your area.
+*   **Rental Management:** Track your active rentals, pending requests, and past transactions.
+*   **Secure Transactions:** Facilitates secure payment and rental agreements between users.
+*   **Intuitive Interface:** User-friendly design for a seamless rental experience.
 
 ---
 
-## 💳 Système de paiement
+## 🛠️ Installation
 
-DZ-RENTIT intègre un **système de paiement réel**.  
-La confirmation du paiement est assurée lors du retour de l’objet grâce à un **code QR**, scanné par l’administrateur, garantissant une preuve fiable de la location et de la restitution.
+To get a local copy up and running, follow these simple steps.
+
+### Prerequisites
+
+*   Node.js (v18 or higher recommended)
+*   npm or yarn (or pnpm)
+
+### Steps
+
+1.  **Clone the repository:**
+    ```bash
+    git clone https://github.com/salimbdi/DZ-RENTIT-MARKET-PLACE.git
+    cd DZ-RENTIT-MARKET-PLACE
+    ```
+
+2.  **Install dependencies:**
+    Navigate to the `front` directory and install the project dependencies.
+
+    ```bash
+    cd front
+    # Using npm
+    npm install
+    # Or using yarn
+    # yarn install
+    # Or using pnpm
+    # pnpm install
+    ```
+
+    *Note: The project structure suggests a monorepo or a frontend-centric setup. Adjustments might be needed if a separate backend installation is required.*
+
+3.  **Environment Variables:**
+    Create a `.env` file in the root of the `front` directory and configure your environment variables. Refer to any existing `.env.example` files if available.
+
+    ```
+    # Example .env file (adjust as per your project's needs)
+    NEXT_PUBLIC_API_URL=http://localhost:5000 # Example API URL
+    ```
+
+4.  **Run the development server:**
+    ```bash
+    # Using npm
+    npm run dev
+    # Or using yarn
+    # yarn dev
+    # Or using pnpm
+    # pnpm dev
+    ```
+
+    The application will be available at `http://localhost:3000` (or the port specified in `next.config.mjs`).
+
+---
+
+## 💡 Usage
+
+Once the development server is running, you can access the application via your web browser.
+
+### Key Actions
+
+*   **Browsing Items:** Navigate to the main page to see available items for rent.
+*   **Searching:** Utilize the search bar to find specific items.
+*   **Listing an Item:** If you are logged in, navigate to the "List Item" section to add your own items for rent.
+*   **Renting an Item:** Click on an item to view details and initiate the rental process.
+*   **Managing Your Rentals:** Access your user dashboard to view items you are renting or have listed.
 
 ---
 
-## 🛠️ Technologies utilisées
+## 🤝 Contributing
 
-### Frontend
-- HTML
-- CSS
-- JavaScript
-- React.js
+Contributions are welcome! If you have suggestions for improving DZ-RENTIT-MARKET-PLACE, please fork the repo and create a pull request. You can also simply open an issue with the tag "enhancement".
 
-### Backend
-- Node.js
-
-### Base de données
-- PostgreSQL
-
-### Autres outils
-- Authentification Google (Email)
-- Figma (UI/UX)
-- Git & GitHub (gestion de version)
+1.  Fork the Project
+2.  Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
+3.  Commit your Changes (`git commit -m 'Add some Amazingfeature'`)
+4.  Push to the Branch (`git push origin feature/AmazingFeature`)
+5.  Open a Pull Request
 
 ---
 
-## ⚙️ Installation et exécution du projet
+## ⚖️ License
 
-### Prérequis
-Avant de lancer le projet, assurez-vous d’avoir installé :
-- Node.js
-- PostgreSQL
-- Git
-- Un navigateur web
-
-### Étapes d’installation
-
-1. Cloner le dépôt GitHub :
-```bash
-git clone https://github.com/DZ-RENTIT/team-project-PROJET_GL.git
-```
-
-2. Accéder au dossier du projet :
-```bash
-cd team-project-PROJET_GL
-```
-
-3. Installer les dépendances :
-```bash
-npm install
-```
-
-4. Configurer la base de données PostgreSQL :
-
-  - Créer une base de données PostgreSQL
-
-  - Importer le schéma SQL si disponible
-
-  - Configurer les informations de connexion dans le fichier d’environnement (.env)
-
- 5. Lancer le serveur :
-```bash
-npm start
-```
- 6. Accéder à l’application via le navigateur :
-```bash
-http://localhost:5173
-```
----
-
-📁 Architecture du projet
-```pgsql
-team-project-PROJET_GL/
-│
-├── frontend/
-│   ├── components/
-│   ├── pages/
-│   └── assets/
-│
-├── backend/
-│   ├── routes/
-│   ├── controllers/
-│   └── models/
-│
-├── database/
-│   └── schema.sql
-│
-├── .env
-└── README.md
-```
----
-👨‍👩‍👧‍👦 Équipe du projet
-
- - Salim Bdirina
-
- - Agnès Mouaici
-
- - Melek Allal
-
- - Abdelhak Mohamed Lakas
-
- - Dhia Mohamed Laghrour
+This project is not currently under any specified license.
 
 ---
-🚀 Perspectives d’évolution
 
- - Système de notation et d’évaluation des utilisateurs
-
- - Notifications en temps réel
-
- - Optimisation du système de paiement
-
- - Amélioration de la gestion des litiges
-
- - Ajout d’une application mobile
-
-  
+<p align="center">
+  <a href="https://readmeforge.app?utm_source=badge">
+    <img src="https://readmeforge.app/badge.svg" alt="Made with ReadmeForge" height="20">
+  </a>
+</p>
