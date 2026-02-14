@@ -1,4 +1,4 @@
-# DZ-RENTIT-MARKET-PLACE 🚀
+<img width="1835" height="884" alt="Screenshot 2026-01-27 155938" src="https://github.com/user-attachments/assets/de5defe4-4b29-40c5-8505-f207bc22629a" /># DZ-RENTIT-MARKET-PLACE 🚀
 
 DZ-RENTIT-MARKET-PLACE is a peer-to-peer online platform designed to facilitate the rental of items between individuals. It provides a secure and intuitive interface for users to list items for rent, discover and rent items from other users, and manage all rental transactions.
 
